@@ -2501,6 +2501,14 @@ async function clasificarArchivo(archivo) {
         detSerie.bretero = deteccionesBretero;
     }
 
+        // ========================================================================
+    // FIX: si es serie/novela/programa y no se detectó temporada, poner 1
+    // ========================================================================
+    const esSerieConPuntos = puntosSerieFinal > 0;
+    if (esSerieConPuntos && (detSerie.temporada === undefined || detSerie.temporada === null)) {
+        detSerie.temporada = 1;
+    }
+    
     const detPeli = { ...reportePeliSync.detecciones };
     for (const clave of Object.keys(reporteAsync.detecciones)) {
         const v = reporteAsync.detecciones[clave];
