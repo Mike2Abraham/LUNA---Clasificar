@@ -57,11 +57,124 @@ Además devuelve metadata enriquecida: **nombre limpio**, **temporada**, **capí
 
 Fue diseñado para ordenar discos duros llenos de series, películas, novelas y videos personales, respetando nombres "sucios" típicos de la piratería, releases, grabaciones de TV y nombres manuales de series extranjeras.
 
-> Versión actual del proyecto: **1.2.1**
-> Base de datos actual: **1.0.0**
+> Versión actual del proyecto: **1.2.7**
+> Base de datos actual: **3.0.0**
 
+  
 
+## Cambios aplicados 26-12-26 v1.2.7
 
+### 1. `Clasificacion.js` — `peli_ruta_pelicula_tag` (rangos de año dinámicos)
+
+**Problema:** los rangos de año (`'2020-2026'`, `'2010-2019'`, etc.) estaban hardcodeados y quedaban obsoletos.
+
+**Cambio:** se reemplazaron por una regex que detecta cualquier rango `19xx-20xx` o `20xx-20xx`, con validación `inicio <= fin`.
+
+**Detalles:**
+- Se separaron los tags fijos (`estreno`, `clasica`, `hd`, `4k`, etc.) de los rangos de año.
+- Nuevo `rutaPista`: `tag_rango_<inicio>_<fin>` (antes `tag_2020-2026`).
+- Nueva detección extra: `rangoAnios: [inicio, fin]`.
+- Nuevo `patron`: `ruta_pelicula_tag_rango_anios` para rangos (los tags fijos siguen con `ruta_pelicula_tag`).
+
+---
+
+### 2. `Clasificacion.js` — `variado_sin_patron_conocido` (animados duplicados)
+
+**Problema:** había dos reglas de año que se pisaban. El primer bloque devolvía +20 a variado para cualquier año `19xx/20xx`, robando casos de película, y no detectaba el caso real de animados duplicados (`Bless The Harts (1) [28-08-26]`).
+
+**Cambio:** se reordenó la lógica:
+
+1. **Primero** se detecta el caso especial de animado duplicado:
+   - Patrón `(N) [dd-mm-yy]` o `(N) [dd-mm-yyyy]`.
+   - Duración típica de animado: 20–29 min (1200–1740 s).
+   - Si `duracion === 0` (desconocida), se acepta igual por el patrón.
+   - Devuelve `patron: 'animado_duplicado_fecha'`.
+2. **Después** se excluyen patrones de serie.
+3. **Después** se excluyen patrones de película (año entre corchetes o con separador).
+4. **Fallback:** `sin_patron_conocido`.
+
+**Resultado:**
+- `Bless The Harts (1) [28-08-26].mp4` → variado con `animado_duplicado_fecha`.
+- `Mi Video 2019.mp4` → excluido de variado (año de peli).
+- `Pelicula.2019.1080p.mkv` → excluido de variado (año de peli).
+
+---
+
+### 3. `Clasificacion.js` — `investigar_carpeta` (`detSerie` con uso real)
+
+**Problema:** `detSerie` se declaraba como `{}` y nunca se llenaba; `Object.assign(detecciones, detSerie, detPeli)` no hacía nada útil con él.
+
+**Cambio:** se le dio uso real para trazabilidad:
+
+- `detSerie.evidenciaSerie`:
+  - `'consecutivo_fuerte'` si `consecutivos >= 20`.
+  - `'consecutivo_debil'` si `consecutivos >= 5`.
+- `detSerie.hermanosConPatronSerie`: número de hermanos con patrón serie, si `conPatronSerie >= 5`.
+
+No cambia la puntuación, solo expone información que ya se calculaba.
+
+---
+
+### 4. `Clasificacion.js` — `clasificarArchivo` (temporada por defecto)
+
+**Problema:** si un archivo se clasificaba como serie/novela/programa y no se detectaba temporada, `temporada` quedaba `null`, y el consumidor mostraba `?`.
+
+**Cambio:** se añadió un fix centralizado en `clasificarArchivo`, justo después de fusionar las detecciones de `reporteSerieSync` + `reporteAsync` y antes de armar `detPeli`:
+
+```js
+// FIX: series/novelas/programas sin temporada detectada -> temporada 1
+if (puntosSerieFinal > 0 && (detSerie.temporada === undefined || detSerie.temporada === null)) {
+    detSerie.temporada = 1;
+}
+```
+
+**Resultado:** si `puntosSerieFinal > 0` y no hay temporada detectada, se pone `1`. Si ya había temporada, se respeta.
+
+---
+
+### 5. `Clasificacion.js` — eliminado `const fs = require('fs')` sin usar
+
+**Problema:** `fs` se importaba pero no se usaba (solo `fsp`).
+
+**Cambio:** se eliminó la línea `const fs = require('fs');`.
+
+---
+
+### 6. `LUNA_clasificador.js` — `tomarDecision` (garantía de temporada no nula)
+
+**Problema:** había caminos donde `elegido` terminaba en `esSERIE`, `esNOVELA` o `esPROGRAM` pero `info.temporada` podía quedar `null` (desempate por `capitulo`/`nombreSerie` sin `temporada`, DB override, `reclasificarDesdeDB`, `info.serie` existente con `temporada` null, etc.).
+
+**Cambio:** se añadió un bloque de garantía al final de `tomarDecision`, justo antes de `paquete.resultados.push({ esCC: elegido, archivo })`:
+
+```js
+// === GARANTIA: serie/novela/programa nunca con temporada null ===
+if ((elegido === 'esSERIE' || elegido === 'esNOVELA' || elegido === 'esPROGRAM')
+    && archivo.info) {
+    if (archivo.info.temporada === null || archivo.info.temporada === undefined) {
+        archivo.info.temporada = 1;
+    }
+    // Si hay temporada, es estructura de serie
+    if (!archivo.info.esEstructuraSerie) {
+        archivo.info.esEstructuraSerie = true;
+    }
+}
+```
+
+**Resultado:**
+- Si `elegido` es serie/novela/programa y `temporada` es `null`/`undefined` → `1`.
+- Si ya había temporada detectada → se respeta.
+- Si `elegido` es peli o variado → no toca nada.
+- Si `esEstructuraSerie` era falsy → se pone `true`.
+
+---
+
+### Resumen de archivos tocados
+
+| Archivo | Cambios |
+|---|---|
+| `Clasificacion.js` | `peli_ruta_pelicula_tag`, `variado_sin_patron_conocido`, `investigar_carpeta`, `clasificarArchivo`, eliminado `fs` sin usar |
+| `LUNA_clasificador.js` | `tomarDecision` (garantía de temporada no nula + `esEstructuraSerie`) |
+ 
 ***
 
 # README — Cambios v1.2.5 (Clasificación de variado + restricción de película)
