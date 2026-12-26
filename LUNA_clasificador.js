@@ -1132,6 +1132,18 @@ function tomarDecision(paquete) {
                 }
             }
 
+            // === GARANTIA: serie/novela/programa nunca con temporada null ===
+            if ((elegido === 'esSERIE' || elegido === 'esNOVELA' || elegido === 'esPROGRAM')
+                && archivo.info) {
+                if (archivo.info.temporada === null || archivo.info.temporada === undefined) {
+                    archivo.info.temporada = 1;
+                }
+                // Si hay temporada, es estructura de serie
+                if (!archivo.info.esEstructuraSerie) {
+                    archivo.info.esEstructuraSerie = true;
+                }
+            }
+
             paquete.resultados.push({ esCC: elegido, archivo });
 
         } catch (e) {
