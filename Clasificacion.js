@@ -22,7 +22,7 @@
 // ============================================================================
 
 
-const fs   = require('fs');
+//const fs   = require('fs');
 const fsp  = require('fs').promises;
 const path = require('path');
 
@@ -1522,22 +1522,47 @@ function peli_ruta_pelicula(archivo) {
 function peli_ruta_pelicula_tag(archivo) {
     const carpetas = obtenerCarpetasDeRuta(archivo.ruta);
 
-    const tags = [
+    // Tags fijos (sin años)
+    const tagsFijos = [
         'estreno', 'clasica', 'clásica', 'clasicas', 'clásicas',
-        'hd', '4k', 'uhd', 'bluray', 'blu-ray',
-        '2020-2026', '2010-2019', '2000-2009', '1990-1999'
+        'hd', '4k', 'uhd', 'bluray', 'blu-ray'
     ];
+
+    // Regex para rangos de año tipo "2020-2026", "1990-1999", etc.
+    // Acepta 19xx o 20xx, separados por guion (con o sin espacios).
+    const reRangoAnios = /^(19\d{2}|20\d{2})\s*[-–—]\s*(19\d{2}|20\d{2})$/;
 
     for (const c of carpetas) {
         const cMin = c.toLowerCase();
         // Solo dentro de corchetes para no disparar con cualquier cosa
         const tagsEnCarpeta = [...cMin.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim());
+
         for (const tag of tagsEnCarpeta) {
-            if (tags.includes(tag)) {
+            // 1. Tags fijos
+            if (tagsFijos.includes(tag)) {
                 return {
                     puntos: { pelicula: PESOS_PELICULA.ruta_pelicula_tag },
                     detecciones: { rutaPista: `tag_${tag}`, patron: 'ruta_pelicula_tag' }
                 };
+            }
+
+            // 2. Rangos de año dinámicos
+            const mRango = tag.match(reRangoAnios);
+            if (mRango) {
+                const inicio = parseInt(mRango[1], 10);
+                const fin    = parseInt(mRango[2], 10);
+
+                // Coherencia: inicio <= fin
+                if (inicio <= fin) {
+                    return {
+                        puntos: { pelicula: PESOS_PELICULA.ruta_pelicula_tag },
+                        detecciones: {
+                            rutaPista: `tag_rango_${inicio}_${fin}`,
+                            patron: 'ruta_pelicula_tag_rango_anios',
+                            rangoAnios: [inicio, fin]
+                        }
+                    };
+                }
             }
         }
     }
@@ -2034,33 +2059,50 @@ function variado_nombre_generico(archivo) {
 function variado_sin_patron_conocido(archivo) {
     const nombreOrig = quitarExtension(archivo.nombreOriginal);
     const nombre = normalizarParaMatching(nombreOrig);
+    const d = archivo.duracion || 0;
 
-    // Excluir contadores tipo "Bless The Harts (1) [28-08-26]" que no son episodios ni series,
-    // sino videos sueltos/animados variados con numeracion de duplicado.
-    if (/[\s\._\-](?:19|20)\d{2}(?!\d)[\s\._\-]?/.test(nombreOrig)) {
+    // ------------------------------------------------------------------
+    // 1. CASO ESPECIAL PRIMERO: animado duplicado
+    //    "Bless The Harts (1) [28-08-26]"
+    //    - Contador (N) + fecha corta [dd-mm-yy] o [dd-mm-yyyy]
+    //    - Duracion tipica de animado: 20–29 min (1200–1740 s)
+    //    -> animado en variados (NO pelicula, NO serie)
+    // ------------------------------------------------------------------
+    const esDuplicadoConFecha =
+        /\(\s*\d{1,3}\s*\)\s*\[\s*\d{1,2}[-/\\]\d{1,2}[-/\\]\d{2,4}\s*\]/.test(nombreOrig);
+
+    const duracionAnimado = d >= 20 * 60 && d <= 29 * 60; // 1200–1740 s
+
+    if (esDuplicadoConFecha && (d === 0 || duracionAnimado)) {
         return {
             puntos: { variado: PESOS_VARIADO.sin_patron_conocido },
             detecciones: { patron: 'animado_duplicado_fecha' }
         };
     }
 
-    // Patrones de serie a excluir
+    // ------------------------------------------------------------------
+    // 2. EXCLUIR patrones de serie
+    // ------------------------------------------------------------------
     if (/\bs\d{1,2}\s*e\d{1,2}\b/i.test(nombre)) return { puntos: {}, detecciones: {} };
     if (/\b\d{1,2}\s*x\s*\d{1,2}\b/i.test(nombre)) return { puntos: {}, detecciones: {} };
     if (/\b(?:cap|capitulo|ep|episodio|episode)\s*[-.]?\s*\d{1,3}\b/i.test(nombre)) return { puntos: {}, detecciones: {} };
     if (/[\s\-_]\d{2,4}$/.test(nombreOrig)) return { puntos: {}, detecciones: {} };
     if (/\bt(?:emporada)?\s*\.?\s*\d{1,2}\b/i.test(nombre)) return { puntos: {}, detecciones: {} };
 
-    // Patrones de peli a excluir
+    // ------------------------------------------------------------------
+    // 3. EXCLUIR patrones de pelicula (año entre corchetes o con separador)
+    // ------------------------------------------------------------------
     if (/[\[\(]\s*(?:19|20)\d{2}\s*[\]\)]/.test(nombreOrig)) return { puntos: {}, detecciones: {} };
-    if (/[\s\._\-](?:19|20)\d{2}[\s\._\-]?/.test(nombreOrig)) return { puntos: {}, detecciones: {} };
+    if (/[\s\._\-](?:19|20)\d{2}(?:[\s\._\-]|$)/.test(nombreOrig)) return { puntos: {}, detecciones: {} };
 
+    // ------------------------------------------------------------------
+    // 4. FALLBACK: no tiene patron conocido
+    // ------------------------------------------------------------------
     return {
         puntos: { variado: PESOS_VARIADO.sin_patron_conocido },
         detecciones: { patron: 'sin_patron_conocido' }
     };
 }
-
 
 // ----------------------------------------------------------------------------
 // Bandera 12: Metadato regalado dice "camara" o "telefono"
@@ -2508,7 +2550,7 @@ async function clasificarArchivo(archivo) {
     if (esSerieConPuntos && (detSerie.temporada === undefined || detSerie.temporada === null)) {
         detSerie.temporada = 1;
     }
-    
+
     const detPeli = { ...reportePeliSync.detecciones };
     for (const clave of Object.keys(reporteAsync.detecciones)) {
         const v = reporteAsync.detecciones[clave];
