@@ -2251,14 +2251,17 @@ async function investigar_carpeta(archivo, contexto) {
     if (!serieYaResuelta) {
         if (consecutivos >= 20) {
             puntosSerie += PESOS_SERIE.investigar_consecutivo_fuerte;
+            detSerie.evidenciaSerie = 'consecutivo_fuerte';
         } else if (consecutivos >= 5) {
             puntosSerie += PESOS_SERIE.investigar_consecutivo_debil;
+            detSerie.evidenciaSerie = 'consecutivo_debil';
         }
         if (totalHermanos >= 20) {
             puntosSerie += PESOS_SERIE.investigar_muchos_hermanos;
         }
         if (conPatronSerie >= 5) {
             puntosSerie += PESOS_SERIE.investigar_nombres_serie;
+            detSerie.hermanosConPatronSerie = conPatronSerie;
         }
     }
 
