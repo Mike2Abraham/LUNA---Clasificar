@@ -11,14 +11,23 @@
 
 const fs = require('fs');
 const path = require('path');
-const { setBinariosFromFolder, procesarDuracionMediainfo } = require('./Servicios/ProcesosCore.js');
+
+const { setBinariosFromFolder,
+    procesarDuracionMediainfo,
+    getFFmpegPath, getFFprobePath,
+    getFFplayPath, 
+} = require('./Servicios/ProcesosCore.js');
+
+const EtiquetadorVariado = require('./EtiquetadorVariado.js');
+
+const ClasificacionMusica = require('./ClasificarAudio/ClasificacionMusica.js');
 const Clasificador = require('./Clasificacion.js');
 const { guardarLogDebug } = require('./Debug/LUNA_Logger.js');
-const VERSION_LUNA = '1.2.7';
+const VERSION_LUNA = '1.3.0';
 var seEjecuto = false;
 var seEjecutoIPC = false;
 
-
+const { videoSS, audioSS } = require('./ExtencionesMAP.js')
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////// [RUTA DEL BINARIO DE FFMPEG] //////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -67,7 +76,7 @@ function imprimirBannerLUNA() {
      DB aliases:        ${meta.ok ? meta.totalAliases : 0}
      ─────────────────────────────────────
      Desarrollado por Abraham de Jesus Piniri Megret
-     Agradecimientos: DeepSeek
+     Agradecimientos: DeepSeek << Me ayudo mucho
      ─────────────────────────────────────
      (◕‿◕)  Ready to classify  ♪♫
     `;
@@ -77,6 +86,137 @@ function imprimirBannerLUNA() {
     console.log(banner);
 }
 
+
+async function procesarAudio(paquete) {
+    paquete.resultados = [];
+
+    const ajustesAudio = paquete.opciones.ajustesAudio || {}; 
+
+    // Obtener binarios desde ResolverPathffmpeg
+    let binarios = null; //paquete.opciones.binarios;
+    if (!binarios) {
+        try {
+            binarios = {
+                ffmpeg: getFFmpegPath(),
+                ffprobe: getFFprobePath()
+            };
+        } catch (e) {
+            binarios = null;
+        }
+    }
+
+    for (const ruta of paquete.rutas) {
+        try {
+            const res = await ClasificacionMusica.clasificarMusica(ruta, ajustesAudio, binarios);
+
+            // Guardamos el resultado tal cual en un archivo "virtual"
+            const archivo = {
+                nombreOriginal: path.basename(ruta),
+                ruta: ruta,
+                duracion: res.ok ? parseDuracionSegundos(res.duracion) : 0,
+                fecha: res.FechaDeCreacion || null,
+                nombreLimpio: res.NombreLimpio || null,
+                info: res.ok ? {
+                    // Campos de audio que expondrá transformarSalida
+                    audio: res,
+                    // Campos de video en null
+                    tituloLimpio: null,
+                    fechaExtra: res.FechaDeCreacion || null,
+                    Etiqueta_V: null,
+                    serie: null,
+                    temporada: null,
+                    capituloNumero: null,
+                    anio: null,
+                    esEstructuraSerie: false,
+                    categoriaGanadora: 'audio'
+                } : {},
+                metadatos: [],
+                ext: res.Formato ? res.Formato.toLowerCase() : '',
+                tipoArchivo: 'audio'
+            };
+
+            if (!res.ok) {
+                paquete.errores.push({
+                    etapa: 'procesarAudio',
+                    ruta: ruta,
+                    mensaje: res.error && res.error.mensaje ? res.error.mensaje : 'Error clasificando audio',
+                    codigo: res.error && res.error.codigo
+                });
+            }
+
+            paquete.resultados.push({ esCC: res.ok ? 'esAUDIO' : null, archivo, audioRes: res });
+
+        } catch (e) {
+            paquete.errores.push({
+                etapa: 'procesarAudio',
+                ruta: ruta,
+                mensaje: e && e.message ? e.message : 'Error inesperado en audio'
+            });
+            paquete.resultados.push({ esCC: null, archivo: { ruta }, audioRes: null });
+        }
+    }
+}
+// ============================================================================
+// PROCESAR LOTE MIXTO
+// Separa las rutas por tipo individual (audio/video) y procesa cada grupo
+// con su pipeline. Reconstruye paquete.resultados en el orden original.
+// ============================================================================
+async function procesarLoteMixto(paquete) {
+    // 1. Clasificar cada ruta por su propia extensión.
+    //    Prioridad video sobre audio (igual que el fallback actual).
+    const rutasVideo = [];
+    const rutasAudio = [];
+    for (const r of paquete.rutas) {
+        const ext = path.extname(r).toLowerCase();
+        if (audioSS.includes(ext) && !videoSS.includes(ext)) {
+            rutasAudio.push(r);
+        } else {
+            rutasVideo.push(r); // video o desconocido -> rama video
+        }
+    }
+
+    const resultadosPorRuta = new Map();
+
+    // 2. Rama audio
+    if (rutasAudio.length) {
+        const paqueteAudio = {
+            ...paquete,
+            rutas: rutasAudio,
+            resultados: [],
+            errores: []
+        };
+        await procesarAudio(paqueteAudio);
+        for (const item of paqueteAudio.resultados) {
+            resultadosPorRuta.set(item.archivo.ruta, item);
+        }
+        paquete.errores.push(...paqueteAudio.errores);
+    }
+
+    // 3. Rama video
+    if (rutasVideo.length) {
+        const paqueteVideo = {
+            ...paquete,
+            rutas: rutasVideo,
+            archivos: [],
+            resultados: [],
+            errores: [],
+            banderas: [],
+            puntajes: { pelicula: 0, serie: 0, variado: 0 }
+        };
+        await extraerDatos(paqueteVideo);
+        await clasificarPorBanderas(paqueteVideo);
+        tomarDecision(paqueteVideo);
+        for (const item of paqueteVideo.resultados) {
+            resultadosPorRuta.set(item.archivo.ruta, item);
+        }
+        paquete.errores.push(...paqueteVideo.errores);
+    }
+
+    // 4. Reconstruir resultados en el orden original de paquete.rutas
+    paquete.resultados = paquete.rutas
+        .map(r => resultadosPorRuta.get(r))
+        .filter(Boolean);
+}
 // ============================================================================
 // 1. INPUTs
 // ============================================================================
@@ -84,17 +224,15 @@ async function LUNA(entrada) {
     imprimirBannerLUNA();
     const paquete = crearPaqueteVacio();
     paquete.meta.inicio = Date.now();
-    const t0 = Date.now(); // <--- NUEVO
+    const t0 = Date.now();
 
     try {
         normalizarEntrada(paquete, entrada);
-        await extraerDatos(paquete);
-        await clasificarPorBanderas(paquete);
-        tomarDecision(paquete);
+
+        await procesarLoteMixto(paquete);
         transformarSalida(paquete);
-        
+
         const result = exponerResultado(paquete);
-        // === LOG DE DEBUG ===
         guardarLogDebug(entrada, result, Date.now() - t0);
         return result;
 
@@ -105,10 +243,28 @@ async function LUNA(entrada) {
         });
         paquete.meta.fin = Date.now();
         const result = exponerResultado(paquete);
-        // === LOG DE DEBUG EN CASO DE ERROR ===
         guardarLogDebug(entrada, result, Date.now() - t0);
         return result;
     }
+}
+
+function parseDuracionSegundos(str) {
+    if (!str || typeof str !== 'string') return 0;
+    const partes = str.split(':').map(Number);
+    if (partes.some(isNaN)) return 0;
+    if (partes.length === 2) return partes[0] * 60 + partes[1];
+    if (partes.length === 3) return partes[0] * 3600 + partes[1] * 60 + partes[2];
+    return 0;
+}
+function decidirTipoPorExtension(rutas, audioSS, videoSS) {
+    if (!Array.isArray(rutas) || rutas.length === 0) return 'video';
+
+    const ext = path.extname(rutas[0]).toLowerCase();
+
+    // Prioridad: si está en videoSS, es video (contenedores de video ganan)
+    if (videoSS.includes(ext)) return 'video';
+    if (audioSS.includes(ext)) return 'audio';
+    return 'video'; // fallback
 }
 // ============================================================================
 // PAQUETE DE TRABAJO
@@ -122,7 +278,10 @@ function crearPaqueteVacio() {
         opciones: {
             sin_metadato: false,
             metadatos: [],
-            formatoSalida: 'json'
+            formatoSalida: 'json',
+            conMiniaturas: false,
+            ajustesAudio: {},
+            binarios: null
         },
 
         archivos: [],
@@ -144,6 +303,7 @@ function crearPaqueteVacio() {
 // ============================================================================
 function normalizarEntrada(paquete, entrada) {
     paquete.entradaOriginal = entrada;
+ 
 
     if (typeof entrada === 'string') {
         paquete.tipoEntrada = 'string';
@@ -154,8 +314,20 @@ function normalizarEntrada(paquete, entrada) {
     if (esObjetoConfig(entrada)) {
         paquete.tipoEntrada = 'objeto';
         paquete.rutas = [entrada.ruta];
-        paquete.opciones.sin_metadato = entrada.sin_metadato === true;
-        paquete.opciones.metadatos = Array.isArray(entrada.metadatos) ? entrada.metadatos : [];
+
+        const video = (entrada.AjustesVIDEO && typeof entrada.AjustesVIDEO === 'object') ? entrada.AjustesVIDEO : {};
+        const audio = (entrada.AjustesAUDIO && typeof entrada.AjustesAUDIO === 'object') ? entrada.AjustesAUDIO : {};
+
+        paquete.opciones.sin_metadato = video.sin_metadato === true;
+        paquete.opciones.metadatos = Array.isArray(video.metadatos) ? video.metadatos : [];
+        paquete.opciones.conMiniaturas = video.conMiniaturas === true;
+        paquete.opciones.ajustesAudio = audio;
+
+        // Canal de binarios preparado (por ahora vacío; se llenará después)
+        paquete.opciones.binarios = (entrada.binarios && typeof entrada.binarios === 'object')
+            ? entrada.binarios
+            : (video.binarios || audio.binarios || null);
+
         return;
     }
 
@@ -168,9 +340,19 @@ function normalizarEntrada(paquete, entrada) {
     if (Array.isArray(entrada) && entrada.every(esObjetoConfig)) {
         paquete.tipoEntrada = 'array';
         paquete.rutas = entrada.map(e => e.ruta);
+
         const primera = entrada[0];
-        paquete.opciones.sin_metadato = primera.sin_metadato === true;
-        paquete.opciones.metadatos = Array.isArray(primera.metadatos) ? primera.metadatos : [];
+        const video = (primera.AjustesVIDEO && typeof primera.AjustesVIDEO === 'object') ? primera.AjustesVIDEO : {};
+        const audio = (primera.AjustesAUDIO && typeof primera.AjustesAUDIO === 'object') ? primera.AjustesAUDIO : {};
+
+        paquete.opciones.sin_metadato = video.sin_metadato === true;
+        paquete.opciones.metadatos = Array.isArray(video.metadatos) ? video.metadatos : [];
+        paquete.opciones.conMiniaturas = video.conMiniaturas === true;
+        paquete.opciones.ajustesAudio = audio;
+        paquete.opciones.binarios = (primera.binarios && typeof primera.binarios === 'object')
+            ? primera.binarios
+            : (video.binarios || audio.binarios || null);
+
         return;
     }
 
@@ -784,6 +966,49 @@ function reclasificarDesdeDB(archivo, esCC, info) {
 
     return { esCC, info };
 }
+const MAPA_DB_ESCC = {
+    novela: 'esNOVELA',
+    programa: 'esPROGRAM',
+    pelicula: 'esPELI',
+    variado: 'esVARIADO'
+};
+
+function consultarDBUnaVez(db, archivo, paquete) {
+    if (!db || !archivo || !archivo.info || !archivo.info.nombreLimpio) {
+        return null;
+    }
+
+    const prioridad = ['novela', 'programa', 'pelicula', 'variado'];
+    for (const categoria of prioridad) {
+        try {
+            const matchDB = buscarEnCategoriaDB(db, archivo.info.nombreLimpio, categoria);
+            if (!matchDB) continue;
+
+            return {
+                categoria,
+                esCC: MAPA_DB_ESCC[categoria] || null,
+                match: matchDB,
+                metadata: {
+                    fuente: db.fuente || null,
+                    version: db.version || null,
+                    fechaActualizacion: db.fechaActualizacion || null,
+                    categoriaDB: categoria,
+                    nombreOficial: matchDB.nombreOficial,
+                    viaAlias: !!matchDB.viaAlias,
+                    viaPrefijo: !!matchDB.viaPrefijo
+                }
+            };
+        } catch (e) {
+            paquete.errores.push({
+                etapa: 'tomarDecision.dbConsulta',
+                ruta: archivo.ruta,
+                mensaje: e.message
+            });
+        }
+    }
+
+    return null;
+}
 // ============================================================================
 // 5. TOMAR DECISION
 // Decide esCC comparando los puntajes de las banderas.
@@ -919,8 +1144,7 @@ function tomarDecision(paquete) {
                         // === NUEVO: Etiquetado específico para VARIADO ===
             if (elegido === 'esVARIADO') {
                 try {
-                    const Etiquetador = require('./EtiquetadorVariado.js');
-                    const etiqueta = Etiquetador.determinarEtiquetaVariado(archivo, archivo.info);
+                    const etiqueta = EtiquetadorVariado.determinarEtiquetaVariado(archivo, archivo.info);
                     archivo.info.Etiqueta_V = etiqueta;
                 } catch (e) {
                     paquete.errores.push({
@@ -1060,8 +1284,7 @@ function tomarDecision(paquete) {
                     // Si paso a variado, calcular etiqueta
                     if (elegido === 'esVARIADO') {
                         try {
-                            const Etiquetador = require('./EtiquetadorVariado.js');
-                            const etiqueta = Etiquetador.determinarEtiquetaVariado(archivo, archivo.info);
+                            const etiqueta = EtiquetadorVariado.determinarEtiquetaVariado(archivo, archivo.info); 
                             archivo.info.Etiqueta_V = etiqueta;
                         } catch (e) {
                             archivo.info.Etiqueta_V = 'Variado Desconocido';
@@ -1111,8 +1334,7 @@ function tomarDecision(paquete) {
             
                     if (elegido === 'esVARIADO') {
                         try {
-                            const Etiquetador = require('./EtiquetadorVariado.js');
-                            archivo.info.Etiqueta_V = Etiquetador.determinarEtiquetaVariado(archivo, archivo.info);
+                            const etiqueta = EtiquetadorVariado.determinarEtiquetaVariado(archivo, archivo.info);
                         } catch (e) {
                             archivo.info.Etiqueta_V = 'Variado Desconocido';
                         }
@@ -1335,6 +1557,50 @@ function transformarSalida(paquete) {
             return { esCC: item.esCC };
         }
 
+        // === MODO AUDIO ===
+        if (item.esCC === 'esAUDIO' && item.audioRes) {
+            const a = item.audioRes;
+            return {
+                nombreOriginal: a.NombreOriginal,
+                nombreLimpio: a.NombreAPI || a.NombreLimpio,
+                tituloLimpio: null,
+                fechaExtra: a.FechaDeCreacion || null,
+                Etiqueta_V: null,
+                ruta: archivo.ruta,
+                info: archivo.info,
+                extension: archivo.ext || a.Formato.toLowerCase(),
+                tipoArchivo: 'audio',
+                duracion: archivo.duracion,
+                esCC: 'esAUDIO',
+                // Campos dedicados de audio
+                audio: {
+                    artist: a.MetadatosLimpio.artist,
+                    album: a.MetadatosLimpio.album,
+                    titulo: a.MetadatosLimpio.titulo,
+                    artistSecundario: a.MetadatosLimpio.artistSecundario,
+                    genero: a.MetadatosLimpio.genero,
+                    anio: a.MetadatosLimpio.anio,
+                    pista: a.MetadatosLimpio.pista,
+                    disco: a.MetadatosLimpio.disco,
+                    comentarios: a.MetadatosLimpio.comentarios,
+                    frecuencia: a.MetadatosLimpio.frecuencia,
+                    canales: a.MetadatosLimpio.canales,
+                    codec: a.MetadatosLimpio.codec,
+                    bitrate: a.MetadatosLimpio.bitrate,
+                    contribuidor: a.MetadatosLimpio.contribuidor,
+                    albumArtista: a.MetadatosLimpio.albumArtista,
+                    version: a.version,
+                    tamano: a.Tamano,
+                    formato: a.Formato,
+                    duracion: a.duracion,
+                    portada: a.Portada,
+                    metadatosExtraidos: a.MetadatosExtraidos,
+                    metadatosLimpio: a.MetadatosLimpio
+                }
+            };
+        }
+
+        // === MODO VIDEO  ===
         return {
             nombreOriginal: archivo.nombreOriginal,
             nombreLimpio: archivo.nombreLimpio,
@@ -1383,6 +1649,8 @@ module.exports = {
     rescatarInfoDesdeCarpeta,
     transformarSalida,
     exponerResultado,
+
+    decidirTipoPorExtension,
 
     // DB / reclasificacion
     reclasificarDesdeDB,

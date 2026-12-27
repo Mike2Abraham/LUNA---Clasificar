@@ -20,6 +20,30 @@
     body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 40px 20px; }
     .app { max-width: 1200px; margin: 0 auto; }
 
+/* Portada de audio */
+.card-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+.card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-cover.hidden { display: none; }
+
+/* Badge de audio */
+.badge.audio { background: #e0e7ff; color: #3730a3; }
+
+
     /* Header & Inputs */
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
     .brand h1 { font-size: 1.8rem; font-weight: 800; }
@@ -50,7 +74,29 @@
     .data-value { font-size: 0.9rem; font-weight: 500; }
     
     .card-footer { font-size: 0.75rem; color: var(--muted); background: #f8fafc; padding: 8px; border-radius: 6px; word-break: break-all; margin-top: auto; }
-
+.options-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+.opt input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
     .badge { padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
     .badge.ok { background: #d1fae5; color: #065f46; }
     .badge.warn { background: #fef3c7; color: #92400e; }
@@ -69,6 +115,19 @@
 
     <div class="controls">
       <div id="customInputs"></div>
+
+        <!-- Interruptores de configuración de audio -->
+      <div class="options-row">
+        <label class="opt">
+          <input type="checkbox" id="optPortada" />
+          <span>Extraer portada</span>
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="optCompleta" />
+          <span>Metadata completa</span>
+        </label>
+      </div>
+
       <div style="display:flex; gap:12px; margin-top:12px;">
         <button class="btn btn-secondary" id="addRowBtn">+ Añadir ruta</button>
         <button class="btn btn-primary" id="runCustomBtn">Analizar rutas</button>
@@ -85,49 +144,89 @@
     const customInputs = document.getElementById('customInputs');
 
     // --- Renderizado de Tarjeta ---
-    function renderCard(item) {
-      const badge = item.estado === 'ok' ? 'ok' : item.estado === 'warning' ? 'warn' : 'err';
-      const badgeText = item.estado === 'ok' ? 'OK' : item.estado === 'warning' ? 'Aviso' : 'Error';
-      
-      const etiquetaVariado = item.etiquetaVariado || null;
-      const subtituloFinal = item.subtitulo || (item.categoriaHumana === 'Variado' && etiquetaVariado ? etiquetaVariado : '');
+function renderCard(item) {
+  const badge = item.estado === 'ok' ? 'ok' : item.estado === 'warning' ? 'warn' : 'err';
+  const badgeText = item.estado === 'ok' ? 'OK' : item.estado === 'warning' ? 'Aviso' : 'Error';
 
-      // Construir HTML de detalles (solo si hay datos)
-      let detallesHtml = '';
-      if (item.detalles && item.detalles.length > 0) {
-        detallesHtml = item.detalles.map(d => `
-          <div class="data-item">
-            <span class="data-label">${d.etiqueta}</span>
-            <span class="data-value">${d.valor}</span>
-          </div>
-        `).join('');
-      }
+  const etiquetaVariado = item.etiquetaVariado || null;
+  const subtituloFinal = item.subtitulo || (item.categoriaHumana === 'Variado' && etiquetaVariado ? etiquetaVariado : '');
 
-      // Subtítulo opcional
-      const subtituloHtml = subtituloFinal ? `<div class="card-subtitle">${subtituloFinal}</div>` : '';
-      
-      // Título (si es null, usamos el nombre del archivo)
-      const titulo = item.titulo || 'Archivo sin nombre claro';
+  let detallesHtml = '';
+  if (item.detalles && item.detalles.length > 0) {
+    detallesHtml = item.detalles.map(d => `
+      <div class="data-item">
+        <span class="data-label">${d.etiqueta}</span>
+        <span class="data-value">${d.valor}</span>
+      </div>
+    `).join('');
+  }
 
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div style="display:flex; justify-content:space-between;">
-              <span class="card-cat">${item.categoriaHumana || 'Desconocido'}</span>
-              <span class="badge ${badge}">${badgeText}</span>
-            </div>
-            <div class="card-title">${titulo}</div>
-            ${subtituloHtml}
-          </div>
-          
-          ${detallesHtml ? `<div class="card-body">${detallesHtml}</div>` : ''}
-          
-          <div class="card-footer">${item.ruta}</div>
-          ${item.error ? `<div style="color:var(--danger); font-size:0.8rem; margin-top:8px;">${item.error}</div>` : ''}
+  const subtituloHtml = subtituloFinal ? `<div class="card-subtitle">${subtituloFinal}</div>` : '';
+  const titulo = item.titulo || 'Archivo sin nombre claro';
+
+  // Portada: solo si existe; si es null, display:none
+  const portadaHtml = item.portada
+    ? `<div class="card-cover"><img src="${item.portada}" alt="Portada" /></div>`
+    : `<div class="card-cover hidden"></div>`;
+
+  // Badge extra para audio
+  const audioBadge = item.esAudio ? `<span class="badge audio">AUDIO</span>` : '';
+
+  return `
+    <div class="card">
+      ${portadaHtml}
+      <div class="card-header">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <button class="btn btn-secondary" id="runGtaBtn">Solo GTA VI</button>
+          <span class="card-cat">${item.categoriaHumana || 'Desconocido'}</span>
+          <span style="display:flex; gap:6px;">
+            ${audioBadge}
+            <span class="badge ${badge}">${badgeText}</span>
+          </span>
         </div>
-      `;
-    }
+        <div class="card-title">${titulo}</div>
+        ${subtituloHtml}
+      </div>
 
+      ${detallesHtml ? `<div class="card-body">${detallesHtml}</div>` : ''}
+
+      <div class="card-footer">${item.ruta}</div>
+      ${item.error ? `<div style="color:var(--danger); font-size:0.8rem; margin-top:8px;">${item.error}</div>` : ''}
+    </div>
+  `;
+
+  document.getElementById('runGtaBtn').onclick = async () => {
+  const rutas = [
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-01 Starting From Zero (feat. Micha.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-02 That\'s It (feat. Future & Metro.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-03 AHH YEA.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-04 RHYNO.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-05 Sexy Magic.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-06 Flower In A Hurricane.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-07 Go Easy.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-08 Last Thing You Need.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-09 X.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-10 Suzuki.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-11 Macacao 2000.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-12 Dance With Me (feat. elkan).m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-13 Bigger.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D)\\1-14 COUNT UP.m4a'
+  ];
+  resultsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center;">Analizando...</div>';
+  try {
+    const res = await fetch('/api/run-custom', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ casos: rutas.map(r => ({ ruta: r })) })
+    });
+    const data = await res.json();
+    if (!data.resultados) throw new Error('Sin datos');
+    resultsGrid.innerHTML = data.resultados.map(renderCard).join('');
+  } catch (e) {
+    resultsGrid.innerHTML = `<div style="color:var(--danger);">Error: ${e.message}</div>`;
+  }
+};
+}
     // --- Lógica de la UI ---
     async function runSuite() {
       resultsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center;">Analizando...</div>';
@@ -141,25 +240,34 @@
       }
     }
 
-    async function runCustom() {
-      const inputs = customInputs.querySelectorAll('input');
-      const casos = Array.from(inputs).map(i => ({ ruta: i.value.trim() })).filter(c => c.ruta);
-      if (casos.length === 0) return alert('Añade alguna ruta');
+async function runCustom() {
+  const inputs = customInputs.querySelectorAll('input[type="text"]');
+  const conPortada = document.getElementById('optPortada').checked;
+  const verExtracion = document.getElementById('optCompleta').checked ? 'completa' : 'reducida';
 
-      resultsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center;">Analizando...</div>';
-      try {
-        const res = await fetch('/api/run-custom', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ casos })
-        });
-        const data = await res.json();
-        if (!data.resultados) throw new Error('Sin datos');
-        resultsGrid.innerHTML = data.resultados.map(renderCard).join('');
-      } catch (e) {
-        resultsGrid.innerHTML = `<div style="color:var(--danger);">Error: ${e.message}</div>`;
-      }
-    }
+  const casos = Array.from(inputs)
+    .map(i => ({
+      ruta: i.value.trim(),
+      AjustesAUDIO: { conPortada, verExtracion }
+    }))
+    .filter(c => c.ruta);
+
+  if (casos.length === 0) return alert('Añade alguna ruta');
+
+  resultsGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center;">Analizando...</div>';
+  try {
+    const res = await fetch('/api/run-custom', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ casos })
+    });
+    const data = await res.json();
+    if (!data.resultados) throw new Error('Sin datos');
+    resultsGrid.innerHTML = data.resultados.map(renderCard).join('');
+  } catch (e) {
+    resultsGrid.innerHTML = `<div style="color:var(--danger);">Error: ${e.message}</div>`;
+  }
+}
 
     // --- Inputs Dinámicos ---
     function addInput() {

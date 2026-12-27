@@ -16,8 +16,9 @@ const path = require('path');
 // CONFIGURACION DE PRUEBA
 // ============================================================================
 
-// Rutas reales. Corregidas las barras invertidas de la linea 3.
+// Rutas reales (video + audio mezclados en el mismo array).
 const RUTAS_PRUEBA = [
+    // ---- VIDEO ----
     "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 01.mp4",
     "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 02.mp4",
     "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 03.mp4",
@@ -77,6 +78,25 @@ const RUTAS_PRUEBA = [
     //"D:\\ANIME\\amv\\Mario vs Sonic. Épicas Batallas de Rap del Frikismo _ Keyblade.mp4",
     //"D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
     //"D:\\ANIME\\amv\\Yuno vs Lucy. Épicas Batallas de Rap del Frikismo S2 _Keyblade ft. Asuna & Maydawa.mp4",
+
+    // ---- AUDIO (música real) ----
+    'D:\\MÚSICA\\Maroon 5\\Clean Bandit - Rockabye (feat. Sean Paul _ Anne-Marie) [Official Video](MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Coldplay - Hymn For The Weekend (Radio 1_s Big Weekend 2016)(MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Love The Way You Lie ft. Rihanna(MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Fifth Harmony - Work from Home (Official Video) ft. Ty Dolla _ign(MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Kehlani _ G-Eazy - Good Life (from The Fate of the Furious_ The Album) [Official Music Video](MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Khalid - Young Dumb _ Broke (Official Video)(MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Whiskey ft. A_AP Rocky (Audio)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Beautiful Mistakes ft. Megan Thee Stallion (Official Music Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Can_t Leave You Alone ft. Juice WRLD (Official Lyric Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Cold ft. Future (Official Music Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Don_t Wanna Know (Official Music Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Echo ft. blackbear (Official Lyric Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Goodnight Goodnight (Official Music Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Lost (Official Music Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - One Light ft. Bantu (Official Lyric Video)(MP3_160K).mp3',
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3'
 ];
 
 // ============================================================================
@@ -173,6 +193,27 @@ async function inspeccionarPaqueteInterno(LUNA, ruta, etiqueta) {
     try {
         const paquete = crearPaqueteVacioLocal();
         LUNA.normalizarEntrada(paquete, ruta);
+
+        // Detectar si es audio (misma logica que usa LUNA internamente)
+        let esAudio = false;
+        try {
+            const { audioSS, videoSS } = require('../ExtencionesMAP.js');
+            esAudio = LUNA.decidirTipoPorExtension(paquete.rutas, audioSS, videoSS) === 'audio';
+        } catch (e) {
+            // Si no se puede requerir ExtencionesMAP, asumimos video
+            esAudio = false;
+        }
+
+        if (esAudio) {
+            // El pipeline de audio: normalizarEntrada -> procesarAudio -> transformarSalida
+            // procesarAudio NO esta exportado por LUNA, pero LUNA.LUNA() ya lo hace.
+            // Aqui replicamos solo lo observable del paquete interno para audio.
+            console.log('        (archivo de AUDIO: pipeline usa procesarAudio)');
+            // No podemos llamar a procesarAudio (no exportado), asi que dejamos
+            // que LUNA.LUNA() ya haya corrido y mostramos la salida por separado.
+            return;
+        }
+
         await LUNA.extraerDatos(paquete);
         await LUNA.clasificarPorBanderas(paquete);
         LUNA.tomarDecision(paquete);
@@ -231,6 +272,23 @@ async function llamar_a_LUNA() {
     return { LUNA, Clasificacion };
 }
 
+// ============================================================================
+// DETECTAR SI UNA RUTA ES AUDIO (para log y resumen)
+// ============================================================================
+function esRutaAudio(ruta) {
+    try {
+        const { audioSS, videoSS } = require('../ExtencionesMAP.js');
+        const ext = path.extname(ruta).toLowerCase();
+        if (videoSS.includes(ext)) return false;
+        if (audioSS.includes(ext)) return true;
+        return false;
+    } catch (e) {
+        // Fallback por extension conocida
+        const ext = path.extname(ruta).toLowerCase();
+        return ['.mp3', '.flac', '.wav', '.m4a', '.aac', '.ogg', '.wma', '.opus', '.alac', '.aiff'].includes(ext);
+    }
+}
+
 async function ejecutarProbeLUNA2() {
     titulo('PROBE LUNA — RONDA 2 — INICIO');
     console.log('Node version:', process.version);
@@ -278,7 +336,8 @@ async function ejecutarProbeLUNA2() {
 
     for (let i = 0; i < rutasValidas.length; i++) {
         const ruta = rutasValidas[i];
-        console.log(`\n  [${i + 1}/${rutasValidas.length}] ${ruta}`);
+        const esAudio = esRutaAudio(ruta);
+        console.log(`\n  [${i + 1}/${rutasValidas.length}] ${esAudio ? '[AUDIO] ' : '[VIDEO] '}${ruta}`);
 
         const t0 = Date.now();
         let resultado = null;
@@ -297,6 +356,7 @@ async function ejecutarProbeLUNA2() {
             console.error('     !! EXCEPCION:', excepcion && excepcion.stack ? excepcion.stack : excepcion);
             resumen.push({
                 archivo: path.basename(ruta),
+                tipo: esAudio ? 'audio' : 'video',
                 esCC: 'EXC',
                 peli: '-', serie: '-', vari: '-', dur: '-',
                 exito: false
@@ -322,6 +382,29 @@ async function ejecutarProbeLUNA2() {
             console.log('     salida.info.entrega:', resultado.salida.info.entrega);
             console.log('     salida.info.saga:', resultado.salida.info.saga);
         }
+
+        // === NUEVO: campos especificos de AUDIO ===
+        if (resultado && resultado.salida && resultado.salida.audio) {
+            const au = resultado.salida.audio;
+            console.log('     salida.audio.artist:', JSON.stringify(au.artist));
+            console.log('     salida.audio.album:', JSON.stringify(au.album));
+            console.log('     salida.audio.titulo:', JSON.stringify(au.titulo));
+            console.log('     salida.audio.artistSecundario:', JSON.stringify(au.artistSecundario));
+            console.log('     salida.audio.genero:', JSON.stringify(au.genero));
+            console.log('     salida.audio.anio:', JSON.stringify(au.anio));
+            console.log('     salida.audio.pista:', JSON.stringify(au.pista));
+            console.log('     salida.audio.disco:', JSON.stringify(au.disco));
+            console.log('     salida.audio.codec:', JSON.stringify(au.codec));
+            console.log('     salida.audio.bitrate:', JSON.stringify(au.bitrate));
+            console.log('     salida.audio.frecuencia:', JSON.stringify(au.frecuencia));
+            console.log('     salida.audio.canales:', JSON.stringify(au.canales));
+            console.log('     salida.audio.version:', JSON.stringify(au.version));
+            console.log('     salida.audio.formato:', JSON.stringify(au.formato));
+            console.log('     salida.audio.tamano:', JSON.stringify(au.tamano));
+            console.log('     salida.audio.duracion:', JSON.stringify(au.duracion));
+            console.log('     salida.audio.portada:', au.portada ? ('base64(' + au.portada.length + ' chars)') : 'null');
+        }
+
         if (resultado && Array.isArray(resultado.errores) && resultado.errores.length > 0) {
             console.log('     errores:');
             resultado.errores.forEach(e => console.log(`       - [${e.etapa}] ${e.mensaje}`));
@@ -329,15 +412,18 @@ async function ejecutarProbeLUNA2() {
 
         resumen.push({
             archivo: path.basename(ruta),
+            tipo: esAudio ? 'audio' : 'video',
             esCC: resultado && resultado.salida && resultado.salida.esCC || null,
             peli: '?', serie: '?', vari: '?', // se rellena abajo
             dur: resultado && resultado.salida && resultado.salida.duracion,
             exito: !!(resultado && resultado.exito)
         });
 
-        // Inspeccion interna SOLO del primer archivo para no saturar
-        if (i === 0) {
-            await inspeccionarPaqueteInterno(LUNA, ruta, 'archivo #1');
+        // Inspeccion interna SOLO del primer archivo de cada tipo (video y audio)
+        // para no saturar; el de audio no hace nada porque procesarAudio no esta exportado.
+        const yaInspeccionadoTipo = resumen.slice(0, i).some(r => r.tipo === (esAudio ? 'audio' : 'video'));
+        if (!yaInspeccionadoTipo) {
+            await inspeccionarPaqueteInterno(LUNA, ruta, (esAudio ? 'audio' : 'video') + ' #1');
         }
     }
 
@@ -396,15 +482,17 @@ async function ejecutarProbeLUNA2() {
     titulo('RESUMEN TABULAR RONDA 2');
     console.log(
         padRight('ARCHIVO', 55) + ' | ' +
-        padRight('esCC', 8) + ' | ' +
+        padRight('tipo', 6) + ' | ' +
+        padRight('esCC', 10) + ' | ' +
         padRight('duracion', 10) + ' | ' +
         'exito'
     );
-    console.log(linea('-', 90));
+    console.log(linea('-', 100));
     for (const r of resumen) {
         console.log(
             padRight(r.archivo, 55) + ' | ' +
-            padRight(r.esCC, 8) + ' | ' +
+            padRight(r.tipo, 6) + ' | ' +
+            padRight(r.esCC, 10) + ' | ' +
             padRight(r.dur, 10) + ' | ' +
             String(r.exito)
         );

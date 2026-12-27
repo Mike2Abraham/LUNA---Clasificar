@@ -110,10 +110,10 @@ async function procesarDuracionMediainfo(rutasArchivos) {
     }
 }
 
-setTimeout(async() => {
-   const g = await procesarDuracionMediainfo('D:\\ANIME\\Code Geass 2\\[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 03 [BD 1080p].mkv');
-   console.log(g) 
-}, 200);
+//setTimeout(async() => {
+//   const g = await procesarDuracionMediainfo('D:\\ANIME\\Code Geass 2\\[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 03 [BD 1080p].mkv');
+//   console.log(g) 
+//}, 200);
 
 module.exports = {
     procesarDuracionMediainfo,
