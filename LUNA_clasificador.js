@@ -26,6 +26,7 @@ const { guardarLogDebug } = require('./Debug/LUNA_Logger.js');
 const VERSION_LUNA = '1.3.0';
 var seEjecuto = false;
 var seEjecutoIPC = false;
+const DB_NOMBRES_PATH = path.join(__dirname, 'BD', 'luna_db.json');
 
 const { videoSS, audioSS } = require('./ExtencionesMAP.js')
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -471,6 +472,8 @@ async function clasificarPorBanderas(paquete) {
         }
     }
 }
+
+
 /**
  * v1.1.0 — Extrae la fecha de emisión (ej. [15-10-2026]) y la limpia del nombre.
  * Aplica para todos los esCC.
@@ -755,8 +758,31 @@ function separarTituloYNombre(nombreOriginalSinExt) {
 // }
 // ============================================================================
 
-const DB_NOMBRES_PATH = path.join(__dirname, 'BD', 'luna_db.json');
 
+
+let _dbIndices = null;
+
+function construirIndicesDB(db) {
+    if (!db) { _dbIndices = null; return; }
+    const aliasesNorm = {};
+    if (db.aliases && typeof db.aliases === 'object') {
+        for (const [k, v] of Object.entries(db.aliases)) {
+            aliasesNorm[normalizarClaveDB(k)] = v;
+        }
+    }
+    const categorias = {};
+    if (db.categorias && typeof db.categorias === 'object') {
+        for (const [cat, bucket] of Object.entries(db.categorias)) {
+            if (!bucket || !bucket.nombres) continue;
+            const mapa = {};
+            for (const [k, entrada] of Object.entries(bucket.nombres)) {
+                mapa[normalizarClaveDB(k)] = { keyCatalogo: k, entrada };
+            }
+            categorias[cat] = mapa;
+        }
+    }
+    _dbIndices = { aliasesNorm, categorias };
+}
 let _dbCache = null;
 let _dbCargada = false;
 let _dbError = null;
@@ -771,6 +797,7 @@ function cargarDB() {
         }
         const raw = fs.readFileSync(DB_NOMBRES_PATH, 'utf8');
         _dbCache = JSON.parse(raw);
+        construirIndicesDB(_dbCache);   // <-- NUEVO
         return _dbCache;
     } catch (e) {
         _dbError = e.message;
@@ -869,12 +896,16 @@ function buscarEnCategoriaDB(db, nombreLimpio, categoria) {
     const claves = variantesClaveDB(nombreLimpio);
     if (!claves.length) return null;
 
+    const indices = _dbIndices;
+    const mapaCat = indices && indices.categorias && indices.categorias[categoria];
+    if (!mapaCat) return null;
+
     for (const claveOriginal of claves) {
-        // 1. Resolver aliases (pueden encadenarse, max 3 saltos)
+        // 1. Resolver aliases con índice O(1)
         let clave = claveOriginal;
-        if (db.aliases) {
+        if (indices && indices.aliasesNorm) {
             for (let salto = 0; salto < 3; salto++) {
-                const destino = db.aliases[clave] || Object.entries(db.aliases).find(([k]) => normalizarClaveDB(k) === clave)?.[1];
+                const destino = indices.aliasesNorm[clave];
                 if (!destino) break;
                 const destinoNorm = normalizarClaveDB(destino);
                 if (!destinoNorm || destinoNorm === clave) break;
@@ -882,28 +913,26 @@ function buscarEnCategoriaDB(db, nombreLimpio, categoria) {
             }
         }
 
-        // 2. Match exacto por clave normalizada
-        for (const [keyCatalogo, entrada] of Object.entries(bucket.nombres)) {
-            const keyNorm = normalizarClaveDB(keyCatalogo);
-            if (keyNorm === clave) {
-                return {
-                    categoria,
-                    nombreOficial: entrada.nombreOficial || keyCatalogo,
-                    confianza: entrada.confianza || 1.0,
-                    viaAlias: clave !== claveOriginal
-                };
-            }
+        // 2. Match exacto O(1)
+        const exacto = mapaCat[clave];
+        if (exacto) {
+            return {
+                categoria,
+                nombreOficial: exacto.entrada.nombreOficial || exacto.keyCatalogo,
+                confianza: exacto.entrada.confianza || 1.0,
+                viaAlias: clave !== claveOriginal
+            };
         }
 
-        // 3. Match por prefijo comparando versiones normalizadas
-        for (const [keyCatalogo, entrada] of Object.entries(bucket.nombres)) {
-            const keyNorm = normalizarClaveDB(keyCatalogo);
+        // 3. Match por prefijo: recorre solo las claves de esta categoría (O(N_cat))
+        //    pero una sola vez por variante, no dos (exacto ya se resolvió arriba).
+        for (const [keyNorm, item] of Object.entries(mapaCat)) {
             if (keyNorm.length < 4) continue;
             if (clave.startsWith(keyNorm + ' ')) {
                 return {
                     categoria,
-                    nombreOficial: entrada.nombreOficial || keyCatalogo,
-                    confianza: entrada.confianza || 1.0,
+                    nombreOficial: item.entrada.nombreOficial || item.keyCatalogo,
+                    confianza: item.entrada.confianza || 1.0,
                     viaAlias: false,
                     viaPrefijo: true
                 };
