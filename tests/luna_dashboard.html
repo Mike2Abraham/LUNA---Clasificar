@@ -177,7 +177,7 @@ function renderCard(item) {
       ${portadaHtml}
       <div class="card-header">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <button class="btn btn-secondary" id="runGtaBtn">Solo GTA VI</button>
+          <button class="btn btn-secondary" id="runGtaBtn"LUNA</button>
           <span class="card-cat">${item.categoriaHumana || 'Desconocido'}</span>
           <span style="display:flex; gap:6px;">
             ${audioBadge}
@@ -217,7 +217,13 @@ function renderCard(item) {
     const res = await fetch('/api/run-custom', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ casos: rutas.map(r => ({ ruta: r })) })
+      body: JSON.stringify({ casos: rutas.map(r => ({
+          ruta: r,
+          AjustesAUDIO: {
+              conPortada: document.getElementById('optPortada').checked,
+              verExtracion: document.getElementById('optCompleta').checked ? 'completa' : 'reducida'
+          }
+      })) })
     });
     const data = await res.json();
     if (!data.resultados) throw new Error('Sin datos');

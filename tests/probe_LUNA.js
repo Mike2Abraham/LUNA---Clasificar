@@ -19,10 +19,10 @@ const path = require('path');
 // Rutas reales (video + audio mezclados en el mismo array).
 const RUTAS_PRUEBA = [
     // ---- VIDEO ----
-    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 01.mp4",
-    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 02.mp4",
-    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 03.mp4",
-    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 04.mp4",
+    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 01.mp4",
+    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 02.mp4",
+    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 03.mp4",
+    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 04.mp4",
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Exatlon Mexico [T10] - [TX] [037].mp4',
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Novia - 107 [15-10-2026] [Corregido].mp4',
     //'D:\\ANIME\\Code Geass 2\\[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 11 [BD 1080p].mkv',
@@ -30,9 +30,6 @@ const RUTAS_PRUEBA = [
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Dueña de Mi - 139 [16-10-2026].mp4',
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Mujer Prohibida - 061 [FINAL].mp4',
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\pocoyo (2) [12-2-26].mp4',
-    //'D:\\ANIME\\Peliculas\\El Señor de los Anillos - Las Dos Torres.mkv',
-    //'D:\\ANIME\\Peliculas\\Harry Potter La Piedra Filosofal.mkv',
-    //'D:\\ANIME\\Peliculas\\John Wick 4.mkv',
     //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\#Zombie Sagashitemasu 3 Sub Español Online gratis — JkAnime.mp4',
     //'D:\\MÚSICA\\NEW\\Bebe_Rexha_-_Im_A_Mess_[Official_Music_Video](360p).mp4',
     //'D:\\MÚSICA\\NEW\\Evanescence - Bring Me To Life (Official Music Video)(720P_HD).mp4',
@@ -45,12 +42,15 @@ const RUTAS_PRUEBA = [
     //"D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_030541.mp4",
     //"D:\\PELIS\\YOUTUBE\\vide025\\bios sec.mp4",
     //"D:\\PELIS\\YOUTUBE\\video26\\FINAL.mp4",
+    //'D:\\ANIME\\Novela\\Ciudad Lejana 138.mp4',
+    //'D:\\ANIME\\Novela\\Ciudad Lejana 137.mp4',
+    //'D:\\ANIME\\Novela\\Ciudad Lejana 139.mp4',
     //"D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_031341.mp4",
     //"D:\\ANIME\\amv\\Kazuma Satou vs Subaru Natsuki __ Batallas de Rap Random __ Midoriya.mp4",
     //"D:\\ANIME\\amv\\Epicas batallas de rap del frikismo - Eren Jaeger vs. Kirito.mp4",
     //"D:\\ANIME\\amv\\Dua Lipa - Love Again (Official Music Video).mp4",
     //"D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
-    //'D:\\MÚSICA\\NEW\\Yomil y el Dany - SANTA 2 (video oficial) _drill(480P)_1.mp4'
+    //'D:\\MÚSICA\\NEW\\Yomil y el Dany - SANTA 2 (video oficial) _drill(480P)_1.mp4',
     //"D:\\ANIME\\amv\\「AMV」Call Me War(360P).mp4",
     //"D:\\ANIME\\amv\\AIM WIND X 𓂀 MANTRAS DE ENERGÍA「Official AMV」(480P).mp4",
     //"D:\\ANIME\\amv\\AIM_WIND_X_-_Que_sepas_quién_Soy_ft_Be_Hero_X_-_AMV_4KJ(360p).mp4",
@@ -96,7 +96,22 @@ const RUTAS_PRUEBA = [
     'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Goodnight Goodnight (Official Music Video)(MP3_160K).mp3',
     'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Lost (Official Music Video)(MP3_160K).mp3',
     'D:\\MÚSICA\\Maroon 5\\Maroon 5 - One Light ft. Bantu (Official Lyric Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3'
+    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
+
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-01 Starting From Zero (feat. Micha.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-02 That\'s It (feat. Future & Metro.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-03 AHH YEA.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-04 RHYNO.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-05 Sexy Magic.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-06 Flower In A Hurricane.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-07 Go Easy.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-08 Last Thing You Need.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-09 X.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-10 Suzuki.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-11 Macacao 2000.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-12 Dance With Me (feat. elkan).m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-13 Bigger.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-14 COUNT UP.m4a',
 ];
 
 // ============================================================================
@@ -301,34 +316,34 @@ async function ejecutarProbeLUNA2() {
     sub('PASO 1: cargando modulos');
 
     const { LUNA, Clasificacion } = await llamar_a_LUNA();
-
-    // ---- 2. Verificar existencia de cada ruta ----
-    sub('PASO 2: verificando existencia de rutas');
-    const rutasValidas = [];
-    const rutasInvalidas = [];
-    for (const r of RUTAS_PRUEBA) {
-        try {
-            const st = fs.statSync(r);
-            console.log(`  OK   [${st.isFile() ? 'file' : 'dir'}] ${r}`);
-            if (st.isFile()) rutasValidas.push(r);
-            else rutasInvalidas.push({ ruta: r, motivo: 'no es archivo' });
-        } catch (e) {
-            console.log(`  FAIL ${r}`);
-            console.log(`       motivo: ${e.code || e.message}`);
-            rutasInvalidas.push({ ruta: r, motivo: e.code || e.message });
-        }
-    }
-    console.log(`\n  Validas: ${rutasValidas.length} / ${RUTAS_PRUEBA.length}`);
-    if (rutasInvalidas.length > 0) {
-        console.log('  Invalidas:');
-        rutasInvalidas.forEach(x => console.log(`    - ${x.ruta}  (${x.motivo})`));
-    }
-
-    if (rutasValidas.length === 0) {
-        console.error('\n  !! No hay rutas validas. Abortando ronda 2.');
-        return;
-    }
-
+//
+    //// ---- 2. Verificar existencia de cada ruta ----
+    //sub('PASO 2: verificando existencia de rutas');
+    //const rutasValidas = [];
+    //const rutasInvalidas = [];
+    //for (const r of RUTAS_PRUEBA) {
+    //    try {
+    //        const st = fs.statSync(r);
+    //        console.log(`  OK   [${st.isFile() ? 'file' : 'dir'}] ${r}`);
+    //        if (st.isFile()) rutasValidas.push(r);
+    //        else rutasInvalidas.push({ ruta: r, motivo: 'no es archivo' });
+    //    } catch (e) {
+    //        console.log(`  FAIL ${r}`);
+    //        console.log(`       motivo: ${e.code || e.message}`);
+    //        rutasInvalidas.push({ ruta: r, motivo: e.code || e.message });
+    //    }
+    //}
+    //console.log(`\n  Validas: ${rutasValidas.length} / ${RUTAS_PRUEBA.length}`);
+    //if (rutasInvalidas.length > 0) {
+    //    console.log('  Invalidas:');
+    //    rutasInvalidas.forEach(x => console.log(`    - ${x.ruta}  (${x.motivo})`));
+    //}
+//
+    //if (rutasValidas.length === 0) {
+    //    console.error('\n  !! No hay rutas validas. Abortando ronda 2.');
+    //    return;
+    //}
+//
     // ---- 3. Correr LUNA() string simple, una por una ----
     sub('PASO 3: LUNA() string simple — una por una');
 
@@ -501,8 +516,71 @@ async function ejecutarProbeLUNA2() {
     titulo('PROBE LUNA — RONDA 2 — FIN');
 }
 
+// ============================================================================
+// TESTS DE AJUSTES
+// Manda a LUNA() las RUTAS_PRUEBA tal cual, con ajustes, y muestra lo que
+// devuelve. No separa video/audio, no inventa binarios, no verifica nada.
+// ============================================================================
 
-setTimeout(() => {
-    ejecutarProbeLUNA2();
+// ============================================================================
+// TESTS DE AJUSTES
+// ============================================================================
+
+async function ejecutarTestsAjustes() {
+    const LUNA = require('../LUNA_clasificador.js');
+    LUNA.setBinariosFromFolder('D:\\NAtifevierddd\\ffmpeg-static');
+
+    titulo('TESTS DE AJUSTES');
+
+    //sub('1. RUTAS_PRUEBA como array de strings');
+    //try {
+    //    const res = await LUNA.LUNA(RUTAS_PRUEBA);
+    //    console.log('      salida:', safeStringify(res && res.salida));
+    //    console.log('      errores:', safeStringify(res && res.errores));
+    //} catch (e) {
+    //    console.error('      !! EXCEPCION:', e && e.stack ? e.stack : e);
+    //}
+
+    //sub('2. RUTAS_PRUEBA como array de configs con ajustes');
+    //try {
+    //    const entrada = RUTAS_PRUEBA.map(r => ({
+    //        ruta: r,
+    //        AjustesVIDEO: { sin_metadato: false, metadatos: [{ clave: 'test', valor: 'camara' }] },
+    //        AjustesAUDIO: { sin_metadato: false }
+    //    }));
+    //    const res = await LUNA.LUNA(entrada);
+    //    console.log('      salida:', safeStringify(res && res.salida));
+    //    console.log('      errores:', safeStringify(res && res.errores));
+    //} catch (e) {
+    //    console.error('      !! EXCEPCION:', e && e.stack ? e.stack : e);
+    //}
+
+    sub('3. RUTAS_PRUEBA como array de configs con sin_metadato = true');
+    try {
+        const entrada = RUTAS_PRUEBA.map(r => ({
+            ruta: r,
+            AjustesVIDEO: {
+                sin_metadato: false,
+                //conMiniaturas: true, 
+                metadatos: [{ clave: 'test', valor: 'camara' }]
+            },
+            AjustesAUDIO: {
+                sin_metadato: false,
+                verExtracion: 'completa',
+                conPortada: true
+            },
+        }));
+        const res = await LUNA.LUNA(entrada);
+        console.log('      salida:', safeStringify(res && res.salida));
+        console.log('      errores:', safeStringify(res && res.errores));
+    } catch (e) {
+        console.error('      !! EXCEPCION:', e && e.stack ? e.stack : e);
+    }
+}
+
+setTimeout(async() => {
+    //ejecutarProbeLUNA2();
+    ejecutarTestsAjustes();
+
 }, 3000);
 module.exports = { ejecutarProbeLUNA2 };

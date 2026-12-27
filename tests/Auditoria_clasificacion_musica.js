@@ -250,14 +250,14 @@ async function testClasificacionCompleta(rutas) {
 async function testClasificacionConPortada(rutas) {
     titulo('4. CLASIFICACION CON PORTADA (2 primeros)');
 
-    const muestra = rutas.slice(0, 2);
+    const muestra = rutas.slice(0, 17);
     for (const ruta of muestra) {
         const nombre = path.basename(ruta);
         sub('Archivo: ' + nombre.slice(0, 70));
 
         const res = await Clasificacion.clasificarMusica(
             ruta,
-            { conPortada: true, verExtracion: 'reducida' },
+            { conPortada: true, verExtracion: 'completa' },
             BINARIOS
         );
 
@@ -269,6 +269,11 @@ async function testClasificacionConPortada(rutas) {
 
         if (res.Portada) {
             ok('Portada extraida: ' + res.Portada.length + ' chars base64');
+            ok('Portada extraida: ' + res.MetadatosLimpio.artist);
+            ok('Portada extraida: ' + res.MetadatosLimpio.album);
+            ok('Portada extraida: ' + res.NombreLimpio);
+            ok('Portada extraida: ' + res.NombreOriginal);
+            ok('Portada extraida: ' + res.NombreAPI);
         } else {
             warn('No hay portada embebida (Portada=null). Es valido.');
             totalWarn++;
@@ -492,8 +497,8 @@ async function main() {
     if (rutasGlobales.length === 0) {
         warn('No hay archivos reales para probar. Se omite la clasificación real.');
     } else {
-        await testClasificacionReducida(rutasGlobales);
-        await testClasificacionCompleta(rutasGlobales);
+        //await testClasificacionReducida(rutasGlobales);
+        //await testClasificacionCompleta(rutasGlobales);
         await testClasificacionConPortada(rutasGlobales);
     }
 

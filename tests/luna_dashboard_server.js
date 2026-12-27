@@ -164,7 +164,7 @@ function serializeResult(item, data) {
 
     // Portada: data URL si existe
     if (au.portada && typeof au.portada === 'string' && au.portada.length > 0) {
-      const mime = (au.metadatosExtraidos && au.metadatosExtraidos._portadaMime) || 'image/jpeg';
+      const mime = au.portadaMime || 'image/jpeg';
       base.portada = `data:${mime};base64,${au.portada}`;
       base.portadaMime = mime;
     }
@@ -230,7 +230,10 @@ async function ejecutarCasos(casos) {
 
   for (const caso of casos) {
     try {
-      const resultado = await LUNA.LUNA(caso.ruta);
+      const entrada = caso.AjustesAUDIO
+          ? { ruta: caso.ruta, AjustesAUDIO: caso.AjustesAUDIO }
+          : caso.ruta;
+      const resultado = await LUNA.LUNA(entrada);
       resultados.push(serializeResult(caso, resultado));
     } catch (error) {
       resultados.push({
@@ -330,12 +333,16 @@ const server = http.createServer(async (req, res) => {
       const casos = Array.isArray(body.casos) ? body.casos : [];
 
       const limpios = casos
-        .map((c, i) => {
-          const ruta = typeof c?.ruta === 'string' ? c.ruta.trim() : '';
-          if (!ruta) return null;
-          return { id: `custom-${i + 1}`, ruta };
-        })
-        .filter(Boolean);
+          .map((c, i) => {
+              const ruta = typeof c?.ruta === 'string' ? c.ruta.trim() : '';
+              if (!ruta) return null;
+              const out = { id: `custom-${i + 1}`, ruta };
+              if (c.AjustesAUDIO && typeof c.AjustesAUDIO === 'object') {
+                  out.AjustesAUDIO = c.AjustesAUDIO;
+              }
+              return out;
+          })
+          .filter(Boolean);
 
       if (limpios.length === 0) {
         res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });

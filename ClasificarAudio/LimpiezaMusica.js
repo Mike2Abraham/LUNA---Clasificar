@@ -185,6 +185,8 @@ function cleanAlbumName(album) {
         .replace(/\b(mp3|flac|wav|m4a|aac|ogg|wma|opus|alac|aiff)\b[^ ]*/gi, '')
         .replace(/\b(\d{1,3}\s?kbps|\d{1,3}k)\b/gi, '')
         .replace(/[_]+/g, ' ')
+        .replace(/\s*VEVO\s*$/i, '')              // quita VEVO al final
+        //.replace(/([a-záéíóúñü])(\d)/gi, '$1 $2') // separa letra+número
         .replace(/\s{2,}/g, ' ')
         .trim();
 

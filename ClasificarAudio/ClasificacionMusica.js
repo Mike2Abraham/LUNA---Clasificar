@@ -39,7 +39,17 @@ function limpiarString(v) {
     const s = String(v).trim();
     return s.length ? s : null;
 }
-
+// ============================================================================
+// MIME DE PORTADA
+// Centraliza el MIME de la portada. Lo toma de la extracción si existe;
+// si no, cae a image/jpeg.
+// ============================================================================
+function obtenerPortadaMime(extraccionMeta) {
+    if (extraccionMeta && typeof extraccionMeta.portadaMime === 'string' && extraccionMeta.portadaMime.trim()) {
+        return extraccionMeta.portadaMime.trim();
+    }
+    return 'image/jpeg';
+}
 function formatearTamano(bytes) {
     if (bytes === null || bytes === undefined || isNaN(bytes)) return '0 B';
     const unidades = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -283,6 +293,7 @@ async function clasificarMusica(rutaArchivo, ajustes, binarios) {
 
     const datosExtraidos = extraccion.datos || {};
     const verExtracion = (extraccion.meta && extraccion.meta.verExtracion) || 'reducida';
+    const portadaMime = obtenerPortadaMime(extraccion.meta);
 
    // 2. Detectar artista del nombre SIEMPRE (para quitar el prefijo de NombreLimpio)
     let artistaPostizo = null;
@@ -374,6 +385,7 @@ async function clasificarMusica(rutaArchivo, ajustes, binarios) {
         NombreAPI: limpieza.NombreAPI || null,  
         NombreSinExtencion: limpieza.NombreAPI || null,
         Portada: datosExtraidos.portada || null,
+        PortadaMime: datosExtraidos.portada ? portadaMime : null,
         MetadatosLimpio: metadatosLimpio,
         MetadatosExtraidos: metadatosExtraidos,
         FechaDeCreacion: fechaCreacion,
@@ -397,6 +409,8 @@ module.exports = {
     NO_VERSION_COMPLETA,
     CAMPOS_COMPLETA,
     VERSIONES_CONOCIDAS,
+
+    obtenerPortadaMime,
 
     // Helpers para tests / debug
     detectarArtistaPostizo,

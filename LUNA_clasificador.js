@@ -1614,6 +1614,7 @@ function transformarSalida(paquete) {
                     formato: a.Formato,
                     duracion: a.duracion,
                     portada: a.Portada,
+                    portadaMime: a.PortadaMime || null,
                     metadatosExtraidos: a.MetadatosExtraidos,
                     metadatosLimpio: a.MetadatosLimpio
                 }

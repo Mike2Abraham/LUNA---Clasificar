@@ -33,7 +33,22 @@ const ARCHIVOS = [
     'Maroon 5 - Goodnight Goodnight (Official Music Video)(MP3_160K).mp3',
     'Maroon 5 - Lost (Official Music Video)(MP3_160K).mp3',
     'Maroon 5 - One Light ft. Bantu (Official Lyric Video)(MP3_160K).mp3',
-    'Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3'
+    'Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
+
+        'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-01 Starting From Zero (feat. Micha.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-02 That\'s It (feat. Future & Metro.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-03 AHH YEA.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-04 RHYNO.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-05 Sexy Magic.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-06 Flower In A Hurricane.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-07 Go Easy.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-08 Last Thing You Need.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-09 X.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-10 Suzuki.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-11 Macacao 2000.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-12 Dance With Me (feat. elkan).m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-13 Bigger.m4a',
+    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-14 COUNT UP.m4a',
 ];
 
 const BINARIOS = {
