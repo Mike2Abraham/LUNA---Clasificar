@@ -256,16 +256,7 @@ function parseDuracionSegundos(str) {
     if (partes.length === 3) return partes[0] * 3600 + partes[1] * 60 + partes[2];
     return 0;
 }
-function decidirTipoPorExtension(rutas, audioSS, videoSS) {
-    if (!Array.isArray(rutas) || rutas.length === 0) return 'video';
-
-    const ext = path.extname(rutas[0]).toLowerCase();
-
-    // Prioridad: si está en videoSS, es video (contenedores de video ganan)
-    if (videoSS.includes(ext)) return 'video';
-    if (audioSS.includes(ext)) return 'audio';
-    return 'video'; // fallback
-}
+ 
 // ============================================================================
 // PAQUETE DE TRABAJO
 // ============================================================================
@@ -1650,7 +1641,7 @@ module.exports = {
     transformarSalida,
     exponerResultado,
 
-    decidirTipoPorExtension,
+    procesarLoteMixto,
 
     // DB / reclasificacion
     reclasificarDesdeDB,
