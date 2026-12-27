@@ -22,6 +22,9 @@
     "assets/6.png",
     "assets/7.png",
     "LUNA.js",
+    "ClasificarAudio/ClasificacionMusica.js",
+    "ClasificarAudio/ExtractorMusica.js",
+    "ClasificarAudio/LimpiezaMusica.js",
     "Servicios/ProcesosCore.js",
     "Servicios/ResolverPathffmpeg.js",
     "BD/luna_db.json"

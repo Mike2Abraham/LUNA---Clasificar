@@ -19,65 +19,65 @@ const path = require('path');
 // Rutas reales (video + audio mezclados en el mismo array).
 const RUTAS_PRUEBA = [
     // ---- VIDEO ----
-    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 01.mp4",
-    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 02.mp4",
-    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 03.mp4",
-    //"D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 04.mp4",
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Exatlon Mexico [T10] - [TX] [037].mp4',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Novia - 107 [15-10-2026] [Corregido].mp4',
-    //'D:\\ANIME\\Code Geass 2\\[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 11 [BD 1080p].mkv',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Isla de Las Tentaciones [T11] - [Debate - 005].mp4',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Dueña de Mi - 139 [16-10-2026].mp4',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Mujer Prohibida - 061 [FINAL].mp4',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\pocoyo (2) [12-2-26].mp4',
-    //'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\#Zombie Sagashitemasu 3 Sub Español Online gratis — JkAnime.mp4',
-    //'D:\\MÚSICA\\NEW\\Bebe_Rexha_-_Im_A_Mess_[Official_Music_Video](360p).mp4',
-    //'D:\\MÚSICA\\NEW\\Evanescence - Bring Me To Life (Official Music Video)(720P_HD).mp4',
-    //'D:\\MÚSICA\\NEW\\VID_20261101_143022.mp4',
-    //'D:\\MÚSICA\\NEW\\Screen_Recording_20250713-012858_Chrome.mp4',
-    //'D:\\MÚSICA\\NEW\\ScreenCapture_20261101-143022.mp4',
-    //'D:\\MÚSICA\\NEW\\ScreenRecord_20261101-143022.mp4',
-    //"D:\\AA-PC\\8 Gadget Pack Windows 10\\houses\\new\\Screen_Recording_20260630-062254_Chrome.mp4",
-    //"D:\\COSAS DE CELULAR\\Movies\\Screen_Recording_20241030-143737_Lite.mp4",
-    //"D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_030541.mp4",
-    //"D:\\PELIS\\YOUTUBE\\vide025\\bios sec.mp4",
-    //"D:\\PELIS\\YOUTUBE\\video26\\FINAL.mp4",
-    //'D:\\ANIME\\Novela\\Ciudad Lejana 138.mp4',
-    //'D:\\ANIME\\Novela\\Ciudad Lejana 137.mp4',
-    //'D:\\ANIME\\Novela\\Ciudad Lejana 139.mp4',
-    //"D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_031341.mp4",
-    //"D:\\ANIME\\amv\\Kazuma Satou vs Subaru Natsuki __ Batallas de Rap Random __ Midoriya.mp4",
-    //"D:\\ANIME\\amv\\Epicas batallas de rap del frikismo - Eren Jaeger vs. Kirito.mp4",
-    //"D:\\ANIME\\amv\\Dua Lipa - Love Again (Official Music Video).mp4",
-    //"D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
-    //'D:\\MÚSICA\\NEW\\Yomil y el Dany - SANTA 2 (video oficial) _drill(480P)_1.mp4',
-    //"D:\\ANIME\\amv\\「AMV」Call Me War(360P).mp4",
-    //"D:\\ANIME\\amv\\AIM WIND X 𓂀 MANTRAS DE ENERGÍA「Official AMV」(480P).mp4",
-    //"D:\\ANIME\\amv\\AIM_WIND_X_-_Que_sepas_quién_Soy_ft_Be_Hero_X_-_AMV_4KJ(360p).mp4",
-    //"D:\\ANIME\\amv\\ANIME_VS_VIDEOJUEGOS_-_Especial_5k_PT.2_-_DarkStar_ft_Varios_artistas.mp4",
-    //"D:\\ANIME\\amv\\Ash Ketchum vs Yugi Muto. Épicas Batallas de Rap del Frikismo T2_ Keyblade (Low).mp4",
-    //"D:\\ANIME\\amv\\BAD_BUNNY_VS_BUGS_BUNNY_-_BATALLAS_VIRALES_DE_TRAP_-_ROMA_NOLAVOZ_-_Videoclip_Oficial_(144p).mp4",
-    //"D:\\ANIME\\amv\\Batman vs Iron man, picas Batallas de Rap del Frikismo _ Keyblade - YouTube.mp4",
-    //"D:\\ANIME\\amv\\Crossing Field - Subtitulado Al Español - Sword Art Online OP1.mp4",
-    //"D:\\ANIME\\amv\\Deadpool vs Deathstroke. Épicas Batallas de Rap del Frikismo _ Keyblade.mp4",
-    //"D:\\ANIME\\amv\\Dua Lipa - Love Again (Official Music Video).mp4",
-    //"D:\\ANIME\\amv\\El rap del anime himno del otaku.mp4",
-    //"D:\\ANIME\\amv\\Épicas batallas de rap del frikismo - Eren Jaeger vs. Kirito.mp4",
-    //"D:\\ANIME\\amv\\Épicas batallas de rap del frikismo - Kira vs. L.mp4",
-    //"D:\\ANIME\\amv\\Finn vs Mordecai. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Kinox y Vau Boy.mp4",
-    //"D:\\ANIME\\amv\\Generaciones_del_Anime_-_MACRO_BATALLA_DE_RAP_-_Kballero_ft_Keyto_-_Mas_Prod_Hollywoodlegends360p.mp4",
-    //"D:\\ANIME\\amv\\Goku vs Naruto 2. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Mediyak, Sharkness & Cyclo.mp4",
-    //"D:\\ANIME\\amv\\Goku vs Naruto. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Mediyak.mp4",
-    //"D:\\ANIME\\amv\\Jujutsu Kaisen.mp4",
-    //"D:\\ANIME\\amv\\Kazuma Satou vs Subaru Natsuki -_ Batallas de Rap Random _ Midorya.mp4",
-    //"D:\\ANIME\\amv\\Ken_Kaneki_vs_Shinichi_Izumi_-_Épicas_Batallas_de_Rap_del_Frikismo__Keyblade_(Low).mp4",
-    //"D:\\ANIME\\amv\\King Kong vs Godzilla. picas Batallas de Rap del Frikismo _ Keyblade - YouTube.mp4",
-    //"D:\\ANIME\\amv\\LAS 3 GRANDES MENTIRAS DEL ANIME.mp4",
-    //"D:\\ANIME\\amv\\Light Yagami vs Lelouch Lamperouge. Épicas Batallas de Rap del Frikismo S2 _Keyblade.mp4",
-    //"D:\\ANIME\\amv\\Luffy vs Ichigo. Épicas Batallas de Rap del Frikismo S2 _Keyblade ft. Sharkness & Miree.mp4",
-    //"D:\\ANIME\\amv\\Mario vs Sonic. Épicas Batallas de Rap del Frikismo _ Keyblade.mp4",
-    //"D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
-    //"D:\\ANIME\\amv\\Yuno vs Lucy. Épicas Batallas de Rap del Frikismo S2 _Keyblade ft. Asuna & Maydawa.mp4",
+    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 01.mp4",
+    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 02.mp4",
+    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 03.mp4",
+    "D:\\ANIME\\Bewitched Agnes\\Bewitched Agnes - 04.mp4",
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Exatlon Mexico [T10] - [TX] [037].mp4',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Novia - 107 [15-10-2026] [Corregido].mp4',
+    'D:\\ANIME\\Code Geass 2\\[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 11 [BD 1080p].mkv',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Isla de Las Tentaciones [T11] - [Debate - 005].mp4',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Dueña de Mi - 139 [16-10-2026].mp4',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Mujer Prohibida - 061 [FINAL].mp4',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\pocoyo (2) [12-2-26].mp4',
+    'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\#Zombie Sagashitemasu 3 Sub Español Online gratis — JkAnime.mp4',
+    'D:\\MÚSICA\\NEW\\Bebe_Rexha_-_Im_A_Mess_[Official_Music_Video](360p).mp4',
+    'D:\\MÚSICA\\NEW\\Evanescence - Bring Me To Life (Official Music Video)(720P_HD).mp4',
+    'D:\\MÚSICA\\NEW\\VID_20261101_143022.mp4',
+    'D:\\MÚSICA\\NEW\\Screen_Recording_20250713-012858_Chrome.mp4',
+    'D:\\MÚSICA\\NEW\\ScreenCapture_20261101-143022.mp4',
+    'D:\\MÚSICA\\NEW\\ScreenRecord_20261101-143022.mp4',
+    "D:\\AA-PC\\8 Gadget Pack Windows 10\\houses\\new\\Screen_Recording_20260630-062254_Chrome.mp4",
+    "D:\\COSAS DE CELULAR\\Movies\\Screen_Recording_20241030-143737_Lite.mp4",
+    "D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_030541.mp4",
+    "D:\\PELIS\\YOUTUBE\\vide025\\bios sec.mp4",
+    "D:\\PELIS\\YOUTUBE\\video26\\FINAL.mp4",
+    'D:\\ANIME\\Novela\\Ciudad Lejana 138.mp4',
+    'D:\\ANIME\\Novela\\Ciudad Lejana 137.mp4',
+    'D:\\ANIME\\Novela\\Ciudad Lejana 139.mp4',
+    "D:\\PELIS\\YOUTUBE\\quitar clave\\20241209_031341.mp4",
+    "D:\\ANIME\\amv\\Kazuma Satou vs Subaru Natsuki __ Batallas de Rap Random __ Midoriya.mp4",
+    "D:\\ANIME\\amv\\Epicas batallas de rap del frikismo - Eren Jaeger vs. Kirito.mp4",
+    "D:\\ANIME\\amv\\Dua Lipa - Love Again (Official Music Video).mp4",
+    "D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
+    'D:\\MÚSICA\\NEW\\Yomil y el Dany - SANTA 2 (video oficial) _drill(480P)_1.mp4',
+    "D:\\ANIME\\amv\\「AMV」Call Me War(360P).mp4",
+    "D:\\ANIME\\amv\\AIM WIND X 𓂀 MANTRAS DE ENERGÍA「Official AMV」(480P).mp4",
+    "D:\\ANIME\\amv\\AIM_WIND_X_-_Que_sepas_quién_Soy_ft_Be_Hero_X_-_AMV_4KJ(360p).mp4",
+    "D:\\ANIME\\amv\\ANIME_VS_VIDEOJUEGOS_-_Especial_5k_PT.2_-_DarkStar_ft_Varios_artistas.mp4",
+    "D:\\ANIME\\amv\\Ash Ketchum vs Yugi Muto. Épicas Batallas de Rap del Frikismo T2_ Keyblade (Low).mp4",
+    "D:\\ANIME\\amv\\BAD_BUNNY_VS_BUGS_BUNNY_-_BATALLAS_VIRALES_DE_TRAP_-_ROMA_NOLAVOZ_-_Videoclip_Oficial_(144p).mp4",
+    "D:\\ANIME\\amv\\Batman vs Iron man, picas Batallas de Rap del Frikismo _ Keyblade - YouTube.mp4",
+    "D:\\ANIME\\amv\\Crossing Field - Subtitulado Al Español - Sword Art Online OP1.mp4",
+    "D:\\ANIME\\amv\\Deadpool vs Deathstroke. Épicas Batallas de Rap del Frikismo _ Keyblade.mp4",
+    "D:\\ANIME\\amv\\Dua Lipa - Love Again (Official Music Video).mp4",
+    "D:\\ANIME\\amv\\El rap del anime himno del otaku.mp4",
+    "D:\\ANIME\\amv\\Épicas batallas de rap del frikismo - Eren Jaeger vs. Kirito.mp4",
+    "D:\\ANIME\\amv\\Épicas batallas de rap del frikismo - Kira vs. L.mp4",
+    "D:\\ANIME\\amv\\Finn vs Mordecai. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Kinox y Vau Boy.mp4",
+    "D:\\ANIME\\amv\\Generaciones_del_Anime_-_MACRO_BATALLA_DE_RAP_-_Kballero_ft_Keyto_-_Mas_Prod_Hollywoodlegends360p.mp4",
+    "D:\\ANIME\\amv\\Goku vs Naruto 2. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Mediyak, Sharkness & Cyclo.mp4",
+    "D:\\ANIME\\amv\\Goku vs Naruto. Épicas Batallas de Rap del Frikismo _ Keyblade ft. Mediyak.mp4",
+    "D:\\ANIME\\amv\\Jujutsu Kaisen.mp4",
+    "D:\\ANIME\\amv\\Kazuma Satou vs Subaru Natsuki -_ Batallas de Rap Random _ Midorya.mp4",
+    "D:\\ANIME\\amv\\Ken_Kaneki_vs_Shinichi_Izumi_-_Épicas_Batallas_de_Rap_del_Frikismo__Keyblade_(Low).mp4",
+    "D:\\ANIME\\amv\\King Kong vs Godzilla. picas Batallas de Rap del Frikismo _ Keyblade - YouTube.mp4",
+    "D:\\ANIME\\amv\\LAS 3 GRANDES MENTIRAS DEL ANIME.mp4",
+    "D:\\ANIME\\amv\\Light Yagami vs Lelouch Lamperouge. Épicas Batallas de Rap del Frikismo S2 _Keyblade.mp4",
+    "D:\\ANIME\\amv\\Luffy vs Ichigo. Épicas Batallas de Rap del Frikismo S2 _Keyblade ft. Sharkness & Miree.mp4",
+    "D:\\ANIME\\amv\\Mario vs Sonic. Épicas Batallas de Rap del Frikismo _ Keyblade.mp4",
+    "D:\\ANIME\\amv\\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4",
+    "D:\\ANIME\\amv\\Yuno vs Lucy. Épicas Batallas de Rap del Frikismo S2 _Keyblade ft. Asuna & Maydawa.mp4",
 
     // ---- AUDIO (música real) ----
     'D:\\MÚSICA\\Maroon 5\\Clean Bandit - Rockabye (feat. Sean Paul _ Anne-Marie) [Official Video](MP3_320K).mp3',
@@ -88,15 +88,15 @@ const RUTAS_PRUEBA = [
     'D:\\MÚSICA\\Maroon 5\\Khalid - Young Dumb _ Broke (Official Video)(MP3_320K).mp3',
     'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Whiskey ft. A_AP Rocky (Audio)(MP3_160K).mp3',
     'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Beautiful Mistakes ft. Megan Thee Stallion (Official Music Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Can_t Leave You Alone ft. Juice WRLD (Official Lyric Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Cold ft. Future (Official Music Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Don_t Wanna Know (Official Music Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Echo ft. blackbear (Official Lyric Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Goodnight Goodnight (Official Music Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Lost (Official Music Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - One Light ft. Bantu (Official Lyric Video)(MP3_160K).mp3',
-    'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Can_t Leave You Alone ft. Juice WRLD (Official Lyric Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Cold ft. Future (Official Music Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Don_t Wanna Know (Official Music Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Echo ft. blackbear (Official Lyric Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Goodnight Goodnight (Official Music Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Lost (Official Music Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - One Light ft. Bantu (Official Lyric Video)(MP3_160K).mp3',
+    //'D:\\MÚSICA\\Maroon 5\\Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3',
 
     'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-01 Starting From Zero (feat. Micha.m4a',
     'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-02 That\'s It (feat. Future & Metro.m4a',
@@ -104,14 +104,14 @@ const RUTAS_PRUEBA = [
     'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-04 RHYNO.m4a',
     'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-05 Sexy Magic.m4a',
     'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-06 Flower In A Hurricane.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-07 Go Easy.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-08 Last Thing You Need.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-09 X.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-10 Suzuki.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-11 Macacao 2000.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-12 Dance With Me (feat. elkan).m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-13 Bigger.m4a',
-    'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-14 COUNT UP.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-07 Go Easy.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-08 Last Thing You Need.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-09 X.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-10 Suzuki.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-11 Macacao 2000.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-12 Dance With Me (feat. elkan).m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-13 Bigger.m4a',
+    //'D:\\MÚSICA\\Grand Theft Auto VI_ The Album (iTunes D\\1-14 COUNT UP.m4a',
 ];
 
 // ============================================================================
@@ -318,31 +318,31 @@ async function ejecutarProbeLUNA2() {
     const { LUNA, Clasificacion } = await llamar_a_LUNA();
 //
     //// ---- 2. Verificar existencia de cada ruta ----
-    //sub('PASO 2: verificando existencia de rutas');
-    //const rutasValidas = [];
-    //const rutasInvalidas = [];
-    //for (const r of RUTAS_PRUEBA) {
-    //    try {
-    //        const st = fs.statSync(r);
-    //        console.log(`  OK   [${st.isFile() ? 'file' : 'dir'}] ${r}`);
-    //        if (st.isFile()) rutasValidas.push(r);
-    //        else rutasInvalidas.push({ ruta: r, motivo: 'no es archivo' });
-    //    } catch (e) {
-    //        console.log(`  FAIL ${r}`);
-    //        console.log(`       motivo: ${e.code || e.message}`);
-    //        rutasInvalidas.push({ ruta: r, motivo: e.code || e.message });
-    //    }
-    //}
-    //console.log(`\n  Validas: ${rutasValidas.length} / ${RUTAS_PRUEBA.length}`);
-    //if (rutasInvalidas.length > 0) {
-    //    console.log('  Invalidas:');
-    //    rutasInvalidas.forEach(x => console.log(`    - ${x.ruta}  (${x.motivo})`));
-    //}
+    sub('PASO 2: verificando existencia de rutas');
+    const rutasValidas = [];
+    const rutasInvalidas = [];
+    for (const r of RUTAS_PRUEBA) {
+        try {
+            const st = fs.statSync(r);
+            console.log(`  OK   [${st.isFile() ? 'file' : 'dir'}] ${r}`);
+            if (st.isFile()) rutasValidas.push(r);
+            else rutasInvalidas.push({ ruta: r, motivo: 'no es archivo' });
+        } catch (e) {
+            console.log(`  FAIL ${r}`);
+            console.log(`       motivo: ${e.code || e.message}`);
+            rutasInvalidas.push({ ruta: r, motivo: e.code || e.message });
+        }
+    }
+    console.log(`\n  Validas: ${rutasValidas.length} / ${RUTAS_PRUEBA.length}`);
+    if (rutasInvalidas.length > 0) {
+        console.log('  Invalidas:');
+        rutasInvalidas.forEach(x => console.log(`    - ${x.ruta}  (${x.motivo})`));
+    }
 //
-    //if (rutasValidas.length === 0) {
-    //    console.error('\n  !! No hay rutas validas. Abortando ronda 2.');
-    //    return;
-    //}
+    if (rutasValidas.length === 0) {
+        console.error('\n  !! No hay rutas validas. Abortando ronda 2.');
+        return;
+    }
 //
     // ---- 3. Correr LUNA() string simple, una por una ----
     sub('PASO 3: LUNA() string simple — una por una');
@@ -579,8 +579,8 @@ async function ejecutarTestsAjustes() {
 }
 
 setTimeout(async() => {
-    //ejecutarProbeLUNA2();
-    ejecutarTestsAjustes();
+    ejecutarProbeLUNA2();
+    //ejecutarTestsAjustes();
 
 }, 3000);
 module.exports = { ejecutarProbeLUNA2 };
