@@ -1487,6 +1487,34 @@ EN USO DE NEGOCIO REAL CON PC Y VIDEO REALES LUNA SEA AH ENCARGADO DE CLASIFICAR
 SOLO TE PEDIMOS UNA ESTRELLA Y COMPARTIRLA TAMBIEN SI DECEAS DEJAR TUS CONTRIBUCIONES:
 apinirimegret@gmail.com
 
+
+Dónde SÍ tiene uso real (y mucho valor)
+Apps de gestión de bibliotecas multimedia (tu caso): Reproductores locales tipo VLC/Media Player, gestores tipo Plex/Jellyfin caseros, organizadores de carpetas, convertidores masivos o apps Electron de escritorio.
+
+Automatización de discos duros / NAS / servidores locales: Gente con cientos o miles de películas, series, novelas o música acumulada que quiere ordenarla automáticamente por categoría, temporada, capítulo, año o artista sin subir nada a la nube.
+
+Pipeline de renombrado masivo: Descargas de anime (fansubs, [D-SnF], [1080p], JkAnime), novelas cubanas/latinas, programas de TV. Limpiar nombres basura es un dolor de cabeza real y LUNA ya lo resuelve.
+
+Preparación de datos para bibliotecas musicales: No clasifica géneros, pero entrega metadatos limpios (artista, título, álbum, versión, portada) listos para que otro código construya un gestor de música.
+
+Entornos offline / privacidad: Todo es local (ffmpeg/ffprobe). Si alguien no quiere subir archivos a APIs de IA o servicios cloud, LUNA resuelve la clasificación en su máquina.
+
+⚠️ Dónde NO tiene tanto sentido
+Backends web tradicionales (Node/Express) que solo procesan subidas de usuarios: aquí normalmente ya tienes los metadatos o usas servicios en la nube.
+
+Clasificación semántica profunda de contenido (ej. saber si una película es de acción o terror por el video): LUNA es heurístico por nombre, ruta, duración y metadatos, no por visión artificial.
+
+Apps móviles nativas o entornos sin Node.js/ffmpeg.
+
+🎯 El punto fuerte real
+El verdadero atractivo de LUNA es que resuelve el 80% del problema sucio (nombres caóticos, fechas, corchetes, fansubs, grabaciones de pantalla, WhatsApp, carpetas de temporadas, límites de duración) sin depender de internet ni de APIs de pago. Eso la hace atractiva para:
+
+Desarrolladores de apps de escritorio/Electron.
+
+Entusiastas del self-hosting / NAS / bibliotecas locales.
+
+Scripts personales de automatización.
+
 Licencia MIT
 Código abierto. Puedes mejorarlo o usarlo a tu gusto
 2026
