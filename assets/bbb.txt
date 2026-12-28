@@ -1,0 +1,31 @@
+Entonces simplemente haz el borrador del readme
+Cosas q quiero q puntuales es q está versión (1.3.0)
+Trae un cambio q rompe
+
+Ahora se envía los ajustes de otra forma (tu mismo lo verás en el código)
+
+También 
+
+Q el procesamiento de audio principalmente no es para clasificar el audio en su
+Sino proporcionar sus datos de forma lista y ya prepara para luego ordenar música
+Otro código ajeno puede usar la info proporcionada para ordenar y crear bibliotecas de audio de forma automática 
+
+Lo q sigue funcionando son las etiquetas de siempre
+Es novela película variados y (sub variantes) serie telenovela programas de tv y shows ect
+Se sigue entregando los viejos igual así q eso no rompe nada pero se entrega nuevas cosas (audio)
+Explica bien como se ajusta las llamadas
+
+Y muestra un paso a paso de como usarlo
+
+Ejemplo:
+1 paso descargar node.js
+2 paso instalar la librería de ffmpeg y ffprobe
+3 llamar a la función setBinariosFromFolder
+Con la ruta de los binarios de ffmpeg
+
+Y 4 enviarle el array de datos a luna para q haga su trabajo
+
+Las llamadas llevan oblatorsmentr await
+Ect...
+
+Dame el readme completo de esto

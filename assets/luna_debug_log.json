@@ -1,0 +1,4220 @@
+[
+  {
+    "id": 1787600058082,
+    "fecha": "2026-08-24T19:34:17.700Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 941,
+    "entrada": "D:\\conver\\[Doblaje Español]El corazón de la bestia - 1.mpg",
+    "salida": {
+      "nombreOriginal": "[Doblaje Español]El corazón de la bestia - 1.mpg",
+      "nombreLimpio": "El Corazó De La Bestia",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\[Doblaje Español]El corazón de la bestia - 1.mpg",
+      "info": {
+        "nombreLimpio": "El Corazó De La Bestia",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "El Corazó De La Bestia",
+        "temporada": null,
+        "capituloNumero": 1,
+        "anio": null,
+        "saga": "El Corazó De La Bestia",
+        "entrega": 1,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 103,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 6299.89,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600056759,
+      "fin": 1787600057700,
+      "duracionMs": 941
+    }
+  },
+  {
+    "id": 1787600058369,
+    "fecha": "2026-08-24T19:34:18.013Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 312,
+    "entrada": "D:\\conver\\7 Dogs [2026] [1080p].mpg",
+    "salida": {
+      "nombreOriginal": "7 Dogs [2026] [1080p].mpg",
+      "nombreLimpio": "7 Dogs",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\7 Dogs [2026] [1080p].mpg",
+      "info": {
+        "nombreLimpio": "7 Dogs",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 115,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 7373.47,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600057701,
+      "fin": 1787600058013,
+      "duracionMs": 312
+    }
+  },
+  {
+    "id": 1787600058561,
+    "fecha": "2026-08-24T19:34:18.266Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 252,
+    "entrada": "D:\\conver\\Aadarsha Kutumbam House No 47 - AK 47 [2026] [1080p].mpg",
+    "salida": {
+      "nombreOriginal": "Aadarsha Kutumbam House No 47 - AK 47 [2026] [1080p].mpg",
+      "nombreLimpio": "Aadarsha Kutumbam House No 47",
+      "tituloLimpio": "AK 47",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aadarsha Kutumbam House No 47 - AK 47 [2026] [1080p].mpg",
+      "info": {
+        "nombreLimpio": "Aadarsha Kutumbam House No 47",
+        "tituloLimpio": "AK 47",
+        "fechaExtra": null,
+        "serie": "Aadarsha Kutumbam House No 47 Ak",
+        "temporada": null,
+        "capituloNumero": 47,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 115,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 8772.05,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600058014,
+      "fin": 1787600058266,
+      "duracionMs": 252
+    }
+  },
+  {
+    "id": 1787600059113,
+    "fecha": "2026-08-24T19:34:18.587Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 320,
+    "entrada": "D:\\conver\\Aniquilación [2026] [1080p] [Dual A].mpg",
+    "salida": {
+      "nombreOriginal": "Aniquilación [2026] [1080p] [Dual A].mpg",
+      "nombreLimpio": "Aniquilación",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aniquilación [2026] [1080p] [Dual A].mpg",
+      "info": {
+        "nombreLimpio": "Aniquilación",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 125,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 5539.78,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600058267,
+      "fin": 1787600058587,
+      "duracionMs": 320
+    }
+  },
+  {
+    "id": 1787600058872,
+    "fecha": "2026-08-24T19:34:18.855Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 267,
+    "entrada": "D:\\conver\\Perfectos Mentirosos [2026] [1080p] [Dual A].mpg",
+    "salida": {
+      "nombreOriginal": "Perfectos Mentirosos [2026] [1080p] [Dual A].mpg",
+      "nombreLimpio": "Perfectos Mentirosos",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Perfectos Mentirosos [2026] [1080p] [Dual A].mpg",
+      "info": {
+        "nombreLimpio": "Perfectos Mentirosos",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 125,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 6506.59,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600058588,
+      "fin": 1787600058855,
+      "duracionMs": 267
+    }
+  },
+  {
+    "id": 1787600059872,
+    "fecha": "2026-08-24T19:34:19.204Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 348,
+    "entrada": "D:\\conver\\The Punisher [La Ultima Muerte] [2026] [1080p] [Dual A].mpg",
+    "salida": {
+      "nombreOriginal": "The Punisher [La Ultima Muerte] [2026] [1080p] [Dual A].mpg",
+      "nombreLimpio": "The Punisher",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\The Punisher [La Ultima Muerte] [2026] [1080p] [Dual A].mpg",
+      "info": {
+        "nombreLimpio": "The Punisher",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 125,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2883.51,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787600058856,
+      "fin": 1787600059204,
+      "duracionMs": 348
+    }
+  },
+  {
+    "id": 1787603337368,
+    "fecha": "2026-08-24T20:28:57.256Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 861,
+    "entrada": "D:\\conver\\01Perla negra [Cap-1] [22-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "01Perla negra [Cap-1] [22-04-2023].mp4",
+      "nombreLimpio": "01perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "22-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\01Perla negra [Cap-1] [22-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "01perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "22-04-2023",
+        "serie": "01perla Negra",
+        "temporada": null,
+        "capituloNumero": 1,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1872.33,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603336395,
+      "fin": 1787603337256,
+      "duracionMs": 861
+    }
+  },
+  {
+    "id": 1787603338712,
+    "fecha": "2026-08-24T20:28:58.029Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 744,
+    "entrada": "D:\\conver\\02Perla negra [Cap-2] [22-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "02Perla negra [Cap-2] [22-04-2023].mp4",
+      "nombreLimpio": "02perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "22-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\02Perla negra [Cap-2] [22-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "02perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "22-04-2023",
+        "serie": "02perla Negra",
+        "temporada": null,
+        "capituloNumero": 2,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1914.96,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603337285,
+      "fin": 1787603338029,
+      "duracionMs": 744
+    }
+  },
+  {
+    "id": 1787603339274,
+    "fecha": "2026-08-24T20:28:58.921Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 890,
+    "entrada": "D:\\conver\\03Perla negra [Cap-3] [24-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "03Perla negra [Cap-3] [24-04-2023].mp4",
+      "nombreLimpio": "03perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "24-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\03Perla negra [Cap-3] [24-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "03perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "24-04-2023",
+        "serie": "03perla Negra",
+        "temporada": null,
+        "capituloNumero": 3,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1714.25,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603338031,
+      "fin": 1787603338921,
+      "duracionMs": 890
+    }
+  },
+  {
+    "id": 1787603340167,
+    "fecha": "2026-08-24T20:28:59.698Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 775,
+    "entrada": "D:\\conver\\04Perla negra [Cap-4] [24-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "04Perla negra [Cap-4] [24-04-2023].mp4",
+      "nombreLimpio": "04perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "24-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\04Perla negra [Cap-4] [24-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "04perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "24-04-2023",
+        "serie": "04perla Negra",
+        "temporada": null,
+        "capituloNumero": 4,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 977,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603338923,
+      "fin": 1787603339698,
+      "duracionMs": 775
+    }
+  },
+  {
+    "id": 1787603340404,
+    "fecha": "2026-08-24T20:29:00.392Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 691,
+    "entrada": "D:\\conver\\05Perla negra [Cap-5] [24-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "05Perla negra [Cap-5] [24-04-2023].mp4",
+      "nombreLimpio": "05perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "24-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\05Perla negra [Cap-5] [24-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "05perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "24-04-2023",
+        "serie": "05perla Negra",
+        "temporada": null,
+        "capituloNumero": 5,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1422.54,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603339701,
+      "fin": 1787603340392,
+      "duracionMs": 691
+    }
+  },
+  {
+    "id": 1787603341122,
+    "fecha": "2026-08-24T20:29:00.996Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 603,
+    "entrada": "D:\\conver\\06Perla negra [Cap-6] [25-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "06Perla negra [Cap-6] [25-04-2023].mp4",
+      "nombreLimpio": "06perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "25-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\06Perla negra [Cap-6] [25-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "06perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "25-04-2023",
+        "serie": "06perla Negra",
+        "temporada": null,
+        "capituloNumero": 6,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 2638.5,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603340393,
+      "fin": 1787603340996,
+      "duracionMs": 603
+    }
+  },
+  {
+    "id": 1787603342516,
+    "fecha": "2026-08-24T20:29:01.633Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 634,
+    "entrada": "D:\\conver\\07Perla negra [Cap-7] [25-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "07Perla negra [Cap-7] [25-04-2023].mp4",
+      "nombreLimpio": "07perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "25-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\07Perla negra [Cap-7] [25-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "07perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "25-04-2023",
+        "serie": "07perla Negra",
+        "temporada": null,
+        "capituloNumero": 7,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 2674.17,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603340999,
+      "fin": 1787603341633,
+      "duracionMs": 634
+    }
+  },
+  {
+    "id": 1787603343349,
+    "fecha": "2026-08-24T20:29:02.535Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 901,
+    "entrada": "D:\\conver\\08Perla negra [Cap-8] [26-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "08Perla negra [Cap-8] [26-04-2023].mp4",
+      "nombreLimpio": "08perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "26-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\08Perla negra [Cap-8] [26-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "08perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "26-04-2023",
+        "serie": "08perla Negra",
+        "temporada": null,
+        "capituloNumero": 8,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 2715.79,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603341634,
+      "fin": 1787603342535,
+      "duracionMs": 901
+    }
+  },
+  {
+    "id": 1787603343714,
+    "fecha": "2026-08-24T20:29:03.179Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 643,
+    "entrada": "D:\\conver\\09Perla negra [Cap-9] [27-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "09Perla negra [Cap-9] [27-04-2023].mp4",
+      "nombreLimpio": "09perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "27-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\09Perla negra [Cap-9] [27-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "09perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "27-04-2023",
+        "serie": "09perla Negra",
+        "temporada": null,
+        "capituloNumero": 9,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1922.04,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603342536,
+      "fin": 1787603343179,
+      "duracionMs": 643
+    }
+  },
+  {
+    "id": 1787603344404,
+    "fecha": "2026-08-24T20:29:04.197Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 1014,
+    "entrada": "D:\\conver\\10Perla negra [Cap-10] [27-04-2023].mp4",
+    "salida": {
+      "nombreOriginal": "10Perla negra [Cap-10] [27-04-2023].mp4",
+      "nombreLimpio": "10perla Negra",
+      "tituloLimpio": null,
+      "fechaExtra": "27-04-2023",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\10Perla negra [Cap-10] [27-04-2023].mp4",
+      "info": {
+        "nombreLimpio": "10perla Negra",
+        "tituloLimpio": null,
+        "fechaExtra": "27-04-2023",
+        "serie": "10perla Negra",
+        "temporada": null,
+        "capituloNumero": 10,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1937.92,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603343183,
+      "fin": 1787603344197,
+      "duracionMs": 1014
+    }
+  },
+  {
+    "id": 1787603512852,
+    "fecha": "2026-08-24T20:31:52.148Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 729,
+    "entrada": "D:\\conver\\La Vida Que Me Robaste - 065.avi",
+    "salida": {
+      "nombreOriginal": "La Vida Que Me Robaste - 065.avi",
+      "nombreLimpio": "La Vida Que Me Robaste",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Vida Que Me Robaste - 065.avi",
+      "info": {
+        "nombreLimpio": "La Vida Que Me Robaste",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "La Vida Que Me Robaste",
+        "temporada": null,
+        "capituloNumero": 65,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "La Vida Que Me Robaste",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2493.92,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603511419,
+      "fin": 1787603512148,
+      "duracionMs": 729
+    }
+  },
+  {
+    "id": 1787603513378,
+    "fecha": "2026-08-24T20:31:52.482Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 332,
+    "entrada": "D:\\conver\\La Vida Que Me Robaste - 066.avi",
+    "salida": {
+      "nombreOriginal": "La Vida Que Me Robaste - 066.avi",
+      "nombreLimpio": "La Vida Que Me Robaste",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Vida Que Me Robaste - 066.avi",
+      "info": {
+        "nombreLimpio": "La Vida Que Me Robaste",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "La Vida Que Me Robaste",
+        "temporada": null,
+        "capituloNumero": 66,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "La Vida Que Me Robaste",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2461.58,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603512150,
+      "fin": 1787603512482,
+      "duracionMs": 332
+    }
+  },
+  {
+    "id": 1787603512865,
+    "fecha": "2026-08-24T20:31:52.771Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 288,
+    "entrada": "D:\\conver\\La Vida Que Me Robaste - 067.avi",
+    "salida": {
+      "nombreOriginal": "La Vida Que Me Robaste - 067.avi",
+      "nombreLimpio": "La Vida Que Me Robaste",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Vida Que Me Robaste - 067.avi",
+      "info": {
+        "nombreLimpio": "La Vida Que Me Robaste",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "La Vida Que Me Robaste",
+        "temporada": null,
+        "capituloNumero": 67,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "La Vida Que Me Robaste",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2475.71,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603512483,
+      "fin": 1787603512771,
+      "duracionMs": 288
+    }
+  },
+  {
+    "id": 1787603513761,
+    "fecha": "2026-08-24T20:31:53.075Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 301,
+    "entrada": "D:\\conver\\La Vida Que Me Robaste - 070.avi",
+    "salida": {
+      "nombreOriginal": "La Vida Que Me Robaste - 070.avi",
+      "nombreLimpio": "La Vida Que Me Robaste",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Vida Que Me Robaste - 070.avi",
+      "info": {
+        "nombreLimpio": "La Vida Que Me Robaste",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "La Vida Que Me Robaste",
+        "temporada": null,
+        "capituloNumero": 70,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "La Vida Que Me Robaste",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2593.04,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787603512774,
+      "fin": 1787603513075,
+      "duracionMs": 301
+    }
+  },
+  {
+    "id": 1787606311939,
+    "fecha": "2026-08-24T21:18:31.664Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 745,
+    "entrada": "D:\\conver\\Los Caballeros - 1x01 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x01 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x01",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x01 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x01",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 1,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 4028.21,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606310919,
+      "fin": 1787606311664,
+      "duracionMs": 745
+    }
+  },
+  {
+    "id": 1787606312536,
+    "fecha": "2026-08-24T21:18:31.973Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 308,
+    "entrada": "D:\\conver\\Los Caballeros - 1x02 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x02 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x02",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x02 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x02",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 2,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 3794.7,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606311665,
+      "fin": 1787606311973,
+      "duracionMs": 308
+    }
+  },
+  {
+    "id": 1787606312619,
+    "fecha": "2026-08-24T21:18:32.253Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 277,
+    "entrada": "D:\\conver\\Los Caballeros - 1x03 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x03 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x03",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x03 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x03",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 3,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 3006.41,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606311976,
+      "fin": 1787606312253,
+      "duracionMs": 277
+    }
+  },
+  {
+    "id": 1787606312680,
+    "fecha": "2026-08-24T21:18:32.543Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 288,
+    "entrada": "D:\\conver\\Los Caballeros - 1x04 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x04 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x04",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x04 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x04",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 4,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2469.49,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606312255,
+      "fin": 1787606312543,
+      "duracionMs": 288
+    }
+  },
+  {
+    "id": 1787606313363,
+    "fecha": "2026-08-24T21:18:33.068Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 523,
+    "entrada": "D:\\conver\\Los Caballeros - 1x05 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x05 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x05",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x05 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x05",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 5,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2643.54,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606312545,
+      "fin": 1787606313068,
+      "duracionMs": 523
+    }
+  },
+  {
+    "id": 1787606314124,
+    "fecha": "2026-08-24T21:18:33.399Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 330,
+    "entrada": "D:\\conver\\Los Caballeros - 1x06 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x06 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x06",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x06 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x06",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 6,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2915.79,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606313069,
+      "fin": 1787606313399,
+      "duracionMs": 330
+    }
+  },
+  {
+    "id": 1787606314195,
+    "fecha": "2026-08-24T21:18:33.681Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 281,
+    "entrada": "D:\\conver\\Los Caballeros - 1x07 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x07 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x07",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x07 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x07",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 7,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2613.55,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606313400,
+      "fin": 1787606313681,
+      "duracionMs": 281
+    }
+  },
+  {
+    "id": 1787606314085,
+    "fecha": "2026-08-24T21:18:34.076Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 394,
+    "entrada": "D:\\conver\\Los Caballeros - 1x08 [Esp].mpg",
+    "salida": {
+      "nombreOriginal": "Los Caballeros - 1x08 [Esp].mpg",
+      "nombreLimpio": "Los Caballeros",
+      "tituloLimpio": "1x08",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Los Caballeros - 1x08 [Esp].mpg",
+      "info": {
+        "nombreLimpio": "Los Caballeros",
+        "tituloLimpio": "1x08",
+        "fechaExtra": null,
+        "serie": "Los Caballeros",
+        "temporada": 1,
+        "capituloNumero": 8,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 110,
+        "categoriaGanadora": "serie"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2594.74,
+      "esCC": "esSERIE"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787606313682,
+      "fin": 1787606314076,
+      "duracionMs": 394
+    }
+  },
+  {
+    "id": 1787607115061,
+    "fecha": "2026-08-24T21:31:54.571Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 10298,
+    "entrada": "D:\\conver\\7 Dogs [2026] [1080p].mpg",
+    "salida": {
+      "nombreOriginal": "7 Dogs [2026] [1080p].mpg",
+      "nombreLimpio": "7 Dogs",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\7 Dogs [2026] [1080p].mpg",
+      "info": {
+        "nombreLimpio": "7 Dogs",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 115,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 7373.47,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787607104273,
+      "fin": 1787607114571,
+      "duracionMs": 10298
+    }
+  },
+  {
+    "id": 1787623139213,
+    "fecha": "2026-08-25T01:58:58.699Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 863,
+    "entrada": "D:\\conver\\Flores de Sangre - 320.mpg",
+    "salida": {
+      "nombreOriginal": "Flores de Sangre - 320.mpg",
+      "nombreLimpio": "Flores De Sangre",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Flores de Sangre - 320.mpg",
+      "info": {
+        "nombreLimpio": "Flores De Sangre",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "Flores De Sangre",
+        "temporada": null,
+        "capituloNumero": 320,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "Flores de Sangre",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2433.55,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787623137836,
+      "fin": 1787623138699,
+      "duracionMs": 863
+    }
+  },
+  {
+    "id": 1787623139819,
+    "fecha": "2026-08-25T01:58:59.020Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 301,
+    "entrada": "D:\\conver\\Flores de Sangre - 321.mpg",
+    "salida": {
+      "nombreOriginal": "Flores de Sangre - 321.mpg",
+      "nombreLimpio": "Flores De Sangre",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Flores de Sangre - 321.mpg",
+      "info": {
+        "nombreLimpio": "Flores De Sangre",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "Flores De Sangre",
+        "temporada": null,
+        "capituloNumero": 321,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "Flores de Sangre",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2444.26,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787623138719,
+      "fin": 1787623139020,
+      "duracionMs": 301
+    }
+  },
+  {
+    "id": 1787623139658,
+    "fecha": "2026-08-25T01:58:59.258Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 236,
+    "entrada": "D:\\conver\\Flores de Sangre - 322.mpg",
+    "salida": {
+      "nombreOriginal": "Flores de Sangre - 322.mpg",
+      "nombreLimpio": "Flores De Sangre",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Flores de Sangre - 322.mpg",
+      "info": {
+        "nombreLimpio": "Flores De Sangre",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "Flores De Sangre",
+        "temporada": null,
+        "capituloNumero": 322,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "Flores de Sangre",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2504.47,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787623139022,
+      "fin": 1787623139258,
+      "duracionMs": 236
+    }
+  },
+  {
+    "id": 1787623140638,
+    "fecha": "2026-08-25T01:58:59.652Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 381,
+    "entrada": "D:\\conver\\Flores de Sangre - 323.mpg",
+    "salida": {
+      "nombreOriginal": "Flores de Sangre - 323.mpg",
+      "nombreLimpio": "Flores De Sangre",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Flores de Sangre - 323.mpg",
+      "info": {
+        "nombreLimpio": "Flores De Sangre",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "Flores De Sangre",
+        "temporada": null,
+        "capituloNumero": 323,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 90,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "Flores de Sangre",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 2549.26,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787623139271,
+      "fin": 1787623139652,
+      "duracionMs": 381
+    }
+  },
+  {
+    "id": 1787627937257,
+    "fecha": "2026-08-25T03:18:56.271Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 294,
+    "entrada": "D:\\conver\\6.mpg",
+    "salida": {
+      "nombreOriginal": "6.mpg",
+      "nombreLimpio": "6",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\6.mpg",
+      "info": {
+        "nombreLimpio": "6",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 8440.76,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787627935977,
+      "fin": 1787627936271,
+      "duracionMs": 294
+    }
+  },
+  {
+    "id": 1787632646065,
+    "fecha": "2026-08-25T04:37:25.531Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 5752,
+    "entrada": "D:\\conver\\El Gato Con Sombrero [2026] [1080p] [Dual A].avi",
+    "salida": {
+      "nombreOriginal": "El Gato Con Sombrero [2026] [1080p] [Dual A].avi",
+      "nombreLimpio": "El Gato Con Sombrero",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\El Gato Con Sombrero [2026] [1080p] [Dual A].avi",
+      "info": {
+        "nombreLimpio": "El Gato Con Sombrero",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 125,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 6530.52,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787632639779,
+      "fin": 1787632645531,
+      "duracionMs": 5752
+    }
+  },
+  {
+    "id": 1787632646801,
+    "fecha": "2026-08-25T04:37:25.999Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 454,
+    "entrada": "D:\\conver\\Ray Gunn [2026] [1080p] [Dual A].avi",
+    "salida": {
+      "nombreOriginal": "Ray Gunn [2026] [1080p] [Dual A].avi",
+      "nombreLimpio": "Ray Gunn",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Ray Gunn [2026] [1080p] [Dual A].avi",
+      "info": {
+        "nombreLimpio": "Ray Gunn",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 125,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 7171.13,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787632645545,
+      "fin": 1787632645999,
+      "duracionMs": 454
+    }
+  },
+  {
+    "id": 1787632646596,
+    "fecha": "2026-08-25T04:37:26.397Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 397,
+    "entrada": "D:\\conver\\Tras La Huella - [Temporada 2026] - [Caps - 002 Parte I].avi",
+    "salida": {
+      "nombreOriginal": "Tras La Huella - [Temporada 2026] - [Caps - 002 Parte I].avi",
+      "nombreLimpio": "Tras La Huella",
+      "tituloLimpio": "Temporada 2026] -",
+      "fechaExtra": null,
+      "Etiqueta_V": "Animado / Video Corto",
+      "ruta": "D:\\conver\\Tras La Huella - [Temporada 2026] - [Caps - 002 Parte I].avi",
+      "info": {
+        "nombreLimpio": "Tras La Huella",
+        "tituloLimpio": "Temporada 2026] -",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "variado",
+          "nombreOficial": "Tras la Huella",
+          "viaAlias": false,
+          "viaPrefijo": false
+        },
+        "Etiqueta_V": "Animado / Video Corto"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2593.62,
+      "esCC": "esVARIADO"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787632646000,
+      "fin": 1787632646397,
+      "duracionMs": 397
+    }
+  },
+  {
+    "id": 1787635852598,
+    "fecha": "2026-08-25T05:30:52.060Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 2435,
+    "entrada": "D:\\conver\\AI Robots Deployed Into The Jungle _ Insane Action Survival Movie in 4K.mpg",
+    "salida": {
+      "nombreOriginal": "AI Robots Deployed Into The Jungle _ Insane Action Survival Movie in 4K.mpg",
+      "nombreLimpio": "AI Robots Deployed Into The Jungle Insane Action Survival Movie In",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\AI Robots Deployed Into The Jungle _ Insane Action Survival Movie in 4K.mpg",
+      "info": {
+        "nombreLimpio": "AI Robots Deployed Into The Jungle Insane Action Survival Movie In",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787635849625,
+      "fin": 1787635852060,
+      "duracionMs": 2435
+    }
+  },
+  {
+    "id": 1787635854243,
+    "fecha": "2026-08-25T05:30:54.203Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 2118,
+    "entrada": "D:\\conver\\ATENCIÓN_ 1950 A 1978 — TU AÑO REVELA POR QUÉ EL DINERO SE BLOQUEA _ Sabiduría Judía.mpg",
+    "salida": {
+      "nombreOriginal": "ATENCIÓN_ 1950 A 1978 — TU AÑO REVELA POR QUÉ EL DINERO SE BLOQUEA _ Sabiduría Judía.mpg",
+      "nombreLimpio": "ATENCIÓN 1950 A — TU AÑO REVELA POR QUÉ EL DINERO SE BLOQUEA Sabiduría Judía",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\ATENCIÓN_ 1950 A 1978 — TU AÑO REVELA POR QUÉ EL DINERO SE BLOQUEA _ Sabiduría Judía.mpg",
+      "info": {
+        "nombreLimpio": "ATENCIÓN 1950 A — TU AÑO REVELA POR QUÉ EL DINERO SE BLOQUEA Sabiduría Judía",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": 1950,
+        "saga": "ATENCIÓN 1950 A",
+        "entrega": null,
+        "extension": "mpg",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 80,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "mpg",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787635852085,
+      "fin": 1787635854203,
+      "duracionMs": 2118
+    }
+  },
+  {
+    "id": 1787719472312,
+    "fecha": "2026-08-26T04:44:31.519Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 10484,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+    "salida": {
+      "nombreOriginal": "Cómo se usa EL TIEMPO en los videojuegos.mp4",
+      "nombreLimpio": "Cómo Se Usa EL TIEMPO En Los Videojuegos",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+      "info": {
+        "nombreLimpio": "Cómo Se Usa EL TIEMPO En Los Videojuegos",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1530.21,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+        "mensaje": "Rechazado esPELI por duracion 1530.21s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719461035,
+      "fin": 1787719471519,
+      "duracionMs": 10484
+    }
+  },
+  {
+    "id": 1787719471781,
+    "fecha": "2026-08-26T04:44:31.663Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 6637,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+    "salida": {
+      "nombreOriginal": "Cómo se usa EL TIEMPO en los videojuegos.mp4",
+      "nombreLimpio": "Cómo Se Usa EL TIEMPO En Los Videojuegos",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+      "info": {
+        "nombreLimpio": "Cómo Se Usa EL TIEMPO En Los Videojuegos",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 1530.21,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Leyendas & Videojuegos\\Cómo se usa EL TIEMPO en los videojuegos.mp4",
+        "mensaje": "Rechazado esPELI por duracion 1530.21s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719465026,
+      "fin": 1787719471663,
+      "duracionMs": 6637
+    }
+  },
+  {
+    "id": 1787719524001,
+    "fecha": "2026-08-26T04:45:23.184Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 10212,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+    "salida": {
+      "nombreOriginal": "Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+      "nombreLimpio": "Probando Restaurantes De YOUTUBERS",
+      "tituloLimpio": "Vamos al punto.",
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+      "info": {
+        "nombreLimpio": "Probando Restaurantes De YOUTUBERS",
+        "tituloLimpio": "Vamos al punto.",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 863.03,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+        "mensaje": "Rechazado esPELI por duracion 863.03s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719512972,
+      "fin": 1787719523184,
+      "duracionMs": 10212
+    }
+  },
+  {
+    "id": 1787719526680,
+    "fecha": "2026-08-26T04:45:26.430Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 2991,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+    "salida": {
+      "nombreOriginal": "Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+      "nombreLimpio": "Probando Restaurantes De YOUTUBERS",
+      "tituloLimpio": "Vamos al punto.",
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+      "info": {
+        "nombreLimpio": "Probando Restaurantes De YOUTUBERS",
+        "tituloLimpio": "Vamos al punto.",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 863.03,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] luisitorey\\Probando Restaurantes de YOUTUBERS - Vamos al punto..mp4",
+        "mensaje": "Rechazado esPELI por duracion 863.03s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719523439,
+      "fin": 1787719526430,
+      "duracionMs": 2991
+    }
+  },
+  {
+    "id": 1787719545848,
+    "fecha": "2026-08-26T04:45:45.233Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 4810,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+    "salida": {
+      "nombreOriginal": "La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+      "nombreLimpio": "La VENGAZA Sienta Mejor Cuando La HOJA Está AFILADA",
+      "tituloLimpio": "Nekome Nazi Hunter",
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+      "info": {
+        "nombreLimpio": "La VENGAZA Sienta Mejor Cuando La HOJA Está AFILADA",
+        "tituloLimpio": "Nekome Nazi Hunter",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 791.69,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+        "mensaje": "Rechazado esPELI por duracion 791.69s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719540423,
+      "fin": 1787719545233,
+      "duracionMs": 4810
+    }
+  },
+  {
+    "id": 1787719549456,
+    "fecha": "2026-08-26T04:45:49.200Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 3717,
+    "entrada": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+    "salida": {
+      "nombreOriginal": "La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+      "nombreLimpio": "La VENGAZA Sienta Mejor Cuando La HOJA Está AFILADA",
+      "tituloLimpio": "Nekome Nazi Hunter",
+      "fechaExtra": null,
+      "Etiqueta_V": "Variado Desconocido",
+      "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+      "info": {
+        "nombreLimpio": "La VENGAZA Sienta Mejor Cuando La HOJA Está AFILADA",
+        "tituloLimpio": "Nekome Nazi Hunter",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "variado",
+        "Etiqueta_V": "Variado Desconocido"
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 791.69,
+      "esCC": "esVARIADO"
+    },
+    "errores": [
+      {
+        "etapa": "tomarDecision.restriccionPeli",
+        "ruta": "H:\\! Hoy 23-12-2026 [Paquete Miercoles] [OMEGA]\\Humor\\[Youtubers] Pazos64\\La VENGAZA sienta mejor cuando la HOJA está AFILADA - Nekome Nazi Hunter.mp4",
+        "mensaje": "Rechazado esPELI por duracion 791.69s (fuera de 45min-4h). Reclasificado a esVARIADO.",
+        "tipo": "info"
+      }
+    ],
+    "meta": {
+      "inicio": 1787719545483,
+      "fin": 1787719549200,
+      "duracionMs": 3717
+    }
+  },
+  {
+    "id": 1787722580712,
+    "fecha": "2026-08-26T05:36:19.727Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 1341,
+    "entrada": "D:\\conver\\Rosas y Pecados - 014.mp4",
+    "salida": {
+      "nombreOriginal": "Rosas y Pecados - 014.mp4",
+      "nombreLimpio": "Rosas Y Pecados",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Rosas y Pecados - 014.mp4",
+      "info": {
+        "nombreLimpio": "Rosas Y Pecados",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "Rosas Y Pecados",
+        "temporada": null,
+        "capituloNumero": 14,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "mp4",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 135,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "novela",
+          "nombreOficial": "Rosas y Pecados",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "mp4",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esNOVELA"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787722578386,
+      "fin": 1787722579727,
+      "duracionMs": 1341
+    }
+  },
+  {
+    "id": 1787733284622,
+    "fecha": "2026-08-26T08:34:44.203Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 1472,
+    "entrada": "D:\\conver\\La Voz España [2026] - [Gala - 014] [Final] [1080p].avi",
+    "salida": {
+      "nombreOriginal": "La Voz España [2026] - [Gala - 014] [Final] [1080p].avi",
+      "nombreLimpio": "La Voz España",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Voz España [2026] - [Gala - 014] [Final] [1080p].avi",
+      "info": {
+        "nombreLimpio": "La Voz España",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": "La Voz Españ",
+        "temporada": null,
+        "capituloNumero": 14,
+        "anio": 2026,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 100,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "La Voz España",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 10169.25,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787733282731,
+      "fin": 1787733284203,
+      "duracionMs": 1472
+    }
+  },
+  {
+    "id": 1787735551208,
+    "fecha": "2026-08-26T09:12:30.722Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 10542,
+    "entrada": "D:\\conver\\Animaniacs (4) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Animaniacs (4) [07-12-26].avi",
+      "nombreLimpio": "Animaniacs",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Animaniacs (4) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Animaniacs",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735540180,
+      "fin": 1787735550722,
+      "duracionMs": 10542
+    }
+  },
+  {
+    "id": 1787735551267,
+    "fecha": "2026-08-26T09:12:31.053Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 299,
+    "entrada": "D:\\conver\\Baby Looney Tunes (1) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Baby Looney Tunes (1) [02-12-26].avi",
+      "nombreLimpio": "Baby Looney Tunes",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Baby Looney Tunes (1) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Baby Looney Tunes",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735550754,
+      "fin": 1787735551053,
+      "duracionMs": 299
+    }
+  },
+  {
+    "id": 1787735551923,
+    "fecha": "2026-08-26T09:12:31.364Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 307,
+    "entrada": "D:\\conver\\Baby Looney Tunes (2) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Baby Looney Tunes (2) [02-12-26].avi",
+      "nombreLimpio": "Baby Looney Tunes",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Baby Looney Tunes (2) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Baby Looney Tunes",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735551057,
+      "fin": 1787735551364,
+      "duracionMs": 307
+    }
+  },
+  {
+    "id": 1787735552074,
+    "fecha": "2026-08-26T09:12:31.618Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 251,
+    "entrada": "D:\\conver\\Baby Looney Tunes (3) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Baby Looney Tunes (3) [02-12-26].avi",
+      "nombreLimpio": "Baby Looney Tunes",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Baby Looney Tunes (3) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Baby Looney Tunes",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735551367,
+      "fin": 1787735551618,
+      "duracionMs": 251
+    }
+  },
+  {
+    "id": 1787735552438,
+    "fecha": "2026-08-26T09:12:31.870Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 250,
+    "entrada": "D:\\conver\\Baby Looney Tunes (4) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Baby Looney Tunes (4) [02-12-26].avi",
+      "nombreLimpio": "Baby Looney Tunes",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Baby Looney Tunes (4) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Baby Looney Tunes",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735551620,
+      "fin": 1787735551870,
+      "duracionMs": 250
+    }
+  },
+  {
+    "id": 1787735552848,
+    "fecha": "2026-08-26T09:12:32.115Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 243,
+    "entrada": "D:\\conver\\Agallas (1).avi",
+    "salida": {
+      "nombreOriginal": "Agallas (1).avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (1).avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735551872,
+      "fin": 1787735552115,
+      "duracionMs": 243
+    }
+  },
+  {
+    "id": 1787735552806,
+    "fecha": "2026-08-26T09:12:32.359Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 242,
+    "entrada": "D:\\conver\\Agallas (2) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Agallas (2) [07-12-26].avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (2) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735552117,
+      "fin": 1787735552359,
+      "duracionMs": 242
+    }
+  },
+  {
+    "id": 1787735552926,
+    "fecha": "2026-08-26T09:12:32.624Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 260,
+    "entrada": "D:\\conver\\Agallas (2) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Agallas (2) [08-12-26].avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (2) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735552364,
+      "fin": 1787735552624,
+      "duracionMs": 260
+    }
+  },
+  {
+    "id": 1787735552905,
+    "fecha": "2026-08-26T09:12:32.873Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 247,
+    "entrada": "D:\\conver\\Agallas (2).avi",
+    "salida": {
+      "nombreOriginal": "Agallas (2).avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (2).avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735552626,
+      "fin": 1787735552873,
+      "duracionMs": 247
+    }
+  },
+  {
+    "id": 1787735553275,
+    "fecha": "2026-08-26T09:12:33.160Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 282,
+    "entrada": "D:\\conver\\Agallas (3) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Agallas (3) [07-12-26].avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (3) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735552878,
+      "fin": 1787735553160,
+      "duracionMs": 282
+    }
+  },
+  {
+    "id": 1787735553887,
+    "fecha": "2026-08-26T09:12:33.407Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 245,
+    "entrada": "D:\\conver\\Agallas (3) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Agallas (3) [08-12-26].avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (3) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735553162,
+      "fin": 1787735553407,
+      "duracionMs": 245
+    }
+  },
+  {
+    "id": 1787735554091,
+    "fecha": "2026-08-26T09:12:33.786Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 377,
+    "entrada": "D:\\conver\\Agallas (4) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Agallas (4) [07-12-26].avi",
+      "nombreLimpio": "Agallas",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Agallas (4) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Agallas",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735553409,
+      "fin": 1787735553786,
+      "duracionMs": 377
+    }
+  },
+  {
+    "id": 1787735554915,
+    "fecha": "2026-08-26T09:12:34.093Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 305,
+    "entrada": "D:\\conver\\Aladdin (1) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (1) [07-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (1) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735553788,
+      "fin": 1787735554093,
+      "duracionMs": 305
+    }
+  },
+  {
+    "id": 1787735555066,
+    "fecha": "2026-08-26T09:12:34.317Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 210,
+    "entrada": "D:\\conver\\Aladdin (1) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (1) [08-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (1) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735554107,
+      "fin": 1787735554317,
+      "duracionMs": 210
+    }
+  },
+  {
+    "id": 1787735554620,
+    "fecha": "2026-08-26T09:12:34.589Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 269,
+    "entrada": "D:\\conver\\Aladdin (2) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (2) [02-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (2) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735554320,
+      "fin": 1787735554589,
+      "duracionMs": 269
+    }
+  },
+  {
+    "id": 1787735554979,
+    "fecha": "2026-08-26T09:12:34.852Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 261,
+    "entrada": "D:\\conver\\Aladdin (2) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (2) [07-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (2) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735554591,
+      "fin": 1787735554852,
+      "duracionMs": 261
+    }
+  },
+  {
+    "id": 1787735555956,
+    "fecha": "2026-08-26T09:12:35.123Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 268,
+    "entrada": "D:\\conver\\Aladdin (2) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (2) [08-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (2) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735554855,
+      "fin": 1787735555123,
+      "duracionMs": 268
+    }
+  },
+  {
+    "id": 1787735555724,
+    "fecha": "2026-08-26T09:12:35.454Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 329,
+    "entrada": "D:\\conver\\Aladdin (3) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (3) [02-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (3) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735555125,
+      "fin": 1787735555454,
+      "duracionMs": 329
+    }
+  },
+  {
+    "id": 1787735556474,
+    "fecha": "2026-08-26T09:12:35.707Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 251,
+    "entrada": "D:\\conver\\Aladdin (3) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (3) [07-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (3) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735555456,
+      "fin": 1787735555707,
+      "duracionMs": 251
+    }
+  },
+  {
+    "id": 1787735556569,
+    "fecha": "2026-08-26T09:12:35.978Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 268,
+    "entrada": "D:\\conver\\Aladdin (3) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (3) [08-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (3) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735555710,
+      "fin": 1787735555978,
+      "duracionMs": 268
+    }
+  },
+  {
+    "id": 1787735556558,
+    "fecha": "2026-08-26T09:12:36.231Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 251,
+    "entrada": "D:\\conver\\Aladdin (4) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Aladdin (4) [02-12-26].avi",
+      "nombreLimpio": "Aladdin",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Aladdin (4) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Aladdin",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735555980,
+      "fin": 1787735556231,
+      "duracionMs": 251
+    }
+  },
+  {
+    "id": 1787735557342,
+    "fecha": "2026-08-26T09:12:36.726Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 493,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (1) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (1) [02-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (1) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735556233,
+      "fin": 1787735556726,
+      "duracionMs": 493
+    }
+  },
+  {
+    "id": 1787735557047,
+    "fecha": "2026-08-26T09:12:36.982Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 253,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (1) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (1) [07-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (1) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735556729,
+      "fin": 1787735556982,
+      "duracionMs": 253
+    }
+  },
+  {
+    "id": 1787735558085,
+    "fecha": "2026-08-26T09:12:37.230Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 245,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (2) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (2) [02-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (2) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735556985,
+      "fin": 1787735557230,
+      "duracionMs": 245
+    }
+  },
+  {
+    "id": 1787735557923,
+    "fecha": "2026-08-26T09:12:37.496Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 263,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (2) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (2) [07-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (2) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735557233,
+      "fin": 1787735557496,
+      "duracionMs": 263
+    }
+  },
+  {
+    "id": 1787735558135,
+    "fecha": "2026-08-26T09:12:37.751Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 253,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (3) [02-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (3) [02-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "02-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (3) [02-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "02-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735557498,
+      "fin": 1787735557751,
+      "duracionMs": 253
+    }
+  },
+  {
+    "id": 1787735558410,
+    "fecha": "2026-08-26T09:12:38.044Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 291,
+    "entrada": "D:\\conver\\Angry Birds Locuras de verano (3) [07-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Locuras de verano (3) [07-12-26].avi",
+      "nombreLimpio": "Angry Birds Locuras De Verano",
+      "tituloLimpio": null,
+      "fechaExtra": "07-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Locuras de verano (3) [07-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Locuras De Verano",
+        "tituloLimpio": null,
+        "fechaExtra": "07-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735557753,
+      "fin": 1787735558044,
+      "duracionMs": 291
+    }
+  },
+  {
+    "id": 1787735558309,
+    "fecha": "2026-08-26T09:12:38.300Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 253,
+    "entrada": "D:\\conver\\Angry Birds Toons (1) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (1) [08-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (1) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735558047,
+      "fin": 1787735558300,
+      "duracionMs": 253
+    }
+  },
+  {
+    "id": 1787735559060,
+    "fecha": "2026-08-26T09:12:38.568Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 266,
+    "entrada": "D:\\conver\\Angry Birds Toons (1) [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (1) [13-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (1) [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735558302,
+      "fin": 1787735558568,
+      "duracionMs": 266
+    }
+  },
+  {
+    "id": 1787735559467,
+    "fecha": "2026-08-26T09:12:38.760Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 190,
+    "entrada": "D:\\conver\\Angry Birds Toons (2) [03-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (2) [03-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "03-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (2) [03-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "03-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735558570,
+      "fin": 1787735558760,
+      "duracionMs": 190
+    }
+  },
+  {
+    "id": 1787735559513,
+    "fecha": "2026-08-26T09:12:39.105Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 343,
+    "entrada": "D:\\conver\\Angry Birds Toons (2) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (2) [08-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (2) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735558762,
+      "fin": 1787735559105,
+      "duracionMs": 343
+    }
+  },
+  {
+    "id": 1787735560162,
+    "fecha": "2026-08-26T09:12:39.364Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 257,
+    "entrada": "D:\\conver\\Angry Birds Toons (2) [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (2) [13-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (2) [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735559107,
+      "fin": 1787735559364,
+      "duracionMs": 257
+    }
+  },
+  {
+    "id": 1787735560284,
+    "fecha": "2026-08-26T09:12:39.616Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 250,
+    "entrada": "D:\\conver\\Angry Birds Toons (3) [08-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (3) [08-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "08-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (3) [08-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "08-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735559366,
+      "fin": 1787735559616,
+      "duracionMs": 250
+    }
+  },
+  {
+    "id": 1787735560764,
+    "fecha": "2026-08-26T09:12:39.867Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 248,
+    "entrada": "D:\\conver\\Angry Birds Toons (3) [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (3) [13-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (3) [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735559619,
+      "fin": 1787735559867,
+      "duracionMs": 248
+    }
+  },
+  {
+    "id": 1787735561010,
+    "fecha": "2026-08-26T09:12:40.114Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 244,
+    "entrada": "D:\\conver\\Angry Birds Toons (4) [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons (4) [13-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons (4) [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735559870,
+      "fin": 1787735560114,
+      "duracionMs": 244
+    }
+  },
+  {
+    "id": 1787735561181,
+    "fecha": "2026-08-26T09:12:40.377Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 261,
+    "entrada": "D:\\conver\\Angry Birds Toons [03-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons [03-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "03-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons [03-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "03-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735560116,
+      "fin": 1787735560377,
+      "duracionMs": 261
+    }
+  },
+  {
+    "id": 1787735560815,
+    "fecha": "2026-08-26T09:12:40.629Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 249,
+    "entrada": "D:\\conver\\Angry Birds Toons [04-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Angry Birds Toons [04-12-26].avi",
+      "nombreLimpio": "Angry Birds Toons",
+      "tituloLimpio": null,
+      "fechaExtra": "04-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Angry Birds Toons [04-12-26].avi",
+      "info": {
+        "nombreLimpio": "Angry Birds Toons",
+        "tituloLimpio": null,
+        "fechaExtra": "04-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula"
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPELI"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735560380,
+      "fin": 1787735560629,
+      "duracionMs": 249
+    }
+  },
+  {
+    "id": 1787735561451,
+    "fecha": "2026-08-26T09:12:40.865Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 233,
+    "entrada": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 103].avi",
+    "salida": {
+      "nombreOriginal": "Yo Me Llamo [Colombia - 2026] - [Gala - 103].avi",
+      "nombreLimpio": "Yo Me Llamo Colombia",
+      "tituloLimpio": "2026] -",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 103].avi",
+      "info": {
+        "nombreLimpio": "Yo Me Llamo Colombia",
+        "tituloLimpio": "2026] -",
+        "fechaExtra": null,
+        "serie": "Yo Me Llamo",
+        "temporada": null,
+        "capituloNumero": 103,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 45,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Yo Me Llamo (Colombia)",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735560632,
+      "fin": 1787735560865,
+      "duracionMs": 233
+    }
+  },
+  {
+    "id": 1787735561871,
+    "fecha": "2026-08-26T09:12:41.113Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 245,
+    "entrada": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 104].avi",
+    "salida": {
+      "nombreOriginal": "Yo Me Llamo [Colombia - 2026] - [Gala - 104].avi",
+      "nombreLimpio": "Yo Me Llamo Colombia",
+      "tituloLimpio": "2026] -",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 104].avi",
+      "info": {
+        "nombreLimpio": "Yo Me Llamo Colombia",
+        "tituloLimpio": "2026] -",
+        "fechaExtra": null,
+        "serie": "Yo Me Llamo",
+        "temporada": null,
+        "capituloNumero": 104,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 45,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Yo Me Llamo (Colombia)",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 0,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735560868,
+      "fin": 1787735561113,
+      "duracionMs": 245
+    }
+  },
+  {
+    "id": 1787735561886,
+    "fecha": "2026-08-26T09:12:41.451Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 335,
+    "entrada": "D:\\conver\\Decisiones - Hijo Posesivo.avi",
+    "salida": {
+      "nombreOriginal": "Decisiones - Hijo Posesivo.avi",
+      "nombreLimpio": "Decisiones",
+      "tituloLimpio": "Hijo Posesivo",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Decisiones - Hijo Posesivo.avi",
+      "info": {
+        "nombreLimpio": "Decisiones",
+        "tituloLimpio": "Hijo Posesivo",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Decisiones",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 1358.67,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735561116,
+      "fin": 1787735561451,
+      "duracionMs": 335
+    }
+  },
+  {
+    "id": 1787735562774,
+    "fecha": "2026-08-26T09:12:41.788Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 331,
+    "entrada": "D:\\conver\\Decisiones - La Ladrona [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Decisiones - La Ladrona [13-12-26].avi",
+      "nombreLimpio": "Decisiones",
+      "tituloLimpio": "La Ladrona",
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Decisiones - La Ladrona [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Decisiones",
+        "tituloLimpio": "La Ladrona",
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Decisiones",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 1355.38,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735561457,
+      "fin": 1787735561788,
+      "duracionMs": 331
+    }
+  },
+  {
+    "id": 1787735563023,
+    "fecha": "2026-08-26T09:12:42.266Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 475,
+    "entrada": "D:\\conver\\La rosa de guadalupe [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "La rosa de guadalupe [13-12-26].avi",
+      "nombreLimpio": "La Rosa De Guadalupe",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La rosa de guadalupe [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "La Rosa De Guadalupe",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 55,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "La Rosa de Guadalupe",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 4848.21,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735561791,
+      "fin": 1787735562266,
+      "duracionMs": 475
+    }
+  },
+  {
+    "id": 1787735563403,
+    "fecha": "2026-08-26T09:12:42.619Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 350,
+    "entrada": "D:\\conver\\La Rosa de Guadalupe.avi",
+    "salida": {
+      "nombreOriginal": "La Rosa de Guadalupe.avi",
+      "nombreLimpio": "La Rosa De Guadalupe",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\La Rosa de Guadalupe.avi",
+      "info": {
+        "nombreLimpio": "La Rosa De Guadalupe",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "La Rosa de Guadalupe",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2597.5,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735562269,
+      "fin": 1787735562619,
+      "duracionMs": 350
+    }
+  },
+  {
+    "id": 1787735563143,
+    "fecha": "2026-08-26T09:12:42.972Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 350,
+    "entrada": "D:\\conver\\Lo Que Callamos Las Mujeres - Parte de mi.avi",
+    "salida": {
+      "nombreOriginal": "Lo Que Callamos Las Mujeres - Parte de mi.avi",
+      "nombreLimpio": "Lo Que Callamos Las Mujeres",
+      "tituloLimpio": "Parte de mi",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Lo Que Callamos Las Mujeres - Parte de mi.avi",
+      "info": {
+        "nombreLimpio": "Lo Que Callamos Las Mujeres",
+        "tituloLimpio": "Parte de mi",
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Lo Que Callamos las Mujeres",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2692.17,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735562622,
+      "fin": 1787735562972,
+      "duracionMs": 350
+    }
+  },
+  {
+    "id": 1787735563828,
+    "fecha": "2026-08-26T09:12:43.279Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 304,
+    "entrada": "D:\\conver\\Lo Que Callamos Las Mujeres - Punto de Quiebre [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Lo Que Callamos Las Mujeres - Punto de Quiebre [13-12-26].avi",
+      "nombreLimpio": "Lo Que Callamos Las Mujeres",
+      "tituloLimpio": "Punto de Quiebre",
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Lo Que Callamos Las Mujeres - Punto de Quiebre [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Lo Que Callamos Las Mujeres",
+        "tituloLimpio": "Punto de Quiebre",
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Lo Que Callamos las Mujeres",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2481.92,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735562975,
+      "fin": 1787735563279,
+      "duracionMs": 304
+    }
+  },
+  {
+    "id": 1787735563817,
+    "fecha": "2026-08-26T09:12:43.543Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 261,
+    "entrada": "D:\\conver\\Caso Cerrado [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Caso Cerrado [13-12-26].avi",
+      "nombreLimpio": "Caso Cerrado",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Caso Cerrado [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Caso Cerrado",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Caso Cerrado",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 1050.13,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735563282,
+      "fin": 1787735563543,
+      "duracionMs": 261
+    }
+  },
+  {
+    "id": 1787735563859,
+    "fecha": "2026-08-26T09:12:43.819Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 273,
+    "entrada": "D:\\conver\\Caso Cerrado.avi",
+    "salida": {
+      "nombreOriginal": "Caso Cerrado.avi",
+      "nombreLimpio": "Caso Cerrado",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Caso Cerrado.avi",
+      "info": {
+        "nombreLimpio": "Caso Cerrado",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Caso Cerrado",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 1291.29,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735563546,
+      "fin": 1787735563819,
+      "duracionMs": 273
+    }
+  },
+  {
+    "id": 1787735564867,
+    "fecha": "2026-08-26T09:12:44.107Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 285,
+    "entrada": "D:\\conver\\Como dice el dicho [13-12-26].avi",
+    "salida": {
+      "nombreOriginal": "Como dice el dicho [13-12-26].avi",
+      "nombreLimpio": "Como Dice El Dicho",
+      "tituloLimpio": null,
+      "fechaExtra": "13-12-26",
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Como dice el dicho [13-12-26].avi",
+      "info": {
+        "nombreLimpio": "Como Dice El Dicho",
+        "tituloLimpio": null,
+        "fechaExtra": "13-12-26",
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Como Dice el Dicho",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2613.83,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735563822,
+      "fin": 1787735564107,
+      "duracionMs": 285
+    }
+  },
+  {
+    "id": 1787735565107,
+    "fecha": "2026-08-26T09:12:44.411Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 301,
+    "entrada": "D:\\conver\\Como dice el dicho.avi",
+    "salida": {
+      "nombreOriginal": "Como dice el dicho.avi",
+      "nombreLimpio": "Como Dice El Dicho",
+      "tituloLimpio": null,
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Como dice el dicho.avi",
+      "info": {
+        "nombreLimpio": "Como Dice El Dicho",
+        "tituloLimpio": null,
+        "fechaExtra": null,
+        "serie": null,
+        "temporada": null,
+        "capituloNumero": null,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": false,
+        "puntajeDeteccion": 30,
+        "categoriaGanadora": "pelicula",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Como Dice el Dicho",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 2634.13,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735564110,
+      "fin": 1787735564411,
+      "duracionMs": 301
+    }
+  },
+  {
+    "id": 1787735564883,
+    "fecha": "2026-08-26T09:12:44.848Z",
+    "versionLUNA": "1.0.0",
+    "tiempoMs": 432,
+    "entrada": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 100].avi",
+    "salida": {
+      "nombreOriginal": "Yo Me Llamo [Colombia - 2026] - [Gala - 100].avi",
+      "nombreLimpio": "Yo Me Llamo Colombia",
+      "tituloLimpio": "2026] -",
+      "fechaExtra": null,
+      "Etiqueta_V": null,
+      "ruta": "D:\\conver\\Yo Me Llamo [Colombia - 2026] - [Gala - 100].avi",
+      "info": {
+        "nombreLimpio": "Yo Me Llamo Colombia",
+        "tituloLimpio": "2026] -",
+        "fechaExtra": null,
+        "serie": "Yo Me Llamo",
+        "temporada": null,
+        "capituloNumero": 100,
+        "anio": null,
+        "saga": null,
+        "entrega": null,
+        "extension": "avi",
+        "tipoArchivo": "video",
+        "esEstructuraSerie": true,
+        "puntajeDeteccion": 65,
+        "categoriaGanadora": "serie",
+        "DBmetadata": {
+          "fuente": "curación manual",
+          "version": "3.0.0",
+          "categoriaDB": "programa",
+          "nombreOficial": "Yo Me Llamo (Colombia)",
+          "viaAlias": false,
+          "viaPrefijo": false
+        }
+      },
+      "extension": "avi",
+      "tipoArchivo": "video",
+      "duracion": 3973.75,
+      "esCC": "esPROGRAM"
+    },
+    "errores": [],
+    "meta": {
+      "inicio": 1787735564415,
+      "fin": 1787735564847,
+      "duracionMs": 432
+    }
+  }
+]

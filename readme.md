@@ -1,11 +1,11 @@
-
 <p align="center">
   <img src="./assets/icons.png" width="120" alt="Logo del proyecto">
 </p>
 
-# 📘 README — Proyecto LUNA
+# 📘 README — Proyecto LUNA --- Clasificador
 
 <!-- Banner -->
+
 <p align="center">
   <img src="./assets/banner.png" width="100%">
 </p>
@@ -13,230 +13,461 @@
 
 ---
 
+[![npm version](https://img.shields.io/npm/v/luna-clasificador.svg?style=for-the-badge&color=blue)](https://www.npmjs.com/package/luna-clasificador)
+[![npm downloads](https://img.shields.io/npm/dw/luna-clasificador.svg?style=for-the-badge&color=brightgreen)](https://www.npmjs.com/package/luna-clasificador)
+[![npm total downloads](https://img.shields.io/npm/dt/luna-clasificador.svg?style=for-the-badge&color=informational)](https://www.npmjs.com/package/luna-clasificador)
+[![Node.js](<https://img.shields.io/badge/Node.js-%3E%3D16-339933?style=for-the-badge&logo=node.js&logoColor=white>)](https://nodejs.org/)
+[![Platform](<https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=for-the-badge>)](#)
+[![GitHub stars](https://img.shields.io/github/stars/Mike2Abraham/LUNA---Clasificar?style=for-the-badge&logo=github&color=yellow)](https://github.com/Mike2Abraham/LUNA---Clasificar)
+[![GitHub issues](https://img.shields.io/github/issues/Mike2Abraham/LUNA---Clasificar?style=for-the-badge&logo=github&color=red)](https://github.com/Mike2Abraham/LUNA---Clasificar/issues)
+[![License](<https://img.shields.io/badge/License-Open%20Source-blueviolet?style=for-the-badge>)](#licencia)
+[![Status](<https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge>)](https://www.npmjs.com/package/luna-clasificador)
+
+> **Versión actual:** `1.3.0` · **Autor:** Abraham de Jesús Piñirí Megret · **100% local, sin APIs externas** 27\12\26
+
 ## 📑 Tabla de contenido
 
-1. [¿Qué es LUNA?](#-qué-es-luna)
-2. [Filosofía del proyecto](#-filosofía-del-proyecto)
-3. [Arquitectura general](#-arquitectura-general)
-4. [Estructura de archivos](#-estructura-de-archivos)
-5. [Flujo del pipeline](#-flujo-del-pipeline)
-6. [Módulos en detalle](#-módulos-en-detalle)
-   - [LUNA_clasificador.js](#1-luna_clasificadorjs)
-   - [Clasificacion.js](#2-clasificacionjs)
-   - [luna_enchufle.js](#3-luna_enchuflejs)
-   - [LUNA_Logger.js](#4-luna_loggerjs)
-   - [ProcesosCore.js](#5-procesoscorejs)
-   - [ResolverPathffmpeg.js](#6-resolverpathffmpegjs)
-   - [luna_db.json](#7-luna_dbjson)
-   - [probe_LUNA.js](#8-probe_lunajs)
-7. [Sistema de banderas](#-sistema-de-banderas)
-8. [Sistema de puntajes y decisión](#-sistema-de-puntajes-y-decisión)
-9. [Rescate y reclasificación](#-rescate-y-reclasificación)
-10. [API pública](#-api-pública)
-11. [Ejemplos reales de uso](#-ejemplos-reales-de-uso)
-12. [Instalación y dependencias](#-instalación-y-dependencias)
-13. [Cómo ejecutar el probe](#-cómo-ejecutar-el-probe)
-14. [Novedades v1.2.1](#-novedades-en-v121)
-15. [Historial de fixes](#-historial-de-fixes)
-16. [Limitaciones conocidas](#-limitaciones-conocidas)
-17. [Autoría y licencia](#-autoría-y-licencia)
+- [🎯 ¿Qué es LUNA --- Clasificador?](#-qué-es-luna----clasificador)
+- [📦 Instalación vía NPM](#-instalación-vía-npm)
+  - [Instalar](#instalar)
+- [⚠️ Cambio que rompe en v1.3.0](#️-cambio-que-rompe-en-v130)
+  - [Antes (≤ v1.2.x)](#antes--v12x)
+- [Lista de apps reconocidas](#lista-de-apps-reconocidas)
+- [Catálogo de etiquetas `Etiqueta_V`](#catálogo-de-etiquetas-etiqueta_v)
+- [Resumen en una frase](#resumen-en-una-frase)
+- [🆕 Novedades en v1.2.4: Etiquetado Inteligente de Variados](#-novedades-en-v124-etiquetado-inteligente-de-variados)
+  - [🏷️ ¿Qué etiquetas existen?](#️-qué-etiquetas-existen)
+  - [📍 ¿Cómo se ve en la salida?](#-cómo-se-ve-en-la-salida)
+  - [🛠️ ¿Cómo se usa? (Para desarrolladores)](#️-cómo-se-usa-para-desarrolladores)
+  - [⚙️ ¿Cómo funciona por dentro? (Arquitectura)](#️-cómo-funciona-por-dentro-arquitectura)
+- [🏗 Arquitectura general](#-arquitectura-general)
+- [📂 Estructura de archivos](#-estructura-de-archivos)
+- [🔄 Flujo del pipeline](#-flujo-del-pipeline)
+- [🧩 Módulos en detalle](#-módulos-en-detalle)
+  - [1. `LUNA_clasificador.js`](#1-luna_clasificadorjs)
+  - [2. `Clasificacion.js`](#2-clasificacionjs)
+  - [3. `EtiquetadorVariado.js` (v1.3.0)](#3-etiquetadorvariadojs-v130)
+  - [4. `ExtencionesMAP.js`](#4-extencionesmapjs)
+  - [5. `luna_enchufle.js`](#5-luna_enchuflejs)
+  - [6. `Servicios/ProcesosCore.js`](#6-serviciosprocesoscorejs)
+  - [7. `Servicios/ResolverPathffmpeg.js`](#7-serviciosresolverpathffmpegjs)
+  - [8. `ClasificarAudio/ClasificacionMusica.js` (v1.3.0)](#8-clasificaraudioclasificacionmusicajs-v130)
+  - [9. `ClasificarAudio/ExtractorMusica.js` (v1.3.0)](#9-clasificaraudioextractormusicajs-v130)
+  - [10. `ClasificarAudio/LimpiezaMusica.js` (v1.3.0)](#10-clasificaraudiolimpiezamusicajs-v130)
+  - [11. `Debug/LUNA_Logger.js`](#11-debugluna_loggerjs)
+  - [12. `BD/luna_db.json`](#12-bdluna_dbjson)
+- [🧪 Notas de integración (v1.3.0)](#-notas-de-integración-v130)
+- [🐛 Resumen de bugs/omisiones conocidos](#-resumen-de-bugsomisiones-conocidos)
+- [🧪  — LUNA v1.3.0](#-tests-reales-en-producción--luna-v130)
+  - [📊 1. Resumen Ejecutivo de Resultados](#-1-resumen-ejecutivo-de-resultados)
+  - [🎬 2. Tests de Video — Clasificación General (UI)](#-2-tests-de-video--clasificación-general-ui)
+  - [🖥️ 3. Tests en Consola — Resumen Tabular (Ronda 2)](#️-3-tests-en-consola--resumen-tabular-ronda-2)
+  - [⏱️ 4. Tests de Compuertas Duras por Duración](#️-4-tests-de-compuertas-duras-por-duración)
+  - [📱 5. Tests de `Etiqueta_V` (Sub-variantes de Variado)](#-5-tests-de-etiqueta_v-sub-variantes-de-variado)
+  - [🎵 6. Tests de AMV / VideoClick de Anime](#-6-tests-de-amv-videoclick-de-anime)
+  - [🎧 7. Tests de Audio (Música) — Salida Lista para Bibliotecas](#-7-tests-de-audio-música--salida-lista-para-bibliotecas)
+  - [⚙️ 8. Test de Ajustes y Modo `sin_metadato: true`](#️-8-test-de-ajustes-y-modo-sin_metadato-true)
+  - [🐛 9. Hallazgos Reales y Bugs Confirmados en Producción](#-9-hallazgos-reales-y-bugs-confirmados-en-producción)
+  - [✅ 10. Conclusiones de la Batería de Tests](#-10-conclusiones-de-la-batería-de-tests)
+- [🧪 Carpeta `tests/` — Pruebas locales y Dashboard](#-carpeta-tests--pruebas-locales-y-dashboard)
+  - [1. Pruebas por consola (`node`)](#1-pruebas-por-consola-node)
+  - [2. Dashboard interactivo local (HTML + Server)](#2-dashboard-interactivo-local-html--server)
+- [🔌 Ejemplo de Integración Real — Consumidor Externo (SPEED PLAYER MULTIMEDIA)](#-ejemplo-de-integración-real--consumidor-externo-speed-player-multimedia)
+  - [¿Cómo consume LUNA la app externa?](#cómo-consume-luna-la-app-externa)
+  - [Fragmento real de integración (`clasificarConLUNA`)](#fragmento-real-de-integración-clasificarconluna)
+  - [Capturas de uso en producción](#capturas-de-uso-en-producción)
+  - [Flujo completo dentro de la app externa](#flujo-completo-dentro-de-la-app-externa)
 
 ---
 
-## 🎯 ¿Qué es LUNA?
+**Versión actual del proyecto:** 1.3.0
 
-**LUNA** es un clasificador **local** (sin nube, sin API externa) que recibe una o varias rutas de archivos multimedia y devuelve una etiqueta:
+> Base de datos actual: **3.0.0**
+> **Autor:** Abraham de Jesús Piñirí Megret
+> **Agradecimientos:** DeepSeek (asistencia en desarrollo)
+
+## 🎯 ¿Qué es LUNA --- Clasificador?
+
+*LUNA es un motor de clasificación multimedia **100% local**. Analiza archivos de video y audio, determina su categoría (película, serie, novela, programa, variado…) y devuelve metadatos limpios listos para consumo por otros sistemas: ordenadores de bibliotecas, renombradores, gestores de medios, etc. y devuelve una etiqueta:
 
 - `esPELI` → película
-- `esSERIE` → serie / anime / dorama
-- `esPROGRAM` → programa de TV / reality / concurso
-- `esNOVELA` → telenovela
-- `esVARIADO` → video suelto, clip, personal, documental, deporte
+- `esSERIE` → serie / anime / dorama (en proximas versiones se ampliara.. busco ayudantes)
+- `esPROGRAM` → programa de TV / reality / concurso ect
+- `esNOVELA` → telenovela y novelas y novel turkas
+- `esVARIADO` → video suelto, clip, personal, documental, deporte ect
+- `esAUDIO` → solo música no más (en proxima versiones iremos ampliando)
 
 Además devuelve metadata enriquecida: **nombre limpio**, **temporada**, **capítulo**, **año**, **duración**, **fecha extra**, **tipo de archivo** y **puntaje de confianza**.
 
 Fue diseñado para ordenar discos duros llenos de series, películas, novelas y videos personales, respetando nombres "sucios" típicos de la piratería, releases, grabaciones de TV y nombres manuales de series extranjeras.
 
-> Versión actual del proyecto: **1.2.7**
-> Base de datos actual: **3.0.0**
+POR ENDE Y OJO LUNA NO SOLO TE CLASIFICA ETIQUETAS SINO QUE LIMPIA NOMBRES Y LIMPIA INCLUSO LOS METADATOS
 
-  
+## 📦 Instalación vía NPM
 
-## Cambios aplicados 26-12-26 v1.2.7
+LUNA está publicado como paquete oficial en npm para integrarlo directamente en tus proyectos Node.js / Electron.
 
-### 1. `Clasificacion.js` — `peli_ruta_pelicula_tag` (rangos de año dinámicos)
+### Instalar
 
-**Problema:** los rangos de año (`'2020-2026'`, `'2010-2019'`, etc.) estaban hardcodeados y quedaban obsoletos.
+```bash
+npm i luna-clasificador
+o
+npm luna-clasificador
 
-**Cambio:** se reemplazaron por una regex que detecta cualquier rango `19xx-20xx` o `20xx-20xx`, con validación `inicio <= fin`.
+Enlaces oficiales
+NPM: luna-clasificador
 
-**Detalles:**
-- Se separaron los tags fijos (`estreno`, `clasica`, `hd`, `4k`, etc.) de los rangos de año.
-- Nuevo `rutaPista`: `tag_rango_<inicio>_<fin>` (antes `tag_2020-2026`).
-- Nueva detección extra: `rangoAnios: [inicio, fin]`.
-- Nuevo `patron`: `ruta_pelicula_tag_rango_anios` para rangos (los tags fijos siguen con `ruta_pelicula_tag`).
+Repositorio: github.com/Mike2Abraham/LUNA---Clasificar
 
----
+Documentación / README: github.com/Mike2Abraham/LUNA---Clasificar#readme
 
-### 2. `Clasificacion.js` — `variado_sin_patron_conocido` (animados duplicados)
+Nota: Puedes consumir LUNA como dependencia externa (require('luna-clasificador')) sin necesidad de copiar los archivos del clasificador a tu proyecto. Ideal para apps Electron, gestores de bibliotecas o scripts de automatización.
 
-**Problema:** había dos reglas de año que se pisaban. El primer bloque devolvía +20 a variado para cualquier año `19xx/20xx`, robando casos de película, y no detectaba el caso real de animados duplicados (`Bless The Harts (1) [28-08-26]`).
 
-**Cambio:** se reordenó la lógica:
-
-1. **Primero** se detecta el caso especial de animado duplicado:
-   - Patrón `(N) [dd-mm-yy]` o `(N) [dd-mm-yyyy]`.
-   - Duración típica de animado: 20–29 min (1200–1740 s).
-   - Si `duracion === 0` (desconocida), se acepta igual por el patrón.
-   - Devuelve `patron: 'animado_duplicado_fecha'`.
-2. **Después** se excluyen patrones de serie.
-3. **Después** se excluyen patrones de película (año entre corchetes o con separador).
-4. **Fallback:** `sin_patron_conocido`.
-
-**Resultado:**
-- `Bless The Harts (1) [28-08-26].mp4` → variado con `animado_duplicado_fecha`.
-- `Mi Video 2019.mp4` → excluido de variado (año de peli).
-- `Pelicula.2019.1080p.mkv` → excluido de variado (año de peli).
 
 ---
 
-### 3. `Clasificacion.js` — `investigar_carpeta` (`detSerie` con uso real)
+## ⚠️ Cambio que rompe en v1.3.0
 
-**Problema:** `detSerie` se declaraba como `{}` y nunca se llenaba; `Object.assign(detecciones, detSerie, detPeli)` no hacía nada útil con él.
+**La forma de enviar los ajustes cambió.** Si venías de versiones anteriores, tu llamada a `LUNA()` probablemente deje de funcionar tal cual.
 
-**Cambio:** se le dio uso real para trazabilidad:
-
-- `detSerie.evidenciaSerie`:
-  - `'consecutivo_fuerte'` si `consecutivos >= 20`.
-  - `'consecutivo_debil'` si `consecutivos >= 5`.
-- `detSerie.hermanosConPatronSerie`: número de hermanos con patrón serie, si `conPatronSerie >= 5`.
-
-No cambia la puntuación, solo expone información que ya se calculaba.
-
----
-
-### 4. `Clasificacion.js` — `clasificarArchivo` (temporada por defecto)
-
-**Problema:** si un archivo se clasificaba como serie/novela/programa y no se detectaba temporada, `temporada` quedaba `null`, y el consumidor mostraba `?`.
-
-**Cambio:** se añadió un fix centralizado en `clasificarArchivo`, justo después de fusionar las detecciones de `reporteSerieSync` + `reporteAsync` y antes de armar `detPeli`:
+### Antes (≤ v1.2.x)
+Los ajustes se pasaban planos, mezclados en el objeto de entrada:
 
 ```js
-// FIX: series/novelas/programas sin temporada detectada -> temporada 1
-if (puntosSerieFinal > 0 && (detSerie.temporada === undefined || detSerie.temporada === null)) {
-    detSerie.temporada = 1;
-}
-```
+LUNA({
+  ruta: 'D:/videos/pelicula.mkv',
+  sin_metadato: false,
+  metadatos: [],
+  conMiniaturas: false
+});
+Ahora (v1.3.0)
+Los ajustes se agrupan por dominio dentro de AjustesVIDEO y AjustesAUDIO. Los binarios (ffmpeg/ffprobe) pueden ir en binarios o dentro de cualquiera de los dos grupos:
 
-**Resultado:** si `puntosSerieFinal > 0` y no hay temporada detectada, se pone `1`. Si ya había temporada, se respeta.
+js
+LUNA({
+  ruta: 'D:/videos/pelicula.mkv',
+  AjustesVIDEO: {
+    sin_metadato: false,
+    metadatos: [],
+    conMiniaturas: false
+  },
+  AjustesAUDIO: {
+    conPortada: false,
+    verExtracion: 'reducida'   // 'reducida' | 'completa'
+  },
+  binarios: {
+    ffmpeg:  'C:/ffmpeg/ffmpeg.exe',
+    ffprobe: 'C:/ffmpeg/ffprobe.exe'
+  }
+});
+Nota: binarios es opcional si ya configuraste las rutas con setBinariosFromFolder() (ver paso 3). Si lo pasas, tiene prioridad sobre la configuración global.
 
----
+Compatibilidad de entrada
+LUNA() sigue aceptando los mismos tipos de entrada que antes:
 
-### 5. `Clasificacion.js` — eliminado `const fs = require('fs')` sin usar
+Un string con la ruta.
 
-**Problema:** `fs` se importaba pero no se usaba (solo `fsp`).
+Un objeto { ruta, ... }.
 
-**Cambio:** se eliminó la línea `const fs = require('fs');`.
+Un array de strings.
 
----
+Un array de objetos { ruta, ... }.
 
-### 6. `LUNA_clasificador.js` — `tomarDecision` (garantía de temporada no nula)
+Lo que cambió es dónde viven los ajustes dentro del objeto, no la forma de pasar las rutas.
 
-**Problema:** había caminos donde `elegido` terminaba en `esSERIE`, `esNOVELA` o `esPROGRAM` pero `info.temporada` podía quedar `null` (desempate por `capitulo`/`nombreSerie` sin `temporada`, DB override, `reclasificarDesdeDB`, `info.serie` existente con `temporada` null, etc.).
+¿Qué hace LUNA exactamente?
+Video
+Clasifica cada archivo en una de las categorías históricas (sin cambios en la etiqueta esCC):
 
-**Cambio:** se añadió un bloque de garantía al final de `tomarDecision`, justo antes de `paquete.resultados.push({ esCC: elegido, archivo })`:
+esCC	Significado
+esPELI	Película
+esSERIE	Serie
+esNOVELA	Telenovela / novela
+esPROGRAM	Programa de TV / show / concurso
+esVARIADO	Variado (grabaciones de pantalla, clips, AMV, etc.)
+Las sub-variantes de variado se siguen entregando en Etiqueta_V (ej. Grabación de Pantalla (Chrome), Grabación de WhatsApp, AMV - Anime, VideoClick, Animado / Video Corto, Variado Desconocido).
 
-```js
-// === GARANTIA: serie/novela/programa nunca con temporada null ===
-if ((elegido === 'esSERIE' || elegido === 'esNOVELA' || elegido === 'esPROGRAM')
-    && archivo.info) {
-    if (archivo.info.temporada === null || archivo.info.temporada === undefined) {
-        archivo.info.temporada = 1;
+Todo lo que funcionaba antes sigue funcionando. No se rompió ninguna etiqueta ni campo de video.
+
+Audio — el cambio de enfoque
+El procesamiento de audio no está pensado para clasificar el audio en sí (no decide si es rock, pop, podcast, etc.). Su objetivo es:
+
+Entregar los datos del audio ya limpios, normalizados y listos para que otro sistema los use — por ejemplo, para ordenar música, construir bibliotecas automáticamente, renombrar archivos, poblar una base de datos, etc.
+
+LUNA extrae con ffprobe/ffmpeg:
+
+Título, artista, álbum, artista secundario
+
+Género, año, pista, disco, comentarios
+
+Frecuencia, canales, códec, bitrate
+
+Contribuidor, artista de álbum
+
+Portada (base64 + MIME) — opcional
+
+Duración, tamaño, formato, fecha de creación
+
+Versión detectada (Official, Remix, Live, etc.)
+
+Y además limpia los nombres (quita tags de YouTube, números de pista, años, "Official Video", etc.) para entregar un NombreLimpio y un NombreAPI listos para usar.
+
+Instalación y uso paso a paso
+Paso 1 — Instalar Node.js
+Descarga e instala Node.js (LTS recomendado) desde nodejs.org.
+Verifica:
+
+bash
+node --version
+npm --version
+Paso 2 — Instalar ffmpeg y ffprobe
+LUNA necesita los binarios de ffmpeg y ffprobe para leer duración y metadatos.
+
+Opciones:
+
+Windows: descarga un build estático (ej. gyan.dev) y descomprime. Tendrás ffmpeg.exe, ffprobe.exe (y opcionalmente ffplay.exe).
+
+Linux: sudo apt install ffmpeg
+
+macOS: brew install ffmpeg
+
+Guarda los binarios en una carpeta conocida, por ejemplo:
+
+text
+C:\ffmpeg\bin\ffmpeg.exe
+C:\ffmpeg\bin\ffprobe.exe
+Paso 3 — Configurar los binarios con setBinariosFromFolder
+Antes de llamar a LUNA, indica dónde están los binarios:
+
+js
+const { setBinariosFromFolder } = require('./Servicios/ProcesosCore.js');
+
+setBinariosFromFolder('C:/ffmpeg/bin');
+setBinariosFromFolder busca ffmpeg, ffprobe y ffplay en la carpeta indicada (y en subcarpetas bin/, ffmpeg-static/, ffmpeg/). Devuelve true si encontró al menos ffmpeg.
+
+Si no llamas a setBinariosFromFolder, LUNA intentará detectar ffmpeg del sistema (where/which), luego en node_modules, y por último en ./ffmpeg-static/.
+
+Paso 4 — Enviar los datos a LUNA
+js
+const { LUNA } = require('./LUNA_clasificador.js');
+
+async function main() {
+  const resultado = await LUNA({
+    rutas: [
+      'D:/videos/pelicula.mkv',
+      'D:/videos/serie/S01E01.mp4',
+      'D:/musica/cancion.mp3'
+    ],
+    AjustesVIDEO: {
+      sin_metadato: false,
+      metadatos: [],
+      conMiniaturas: false
+    },
+    AjustesAUDIO: {
+      conPortada: true,
+      verExtracion: 'completa'
     }
-    // Si hay temporada, es estructura de serie
-    if (!archivo.info.esEstructuraSerie) {
-        archivo.info.esEstructuraSerie = true;
-    }
+  });
+
+  console.log(JSON.stringify(resultado, null, 2));
 }
-```
 
-**Resultado:**
-- Si `elegido` es serie/novela/programa y `temporada` es `null`/`undefined` → `1`.
-- Si ya había temporada detectada → se respeta.
-- Si `elegido` es peli o variado → no toca nada.
-- Si `esEstructuraSerie` era falsy → se pone `true`.
+main();
+Importante: LUNA() es asíncrona. Siempre debes usar await (o .then()). Sin await obtendrás una Promise en lugar del resultado.
 
----
+Formas de llamar a LUNA
+1. Una sola ruta (string)
+js
+const res = await LUNA('D:/videos/pelicula.mkv');
+Devuelve salida como objeto único (no array).
 
-### Resumen de archivos tocados
+2. Un objeto de configuración
+js
+const res = await LUNA({
+  ruta: 'D:/videos/pelicula.mkv',
+  AjustesVIDEO: { sin_metadato: false },
+  AjustesAUDIO: { verExtracion: 'completa' }
+});
+Devuelve salida como objeto único.
 
-| Archivo | Cambios |
-|---|---|
-| `Clasificacion.js` | `peli_ruta_pelicula_tag`, `variado_sin_patron_conocido`, `investigar_carpeta`, `clasificarArchivo`, eliminado `fs` sin usar |
-| `LUNA_clasificador.js` | `tomarDecision` (garantía de temporada no nula + `esEstructuraSerie`) |
- 
-***
+3. Array de rutas
+js
+const res = await LUNA([
+  'D:/videos/a.mp4',
+  'D:/videos/b.mkv',
+  'D:/musica/c.mp3'
+]);
+Devuelve salida como array en el mismo orden de entrada.
 
-# README — Cambios v1.2.5 (Clasificación de variado + restricción de película)
+4. Array de objetos de configuración
+js
+const res = await LUNA([
+  { ruta: 'D:/videos/a.mp4', AjustesVIDEO: { sin_metadato: false } },
+  { ruta: 'D:/musica/c.mp3', AjustesAUDIO: { verExtracion: 'completa' } }
+]);
+Devuelve salida como array. Los ajustes se toman del primer objeto del array (los demás se ignoran en cuanto a ajustes).
 
-## Qué cambió en esta versión
+Lotes mixtos (audio + video)
+LUNA separa automáticamente las rutas por extensión:
 
-Esta versión corrige dos problemas grandes del clasificador:
+Si la extensión es de audio (y no de video) → rama de audio.
 
-1. **Las grabaciones de pantalla, cámara y WhatsApp ahora se clasifican como `esVARIADO` con etiqueta específica**, en lugar de caer como `esSERIE` o `esPELI` por descarte.
-2. **Una película ya no puede ser película si no dura entre 45 minutos y 4 horas.** Es una restricción dura, no un puntaje.
+Si es de video o desconocida → rama de video.
 
----
+Reconstruye la salida en el orden original de las rutas.
 
-<p align="center">
-  <img src="./assets/6.png" width="100%">
-</p>
+Estructura de la salida
+js
+{
+  exito: true,              // false si hubo errores
+  salida: [ ... ],          // o un objeto único según el tipo de entrada
+  errores: [ ... ],         // lista de errores/trazas
+  meta: {
+    inicio: 1730000000000,
+    fin:    1730000001234,
+    duracionMs: 1234
+  }
+}
+Salida de video (ejemplo)
+js
+{
+  nombreOriginal: 'Pelicula.2019.1080p.mkv',
+  nombreLimpio: 'Pelicula',
+  tituloLimpio: null,
+  fechaExtra: null,
+  Etiqueta_V: null,
+  ruta: 'D:/videos/Pelicula.2019.1080p.mkv',
+  info: {
+    nombreLimpio: 'Pelicula',
+    tituloLimpio: null,
+    fechaExtra: null,
+    serie: null,
+    temporada: null,
+    capituloNumero: null,
+    anio: 2019,
+    saga: null,
+    entrega: null,
+    extension: 'mkv',
+    tipoArchivo: 'video',
+    esEstructuraSerie: false,
+    puntajeDeteccion: 85,
+    categoriaGanadora: 'pelicula'
+  },
+  extension: 'mkv',
+  tipoArchivo: 'video',
+  duracion: 6420,
+  esCC: 'esPELI'
+}
+Salida de audio (ejemplo)
+js
+{
+  nombreOriginal: 'Artist - Song (Official Video).mp3',
+  nombreLimpio: 'Song',
+  tituloLimpio: null,
+  fechaExtra: '15-10-24',
+  Etiqueta_V: null,
+  ruta: 'D:/musica/Artist - Song (Official Video).mp3',
+  info: { ... },
+  extension: 'mp3',
+  tipoArchivo: 'audio',
+  duracion: 213,
+  esCC: 'esAUDIO',
+  audio: {
+    artist: 'Artist',
+    album: 'No se encontro',
+    titulo: 'Song',
+    artistSecundario: 'No se encontro',
+    genero: 'No esta activado la version completa',  // si verExtracion !== 'completa'
+    anio: 'No esta activado la version completa',
+    pista: 'No esta activado la version completa',
+    disco: 'No esta activado la version completa',
+    comentarios: 'No esta activado la version completa',
+    frecuencia: 'No esta activado la version completa',
+    canales: 'No esta activado la version completa',
+    codec: 'No esta activado la version completa',
+    bitrate: 'No esta activado la version completa',
+    contribuidor: 'No esta activado la version completa',
+    albumArtista: 'No esta activado la version completa',
+    version: 'No encontrado',
+    tamano: '3.45 MB',
+    formato: 'MP3',
+    duracion: '03:33',
+    portada: null,
+    portadaMime: null,
+    metadatosExtraidos: { ... },
+    metadatosLimpio: { ... }
+  }
+}
+Nota sobre verExtracion: en modo 'reducida' (default), los campos de la versión completa salen con el texto "No esta activado la version completa". Si necesitas género, año, pista, disco, bitrate, etc., pasa verExtracion: 'completa' en AjustesAUDIO.
 
-## 1. Nuevas banderas de variado (`Clasificacion.js`)
+Ajustes disponibles
+AjustesVIDEO
+Campo	Tipo	Default	Descripción
+sin_metadato	boolean	false	Si es true, la salida solo incluye { esCC } por archivo
+metadatos	array	[]	Metadatos personalizados a adjuntar
+conMiniaturas	boolean	false	(reservado)
+binarios	object	null	{ ffmpeg, ffprobe } — opcional
+AjustesAUDIO
+Campo	Tipo	Default	Descripción
+conPortada	boolean	false	Extrae la portada embebida en base64
+verExtracion	string	'reducida'	'reducida' (título, artista, álbum, portada, duración) o 'completa' (todos los campos)
+binarios	object	null	{ ffmpeg, ffprobe } — opcional
+binarios (nivel raíz)
+Campo	Tipo	Descripción
+ffmpeg	string	Ruta al ejecutable de ffmpeg
+ffprobe	string	Ruta al ejecutable de ffprobe
+Prioridad: binarios del objeto → setBinariosFromFolder() → detección automática.
 
-Se agregaron banderas que suman puntos altos cuando detectan un patrón de grabación inequívoco. Ya no dependen de la duración ni de la ruta: si el nombre lo dice, suma.
+Etiquetas esCC (sin cambios)
+esCC	Categoría
+esPELI	Película
+esSERIE	Serie
+esNOVELA	Novela / telenovela
+esPROGRAM	Programa de TV / show / concurso
+esVARIADO	Variado
+esAUDIO	Audio
+Sub-variantes de esVARIADO (Etiqueta_V)
+Grabación de WhatsApp
 
-| Bandera | Puntos | Qué detecta |
-|---|---|---|
-| `variado_patron_grabacion_fuerte` | **+350** | `Screen_Recording`, `Screen_Capture`, `VID_`, `IMG_`, `MVI_`, `DSC_`, `PTT-`, `AUD-`, `WhatsApp`, OBS (`YYYY-MM-DD-HH-MM-SS`), `video_YYYY-MM-DD`, `Grabación de pantalla`. También si la **ruta** contiene `ScreenRecorder`, `Screen recordings`, `WhatsApp/Media` o `DCIM`. |
-| `variado_patron_grabacion_debil` | **+150** | `grabacion`, `screen record` (con espacio), `screen capture`, `videoplayback`, `record`, `sample`, `clip`, `trailer`, `teaser`, `fragmento`. |
+Grabación de Pantalla
 
-Con **350 puntos**, variado gana aunque serie tenga 35 por `Windows 10` y peli tenga 30 por descarte. No hace falta tocar `tomarDecision`.
+Grabación de Pantalla (Chrome) / (Firefox) / (YouTube) / etc.
 
----
+Grabación de Cámara / DCIM
 
-## 2. Nuevo tramo de duración (`Clasificacion.js`)
+Grabación de Telegram
 
-Antes, variado solo sumaba si el video duraba entre **30 segundos y 7 minutos**. Las grabaciones de pantalla suelen durar más. Se agregó un tramo intermedio:
+AMV - Anime
 
-| Bandera | Rango | Puntos |
-|---|---|---|
-| `variado_duracion_muy_corta` | < 30 seg | +20 |
-| `variado_duracion_corta` | 30 seg – 7 min | +40 |
-| `variado_duracion_media` *(nuevo)* | 7 min – 10 min | +25 |
+VideoClick
 
-Nueva constante: `DURACION.VARIADO_MEDIA_MAX = 10 * 60`.
+Animado / Video Corto
 
----
+Variado Desconocido
 
-## 3. Restricción dura de película (`LUNA_clasificador.js` → `tomarDecision`)
+Base de datos de nombres (BD/luna_db.json)
+LUNA puede reclasificar resultados consultando una base de datos local de nombres conocidos. Estructura esperada:
 
-**Una película debe durar entre 45 minutos y 4 horas.** Si un archivo gana como `esPELI` pero no cumple el rango, se reclasifica a la categoría con más puntos entre serie y variado.
+json
+{
+  "version": "1.0.0",
+  "fechaActualizacion": "2026-01-01",
+  "fuente": "manual",
+  "categorias": {
+    "serie":    { "nombres": { "Nombre Serie": { "nombreOficial": "Nombre Serie", "confianza": 1.0 } } },
+    "pelicula": { "nombres": { "Nombre Peli":  { "nombreOficial": "Nombre Peli",  "confianza": 1.0 } } },
+    "programa": { "nombres": { "Nombre Prog":  { "nombreOficial": "Nombre Prog",  "confianza": 1.0 } } },
+    "novela":   { "nombres": { "Nombre Nov":   { "nombreOficial": "Nombre Nov",   "confianza": 1.0 } } },
+    "variado":  { "nombres": { "Nombre Var":   { "nombreOficial": "Nombre Var",   "confianza": 1.0 } } }
+  },
+  "aliases": {
+    "variante": "nombre canonico"
+  }
+}
+Si el archivo no existe, LUNA no falla: simplemente omite la reclasificación por DB y usa solo las banderas/puntajes. El banner mostrará DB: NO cargada.
 
-También se rechaza `esPELI` si el archivo está en una carpeta que no es de películas:
-
-```
-MÚSICA, Music, Videos de Youtube, YouTube Downloads, Electronica,
-Tutoriales, Cursos, Telegram Desktop, WhatsApp Media
-```
-
-**Excepción:** si la duración es `0` (metadata rota o `mediainfo` falló), se deja pasar **solo si la carpeta no es no-peli**. Esto evita romper películas reales con metadata rota (ej. `E.T..avi`), pero sí rechaza `naruto sasuka.mp4` en `MÚSICA`.
-
-**Por qué es una compuerta y no un puntaje:** aunque las banderas sigan sumando a peli por año, por carpeta `PELIS`, o por descarte, la compuerta final las ignora si la duración no cumple. Es una barrera de seguridad al final del pipeline, no un parche en cada bandera.
-
----
-
-## 4. Nuevo `EtiquetadorVariado.js`
+`EtiquetadorVariado.js`
 
 El etiquetador solo se ejecuta si la categoría ganadora es `esVARIADO`. Antes fallaba con nombres como `Screen_Recording_20260630-062254_Chrome` porque el regex exigía `_` entre fecha y hora, y no reconocía `Screen_Recording` (con `_` entre `Screen` y `Recording`). Ahora:
 
@@ -280,42 +511,6 @@ El etiquetador solo se ejecuta si la categoría ganadora es `esVARIADO`. Antes f
   <img src="./assets/7.png" width="100%">
 </p>
 
-Nueva bandera en Clasificacion.js
-Bandera	Puntos	Qué detecta
-variado_amv_anime	+300	Duración 1–6 min y el nombre contiene AMV, Anime Music Video, Anime MV, MAD o VideoClick y tiene indicios de VideoClick (corchetes, patrón Artista - Título, o tag [Official Video]).
-Nueva etiqueta en EtiquetadorVariado.js
-Etiqueta	Cuándo se asigna	Ejemplo
-AMV - Anime	Duración 1–6 min + AMV/MAD/VideoClick en el nombre + indicios de VideoClick (corchetes, Artista - Título, o [Official Video])	Itachi Uchiha (Loneliness) AMV(720P_60FPS).mp4, Obito AMV - In the End(720P_HD).mp4, MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4
-Orden de evaluación de etiquetas (actualizado)
-Grabación de WhatsApp
-
-Grabación de Pantalla
-
-Grabación de Cámara / DCIM
-
-Grabación de App específica (Telegram)
-
-AMV - Anime ← nuevo
-
-Animado / Video Corto (DB)
-
-VideoClick
-
-Variado Desconocido
-
-
-## Archivos modificados
-
-| Archivo | Cambio |
-|---|---|
-| `Clasificacion.js` | Nuevas banderas `variado_patron_grabacion_fuerte` (+350) y `variado_patron_grabacion_debil` (+150). Nuevo tramo `variado_duracion_media` (+25) y constante `VARIADO_MEDIA_MAX`. Registro en `BANDERAS_VARIADO_SINCRONAS`. Fix B1 en `variado_sin_patron_conocido` para no descartar timestamps. |
-| `LUNA_clasificador.js` | Compuerta de restricción de película en `tomarDecision` (duración 45min–4h + carpeta no-peli). |
-| `EtiquetadorVariado.js` | Reescrito completo. Regex de grabación de pantalla ampliado (`_` o `-`). Detección de app. Lista `APPS_GRABACION` exportada. Nueva etiqueta `Grabación de Telegram`. |
-
----
-
-## Verificación rápida
-
 Después de aplicar los cambios, estos casos deben dar:
 
 ```js
@@ -352,21 +547,23 @@ await clasificar("...\\Peliculas\\El Señor de los Anillos.mkv")
   <img src="./assets/4.png" width="100%">
 </p>
 
-En esta versión, LUNA no solo clasifica los archivos como `esVARIADO`, sino que ahora es capaz de **sub-clasificarlos** con una etiqueta semántica (`Etiqueta_V`). 
+En esta versión, LUNA no solo clasifica los archivos como `esVARIADO`, sino que ahora es capaz de **sub-clasificarlos** con una etiqueta semántica (`Etiqueta_V`).
 
 Sabemos que en la categoría "Variado" cae de todo: desde un clip de YouTube, hasta una nota de voz de WhatsApp o un video de la cámara del celular. Para que no tengas que adivinar qué es cada archivo, agregamos un sistema modular de etiquetas.
 
 ### 🏷️ ¿Qué etiquetas existen?
+
 Si el archivo es `esVARIADO`, LUNA intentará asignar una de las siguientes etiquetas:
 
-1.  **VideoClick**: Videos de 1 a 6 minutos que tienen pinta de ser clips musicales o de redes (detecta patrones como `[Official Video]`, `[470k]`, etc.).
-2.  **Grabación de WhatsApp**: Detecta el famoso formato `PTT-202311...-WA0001` o videos en rutas de WhatsApp.
-3.  **Grabación de Pantalla**: Reconoce desde el formato de Android (`ScreenRecord_2023...`), el de OBS (`2026-11-01-...`), hasta el de Windows 11 (`Screen Recording 20250713 012858`).
-4.  **Grabación de Cámara / DCIM**: Identifica videos crudos del teléfono (`VID_202...`, `IMG_...`) o archivos en la carpeta `/DCIM/`.
-5.  **Animado / Video Corto**: Si el nombre limpio del archivo coincide con la base de datos de animados (`Pocoyo`, `Peppa Pig`, etc.).
-6.  **Variado Desconocido**: El cajón de sastre. Si no coincide con ninguno, se le asigna esta etiqueta para que el usuario decida.
+1. **VideoClick**: Videos de 1 a 6 minutos que tienen pinta de ser clips musicales o de redes (detecta patrones como `[Official Video]`, `[470k]`, etc.).
+2. **Grabación de WhatsApp**: Detecta el famoso formato `PTT-202311...-WA0001` o videos en rutas de WhatsApp.
+3. **Grabación de Pantalla**: Reconoce desde el formato de Android (`ScreenRecord_2023...`), el de OBS (`2026-11-01-...`), hasta el de Windows 11 (`Screen Recording 20250713 012858`).
+4. **Grabación de Cámara / DCIM**: Identifica videos crudos del teléfono (`VID_202...`, `IMG_...`) o archivos en la carpeta `/DCIM/`.
+5. **Animado / Video Corto**: Si el nombre limpio del archivo coincide con la base de datos de animados (`Pocoyo`, `Peppa Pig`, etc.).
+6. **Variado Desconocido**: El cajón de sastre. Si no coincide con ninguno, se le asigna esta etiqueta para que el usuario decida.
 
 ### 📍 ¿Cómo se ve en la salida?
+
 La etiqueta se agrega directamente en el `info` y en la raíz de la salida.
 
 ```json
@@ -383,9 +580,11 @@ La etiqueta se agrega directamente en el `info` y en la raíz de la salida.
 ```
 
 ### 🛠️ ¿Cómo se usa? (Para desarrolladores)
-No tenés que hacer nada especial. El sistema se ejecuta automáticamente justo después de que LUNA decide que un archivo es `esVARIADO`. 
+
+No tenés que hacer nada especial. El sistema se ejecuta automáticamente justo después de que LUNA decide que un archivo es `esVARIADO`.
 
 Simplemente, cuando leas la salida, podés filtrar por la etiqueta:
+
 ```javascript
 const resultado = await LUNA('C:\\DCIM\\VID_20231101_143022.mp4');
 if (resultado.salida.esCC === 'esVARIADO') {
@@ -394,58 +593,27 @@ if (resultado.salida.esCC === 'esVARIADO') {
 ```
 
 ### ⚙️ ¿Cómo funciona por dentro? (Arquitectura)
+
 La lógica vive en el nuevo archivo **`EtiquetadorVariado.js`**. Fue diseñado bajo el principio de **"solo agregar, nunca modificar"**. Es un sistema de reglas en cascada:
+
 1. Se prueba el nombre del archivo (Regex).
 2. Se prueba la ruta del archivo (por si viene de `/WhatsApp/` o `/DCIM/`).
 3. Se prueba la duración (para los VideoClicks).
 4. Se consulta la base de datos (para los Animados).
-Si alguna regla hace "match", devuelve la etiqueta y se detiene. Si querés agregar una nueva etiqueta en el futuro (ej: "Grabación de Discord"), solo tenés que agregar un `if` nuevo en ese archivo.
+   Si alguna regla hace "match", devuelve la etiqueta y se detiene. Si querés agregar una nueva etiqueta en el futuro (ej: "Grabación de Discord"), solo tenés que agregar un `if` nuevo en ese archivo.
 
-***
+---
 
-**LOG de README:** 
+**LOG de README:**
+
 <p align="center">
   <img src="./assets/5.png" width="100%">
 </p>
 
-
----
-
-## 🆕 Novedades en v1.2.1
-
-Esta versión deja el sistema mucho más estable y útil en escenarios reales:
-
-- `infoDBMetadata()` cuenta correctamente el número total de registros de todas las categorías de `luna_db.json`.
-- El banner muestra una línea con `DB registros: X`.
-- El override de la DB ya se aplica antes del desempate, evitando que series/películas/novelas se queden en una categoría equivocada por heurísticas.
-- La comparación normalizada contra la DB corrige nombres con tildes, puntos, espacios y variantes como `Dueñ De Mi`, `La Novia`, etc.
-- La salida final expone `extension` y `tipoArchivo` de forma segura (`mkv`, `mp4`, `video`, `audio`).
-- Se mantiene compatibilidad con `archivo.info.extension`, `archivo.info.tipoArchivo` y la salida final.
-- La lógica de separación de título y nombre limpia siguió refinándose para evitar que capítulos y temporadas se queden pegados en `nombreLimpio`.
-
----
-
----
-
-## 🧭 Filosofía del proyecto
-
-| Principio                                   | Descripción                                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Banderas puras**                    | Cada bandera recibe un archivo y devuelve `{ puntos, detecciones }`. No decide.                            |
-| **Decisión única**                  | Solo `tomarDecision()` compara puntajes y elige la categoría.                                             |
-| **Sin regex duplicadas**              | Toda la extracción de info vive en `Clasificacion.js`. `LUNA_clasificador.js` solo orquesta.            |
-| **Rescate antes que abandono**        | Si el nombre es solo un número (`33.mp4`), se busca el nombre de la serie en la carpeta padre.            |
-| **DB como último recurso**           | `luna_db.json` no suma puntos: solo reclasifica `esSERIE → esPROGRAM / esNOVELA` si el nombre coincide. |
-| **No romper con entradas inválidas** | `null`, `{}`, `123`, `[]` deben devolver error controlado, no lanzar excepción.                     |
-
-<p align="center">
-  <img src="./assets/1.png" width="100%">
-</p>
----
-
+```markdown
 ## 🏗 Arquitectura general
-
 ```
+
 ┌──────────────────────────────────────────────────────────────────┐
 │                        ENTRADA (string | objeto | array)         │
 └──────────────────────────────────────────────────────────────────┘
@@ -455,16 +623,18 @@ Esta versión deja el sistema mucho más estable y útil en escenarios reales:
 │  LUNA_clasificador.js  (orquestador)                             │
 │                                                                  │
 │  1. normalizarEntrada      →  paquete.rutas[]                    │
-│  2. extraerDatos           →  duración, fecha, metadatos         │
-│  3. clasificarPorBanderas  →  Clasificacion.clasificarArchivo()  │
-│  4. tomarDecision          →  esPELI / esSERIE / esVARIADO       │
-│  5. transformarSalida      →  objeto final                       │
-│  6. exponerResultado       →  { exito, salida, errores, meta }   │
+│  2. procesarLoteMixto      →  audio vs video (por extensión)     │
+│  3. extraerDatos           →  duración, fecha, metadatos         │
+│  4. clasificarPorBanderas  →  Clasificacion.clasificarArchivo()  │
+│  5. tomarDecision          →  esPELI / esSERIE / esNOVELA /      │
+│                               esPROGRAM / esVARIADO / esAUDIO    │
+│  6. transformarSalida      →  objeto final                       │
+│  7. exponerResultado       →  { exito, salida, errores, meta }   │
 └──────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│  Clasificacion.js  (motor de banderas)                           │
+│  Clasificacion.js  (motor de banderas — SOLO VIDEO)              │
 │                                                                  │
 │  • Banderas sincrónicas de serie    (nombre + ruta + duración)   │
 │  • Banderas sincrónicas de película (nombre + ruta + duración)   │
@@ -475,25 +645,49 @@ Esta versión deja el sistema mucho más estable y útil en escenarios reales:
                                 │
                                 ▼
 ┌──────────────────────────────────────────────────────────────────┐
+│  EtiquetadorVariado.js  (sub-variantes de esVARIADO)             │
+│  Grabación de Pantalla (App) / WhatsApp / Cámara / Telegram /    │
+│  AMV - Anime / VideoClick / Animado / Variado Desconocido        │
+└──────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌──────────────────────────────────────────────────────────────────┐
 │  BD / luna_db.json  (reclasificación final)                      │
 │  esSERIE  →  esPROGRAM / esNOVELA                                │
+│  override por nombre → esPELI / esVARIADO / esPROGRAM / esNOVELA │
 └──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  RAMA DE AUDIO  (independiente del motor de banderas)            │
+│                                                                  │
+│  ClasificarAudio/ClasificacionMusica.js (orquestador de audio)   │
+│      ├─ ExtractorMusica.js   (ffprobe + ffmpeg, portada base64)  │
+│      └─ LimpiezaMusica.js    (limpia nombre / tags)              │
+└──────────────────────────────────────────────────────────────────┘
+
 ```
 
 ---
 
 ## 📂 Estructura de archivos
-
 ```
+
 proyecto/
 │
 ├── LUNA_clasificador.js       ← Orquestador principal (pipeline)
 ├── Clasificacion.js           ← Motor de banderas (serie/peli/variado)
+├── EtiquetadorVariado.js      ← Sub-variantes específicas de esVARIADO
+├── ExtencionesMAP.js          ← Listas de extensiones (videoSS / audioSS)
 ├── luna_enchufle.js           ← Singleton lazy del módulo LUNA
 │
 ├── Servicios/
-│   ├── ProcesosCore.js        ← Duración con ffmpeg (exec)
+│   ├── ProcesosCore.js        ← Duración con ffmpeg (exec) + reexporta binarios
 │   └── ResolverPathffmpeg.js  ← Localiza ffmpeg/ffprobe/ffplay
+│
+├── ClasificarAudio/
+│   ├── ClasificacionMusica.js ← Orquestador de la rama de audio
+│   ├── ExtractorMusica.js     ← ffprobe/ffmpeg, portada base64, tags
+│   └── LimpiezaMusica.js      ← Limpieza de título/artista/álbum
 │
 ├── Debug/
 │   └── LUNA_Logger.js         ← Log JSON de cada llamada (máx 500)
@@ -504,13 +698,16 @@ proyecto/
 ├── probe_LUNA.js              ← Script de observación / testing
 ├── package.json
 └── README.md
+
 ```
+
+> **Nota v1.3.0:** `ClasificarAudio/` y `ExtencionesMAP.js` son nuevos respecto a versiones anteriores. La rama de audio no pasa por `Clasificacion.js`; tiene su propio orquestador.
 
 ---
 
 ## 🔄 Flujo del pipeline
-
 ```
+
 LUNA(entrada)
    │
    ├─ imprimirBannerLUNA()           (solo la primera vez)
@@ -523,13 +720,29 @@ LUNA(entrada)
    │     ├─ config[]         → rutas = [...], opciones[0]
    │     └─ otro             → error controlado
    │
-   ├─ extraerDatos(paquete)
+   ├─ procesarLoteMixto(paquete)
+   │     ├─ separa rutas por extensión (audioSS vs videoSS)
+   │     ├─ rama audio  → procesarAudio()
+   │     └─ rama video  → extraerDatos + clasificarPorBanderas +
+   │                      tomarDecision
+   │     └─ reconstruye resultados en el orden original
+   │
+   ├─ [rama AUDIO] procesarAudio(paqueteAudio)
+   │     └─ por cada ruta:
+   │           ├─ ClasificacionMusica.clasificarMusica(ruta, ajustesAudio,
+   │           │                                           binarios)
+   │           │     ├─ ExtractorMusica.extraerMusica()  (ffprobe/ffmpeg)
+   │           │     └─ LimpiezaMusica.limpiarMusica()
+   │           └─ archivo virtual { nombreOriginal, duracion, nombreLimpio,
+   │                                info.audio, esCC: 'esAUDIO' }
+   │
+   ├─ [rama VIDEO] extraerDatos(paqueteVideo)
    │     └─ por cada ruta:
    │           ├─ duración real (ffmpeg + timeout 25s)
    │           ├─ fecha de creación
    │           └─ archivo = { nombreOriginal, ruta, duracion, ... }
    │
-   ├─ clasificarPorBanderas(paquete)
+   ├─ [rama VIDEO] clasificarPorBanderas(paqueteVideo)
    │     └─ por cada archivo:
    │           ├─ Clasificacion.clasificarArchivo(archivo)
    │           │     ├─ banderas serie (sync)
@@ -542,19 +755,25 @@ LUNA(entrada)
    │                 └─ archivo.info = { nombreLimpio, serie, temporada,
    │                                       capituloNumero, anio, ... }
    │
-   ├─ tomarDecision(paquete)
+   ├─ [rama VIDEO] tomarDecision(paqueteVideo)
    │     └─ por cada archivo:
    │           ├─ comparar pPeli vs pSerie vs pVari
+   │           ├─ DB override (novela/programa/pelicula/variado)
    │           ├─ si empate → mirar detecciones concretas
    │           ├─ si esSERIE y falta info → rescatarInfoDesdeCarpeta()
-   │           └─ si esSERIE → reclasificarDesdeDB()
+   │           ├─ si esSERIE y falta cap  → explotar_patron_sitios()
+   │           ├─ si esSERIE → reclasificarDesdeDB()
+   │           ├─ compuertas duras de duración (peli / serie)
+   │           └─ si esVARIADO → EtiquetadorVariado.determinarEtiquetaVariado()
    │
    ├─ transformarSalida(paquete)
-   │     └─ paquete.salida = { nombreOriginal, nombreLimpio, ruta,
-   │                            info, duracion, esCC }
+   │     ├─ rama audio  → salida con bloque `audio: { ... }`
+   │     └─ rama video  → salida { nombreOriginal, nombreLimpio, ruta,
+   │                                info, duracion, esCC }
    │
    └─ exponerResultado(paquete)
          └─ { exito, salida, errores, meta }
+
 ```
 
 ---
@@ -569,33 +788,43 @@ LUNA(entrada)
 
 | Export                            | Descripción                                                       |
 | --------------------------------- | ------------------------------------------------------------------ |
-| `LUNA(entrada)`                 | Función principal. Devuelve `{ exito, salida, errores, meta }`. |
-| `normalizarEntrada`             | Convierte la entrada a `paquete.rutas[]`.                        |
-| `extraerDatos`                  | Obtiene duración/fecha/metadatos.                                 |
-| `clasificarPorBanderas`         | Llama a `Clasificacion.clasificarArchivo`.                       |
-| `tomarDecision`                 | Decide `esCC` por puntajes.                                      |
-| `rescatarInfoDesdeCarpeta`      | Rescate cuando el nombre es solo un número.                       |
-| `transformarSalida`             | Construye el objeto de salida.                                     |
-| `exponerResultado`              | Empaqueta respuesta final.                                         |
-| `reclasificarDesdeDB`           | Consulta `luna_db.json`.                                         |
-| `infoDBMetadata`                | Metadata de la DB (versión, fecha, aliases).                      |
-| `LUNAVersion`                   | Info extendida de versión + créditos.                            |
-| `cargarDB`                      | Carga lazy de `luna_db.json`.                                    |
-| `enriquecerArchivoDesdeReporte` | Deriva `archivo.info` desde el reporte.                          |
+| `LUNA(entrada)`                   | Función principal. Devuelve `{ exito, salida, errores, meta }`.   |
+| `normalizarEntrada`               | Convierte la entrada a `paquete.rutas[]` + opciones.              |
+| `extraerDatos`                    | Obtiene duración/fecha/metadatos (rama video).                    |
+| `clasificarPorBanderas`           | Llama a `Clasificacion.clasificarArchivo`.                        |
+| `tomarDecision`                   | Decide `esCC` por puntajes, DB, compuertas de duración.           |
+| `rescatarInfoDesdeCarpeta`        | Rescate cuando el nombre es solo un número.                       |
+| `transformarSalida`               | Construye el objeto de salida (video y audio).                    |
+| `exponerResultado`                | Empaqueta respuesta final.                                         |
+| `reclasificarDesdeDB`             | Consulta `luna_db.json` (serie → programa/novela).                |
+| `infoDBMetadata`                  | Metadata de la DB (versión, fecha, aliases).                      |
+| `LUNAVersion`                     | Info extendida de versión + créditos.                             |
+| `cargarDB`                        | Carga lazy de `luna_db.json`.                                     |
+| `enriquecerArchivoDesdeReporte`   | Deriva `archivo.info` desde el reporte.                           |
+| `refinarNombreLimpio`             | Quita cap/temp sobrantes del `nombreLimpio` final.                |
+| `procesarLoteMixto`               | Separa rutas audio/video y reconstruye en orden original.         |
+| `setBinariosFromFolder`           | Reexporta configuración de binarios.                              |
 
 **Campos de `archivo.info`:**
 
 ```js
 {
   nombreLimpio:      string | null,
+  tituloLimpio:      string | null,   // parte B tras " - " (v1.2.0)
+  fechaExtra:        string | null,   // dd-mm-yy extraída del nombre
   serie:             string | null,
   temporada:         number | null,
   capituloNumero:    number | null,
   anio:              number | null,
+  saga:              string | null,   // v1.2.0
+  entrega:           number | null,   // v1.2.0
+  extension:         string,          // "mkv", "mp3", ...
+  tipoArchivo:       'video' | 'audio' | 'desconocido',
   esEstructuraSerie: boolean,
   puntajeDeteccion:  number,
-  categoriaGanadora: 'serie' | 'pelicula' | 'variado',
-  DBmetadata:        { ... }        // solo si reclasificó
+  categoriaGanadora: 'serie' | 'pelicula' | 'variado' | 'novela' | 'programa' | 'audio',
+  Etiqueta_V:        string | null,   // solo cuando esVARIADO
+  DBmetadata:        { ... }          // solo si reclasificó
 }
 ```
 
@@ -603,815 +832,661 @@ LUNA(entrada)
 
 **Logger:** cada llamada a `LUNA()` escribe en `%TMP%/luna_debug_log.json` (máx. 500 registros).
 
+**Compuertas duras de duración (en `tomarDecision`):**
+
+- `esPELI` exige `45 min ≤ d ≤ 4 h` (si `d === 0`, pasa).
+- `esSERIE` exige `10 min ≤ d ≤ 3 h` (si `d === 0`, pasa).
+- Si no cumple, se recalcula la categoría con más puntos (serie vs variado, o peli vs variado).
+
+**Detalles conocidos / pendientes:**
+
+- ⚠️ En la **restricción de serie** (rama `esSERIE → esVARIADO`), se calcula `const etiqueta = EtiquetadorVariado.determinarEtiquetaVariado(...)` pero **no se asigna** a `archivo.info.Etiqueta_V`. En la restricción de película sí se asigna. Es una omisión real.
+- `consultarDBUnaVez()` está definida pero **nunca se llama** (código muerto). La lógica equivalente está inline en `tomarDecision`.
+- La consulta DB en `tomarDecision` está triplicada (bloque `novela/programa/pelicula/variado`, bloque `variado` +350, bloque `pelicula` +350). Funciona, pero es candidata a refactor.
+- `VERSION_LUNA = '1.3.0'` en el clasificador; `LUNA_Logger.js` usa `'1.0.0'` hardcodeado (desajuste menor en el log).
+
 ---
 
 ### 2. `Clasificacion.js`
 
-**Rol:** Motor de banderas. Es la **única fuente de verdad** para extracción de info desde el nombre.
+**Rol:** Motor de banderas para VIDEO. Cada bandera es pura: recibe `archivo` y devuelve `{ puntos, detecciones }`. Ninguna decide; solo puntúan. Quien decide es `tomarDecision`.
 
-#### Constantes globales
+**Banderas sincrónicas registradas:**
 
-```js
-DURACION = {
-  PELICULA_MIN: 45*60,  PELICULA_MAX: 4*3600,
-  SERIE_MIN:    17*60,  SERIE_MAX:    2*3600,
-  VARIADO_MIN:  30,     VARIADO_MAX:  7*60
-}
+- **Serie:** `serie_sxxexx`, `serie_nxm`, `serie_capitulo_texto`, `serie_capitulo_en_corchete`, `serie_capitulo_programa`, `serie_capitulo_numero_suelto`, `serie_temporada_en_nombre`, `serie_ruta_novela`, `serie_ruta_series`, `serie_ruta_doramas`, `serie_ruta_shows`, `serie_ruta_concursos`, `serie_ruta_cuba`, `serie_ruta_temporada_carpeta`, `serie_ruta_pista_debil`, `serie_duracion`, `serie_capitulo_guion_final` (v1.1.0), `serie_fansub_tag` (v1.1.0), `serie_idioma_marca`.
+- **Película:** `peli_anio`, `peli_secuela_numero`, `peli_secuela_romano`, `peli_secuela_palabra`, `peli_ruta_pelicula`, `peli_ruta_pelicula_tag`, `peli_ruta_genero`, `peli_duracion`, `peli_calidad_tag`, `peli_idioma_marca`, `peli_sin_patron_serie`.
+- **Variado:** `variado_patron_grabacion_fuerte` (+350, v1.3.0), `variado_patron_grabacion_debil` (+150, v1.3.0), `variado_amv_anime` (+300, v1.3.1), `variado_duracion_corta`, `variado_duracion_media`, `variado_duracion_muy_corta`, `variado_ruta_variados`, `variado_ruta_personal`, `variado_ruta_documental`, `variado_ruta_animados_variados`, `variado_ruta_interesantes`, `variado_ruta_cuba_generica`, `variado_nombre_personal`, `variado_nombre_generico`, `variado_sin_patron_conocido`, `variado_metadato_camara`, `variado_metadato_personal`.
 
-UMBRAL_SALTAR_INVESTIGACION = 80   // si serie ya suma 80, no se investiga carpeta
-```
+**Bandera asincrónica compartida:** `investigar_carpeta(archivo, contexto)` — lee hermanos en la carpeta, calcula consecutividad numérica, hermanos con patrón serie, y reparte puntos a serie y película.
 
-#### Pesos (fragmento)
+**Bretero:** respaldo de contexto por carpeta. Solo entra si **ninguna** bandera de ruta (`ruta_*`) sumó para serie ni para película. Pesos: 60 puntos a la categoría detectada por la carpeta más cercana (novela/programa/pelicula/serie).
 
-```js
-PESOS_SERIE = {
-  sxxexx: 50, nxm: 45, capitulo_texto: 45,
-  capitulo_en_corchete: 45, capitulo_programa: 45,
-  capitulo_numero_suelto: 30, temporada_en_nombre: 35,
-  ruta_novela: 40, ruta_series: 40, ruta_doramas: 40,
-  investigar_consecutivo_fuerte: 60, investigar_nombres_serie: 40,
-  ...
-}
+**Exports relevantes:** `clasificarArchivo(archivo)`, `DURACION`, `PESOS_SERIE`, `PESOS_PELICULA`, `PESOS_VARIADO`, `UMBRAL_SALTAR_INVESTIGACION`, `quitarExtension`, `extraerInfoSaga`, `normalizarParaMatching`, `limpiarNombreSerie`, `explotar_patron_sitios`, `nombreDesdeCarpetaPadre`, `obtenerCarpetasDeRuta`, `limpiarNombreSerieAvanzado`, `limpiarNombrePelicula`, `obtenerTipoArchivo`, `banderas`.
 
-PESOS_PELICULA = {
-  anio: 50, secuela_numero: 30, secuela_romano: 30,
-  ruta_pelicula: 40, ruta_genero: 25, duracion_tipica_pelicula: 25,
-  investigar_un_solo_video: 25, ...
-}
+**Detalles conocidos / pendientes:**
 
-PESOS_VARIADO = {
-  duracion_corta: 40, ruta_variados: 40, ruta_personal: 35,
-  nombre_personal: 40, metadato_camara: 50, ...
-}
-
-BRETERO_PESO = 60
-```
-
-#### Banderas de serie (sincrónicas)
-
-| Bandera                          | Detecta                                                         |
-| -------------------------------- | --------------------------------------------------------------- |
-| `serie_sxxexx`                 | `S01E02`, `T2E03`, `[S1][E2]`                             |
-| `serie_nxm`                    | `1x09`, `T2xC3`, `T2x03`                                  |
-| `serie_capitulo_texto`         | `Cap 4`, `Episodio 12`, `E22` (no si hay SxxExx)          |
-| `serie_capitulo_en_corchete`   | `[Cap 4]`, `[Ep 3]`, `[004]` (excluye años/resoluciones) |
-| `serie_capitulo_programa`      | `[Programa - 004]`, `[Gala - 002]`                          |
-| `serie_capitulo_numero_suelto` | `Serie 033`, `Nombre - 12`                                  |
-| `serie_temporada_en_nombre`    | `[T11]`, `Season 2`, `Temp 3`, `S03`                    |
-| `serie_ruta_novela`            | carpeta `Novelas/`                                            |
-| `serie_ruta_series`            | carpeta `Series/`                                             |
-| `serie_ruta_doramas`           | carpeta `Doramas/`                                            |
-| `serie_ruta_shows`             | carpeta `Shows/`                                              |
-| `serie_ruta_concursos`         | carpeta `Concursos de participación/`                        |
-| `serie_ruta_cuba`              | `Sección Cuba` o `Novelas Cubanas`                         |
-| `serie_ruta_temporada_carpeta` | carpeta `Temp 2`, `Temporada 3`                             |
-| `serie_ruta_pista_debil`       | carpeta `Capítulos/`, `Episodios/`                         |
-| `serie_duracion`               | 17 min – 2 h                                                   |
-| `serie_idioma_marca`           | `[Dual Audio]`, `[Castellano]`, `[Latino]`                |
-
-#### Banderas de película (sincrónicas)
-
-| Bandera                    | Detecta                                                              |
-| -------------------------- | -------------------------------------------------------------------- |
-| `peli_anio`              | `(2019)`, `.2019.`, `2019` aislado — NO `[Colombia - 2026]` |
-| `peli_secuela_numero`    | `Terrifier 2` (excluye si hay `[Cap-N]`)                         |
-| `peli_secuela_romano`    | `John Wick II`, `Rocky IV`                                       |
-| `peli_secuela_palabra`   | `Part 2`, `Chapter 3`, `Vol 4`                                 |
-| `peli_ruta_pelicula`     | carpeta `Películas/`, `Pelis/`, `Movies/`                     |
-| `peli_ruta_pelicula_tag` | `[HD]`, `[Estreno]`, `[4K]`, `[2020-2026]`                   |
-| `peli_ruta_genero`       | carpeta `Acción/`, `Terror/`, `Comedia/`                      |
-| `peli_duracion`          | 45 min – 4 h                                                        |
-| `peli_calidad_tag`       | `[1080p]`, `[4K UHD HDR10]`, `[BluRay]`                        |
-| `peli_idioma_marca`      | `[Dual Audio]`, `[Castellano]`, `[Latino]`                     |
-| `peli_sin_patron_serie`  | descarte: no tiene patrón de serie                                  |
-
-#### Banderas de variado (sincrónicas)
-
-| Bandera                            | Detecta                                              |
-| ---------------------------------- | ---------------------------------------------------- |
-| `variado_duracion_corta`         | 30 seg – 7 min                                      |
-| `variado_duracion_muy_corta`     | < 30 seg                                             |
-| `variado_ruta_variados`          | carpeta `Variados/`, `Random/`, `Misc/`        |
-| `variado_ruta_personal`          | carpeta `Personal/`, `Cámara/`, `Celular/`    |
-| `variado_ruta_documental`        | carpeta `Documentales/`                            |
-| `variado_ruta_animados_variados` | `Animados Variados/`                               |
-| `variado_ruta_interesantes`      | `Interesantes/`                                    |
-| `variado_ruta_cuba_generica`     | `Sección Cuba` sin `Novelas`                    |
-| `variado_nombre_personal`        | `IMG_`, `VID_`, `WhatsApp`, `MVI_`, `DSC_` |
-| `variado_nombre_generico`        | `video`, `clip`, `sample`, número suelto      |
-| `variado_sin_patron_conocido`    | sin patrón serie ni peli                            |
-| `variado_metadato_camara`        | metadato dice cámara/teléfono                      |
-| `variado_metadato_personal`      | metadato dice personal/whatsapp                      |
-
-#### Bandera asincrónica compartida
-
-`investigar_carpeta(archivo, contexto)`:
-
-- Lee la carpeta con `fsp.readdir`.
-- Cuenta hermanos, consecutivos numéricos, hermanos con patrón serie.
-- Suma puntos a **serie** y/o **película** según hechos:
-  - `>= 20` consecutivos → `+60` serie
-  - `>= 5` consecutivos → `+20` serie
-  - `>= 20` hermanos → `+25` serie
-  - `>= 5` hermanos con patrón serie → `+40` serie
-  - `<= 1` video → `+25` película
-  - `2–3` videos → `+15` película
-  - 0 consecutivos y `<= 2` numerados → `+15` película
-- Si `puntosSerieActual >= UMBRAL_SALTAR_INVESTIGACION` (80), no corre para serie.
-
-#### Bretero (respaldo de contexto)
-
-Recorre la ruta **desde la carpeta más cercana al archivo hacia la raíz**. La primera carpeta que matchee una categoría gana +60 puntos:
-
-```js
-BRETERO_CARPETAS = {
-  novela:   ['novelas', 'novela', 'telenovelas', ...],
-  programa: ['programas', 'shows', 'reality', 'concursos', ...],
-  pelicula: ['peliculas', 'pelis', 'movies', 'films', ...],
-  serie:    ['series', 'anime', 'doramas', 'kdramas', ...]
-}
-```
-
-Solo se aplica si **ninguna bandera de ruta `ruta_*` ya sumó**. Se inyecta como bandera `bretero` en `banderasQueSumaron` para debug.
-
-#### Limpiadores exportados
-
-| Función                               | Uso                                                      |
-| -------------------------------------- | -------------------------------------------------------- |
-| `quitarExtension(nombre)`            | Quita `.mp4`, `.mkv`, etc.                           |
-| `normalizarParaMatching(nombre)`     | Fullwidth → ASCII, colapsa espacios, lowercase          |
-| `limpiarNombreSerie(texto)`          | Limpieza básica (sin metadata)                          |
-| `limpiarNombreSerieAvanzado(nombre)` | Devuelve `{ nombreLimpio, temporada, capitulo, anio }` |
-| `limpiarNombrePelicula(nombre)`      | Devuelve `{ nombreLimpio, anio }`                      |
-| `nombreDesdeCarpetaPadre(ruta)`      | Última carpeta válida que no sea genérica             |
-| `obtenerCarpetasDeRuta(ruta)`        | Array de carpetas                                        |
+- ⚠️ `serie_capitulo_guion_final` y `serie_capitulo_numero_suelto` pueden dispararse ambos sobre el mismo nombre (ej. `"Serie - 03 [BD]"`), sumando doble por el mismo capítulo. No es fatal, pero infla el puntaje.
+- `UMBRAL_SALTAR_INVESTIGACION = 80`: si la serie ya tiene ≥80 puntos por banderas sincrónicas, `investigar_carpeta` no gasta IO.
+- `explotar_patron_sitios` existe pero **no está en el array de banderas**; se llama manualmente desde `tomarDecision` como rescate (patrón JkAnime/MonosChinos).
 
 ---
 
-### 3. `luna_enchufle.js`
+### 3. `EtiquetadorVariado.js` (v1.3.0)
 
-**Rol:** Singleton perezoso del módulo LUNA.
+**Rol:** Determina la sub-variante específica (`Etiqueta_V`) para archivos `esVARIADO`.
 
-```js
-const { getLUNA, LUNA_PATH } = require('./luna_enchufle');
-const LUNA = getLUNA();          // require la primera vez, luego cachea
-await LUNA.LUNA('D:\\ANIME\\...');
-```
+**Exports:** `determinarEtiquetaVariado(archivo, info)`, `detectarApp(nombreOrig)`, `APPS_GRABACION`.
 
-Usado por Cine, convertidor y el IPC del render para no cargar LUNA hasta que realmente se necesite.
+**Lógica:**
+
+1. WhatsApp (por nombre `PTT/VID/AUD/IMG-YYYYMMDD-WAxxxx` o ruta `WhatsApp/Media`).
+2. Grabación de pantalla (varios patrones + ruta `ScreenRecorder/`), detecta app con `detectarApp` (Chrome, Firefox, YouTube, WhatsApp, Zoom, etc.).
+3. AMV / VideoClick de anime (duración 1–6 min + `AMV`/`MAD`/`VideoClick` + indicios).
+4. Cámara / DCIM (`VID_`, `IMG_`, `_MG_`, `DSC_` o ruta `DCIM`).
+5. Telegram Desktop (`video_YYYY-MM-DD...` + ruta `telegram`).
+6. DB `variado` (`luna_db.json`) → `Animado / Video Corto`.
+7. VideoClick (duración 1–6 min + corchetes `[470k]`, `(720P_HD)`).
+8. Fallback: `Variado Desconocido`.
+
+**Detalles conocidos:**
+
+- `APPS_GRABACION` tiene una entrada `{ clave: /\blite\b/i, nombre: 'Lite' }` que puede colisionar con `Facebook Lite` (ya hay una entrada `{ clave: /Lite/i, nombre: 'Facebook' }` antes). El orden decide: gana la primera.
+- La lista de apps incluye redes, videollamadas, reproductores, juegos y sistema. Es extensible sin tocar la lógica.
 
 ---
 
-### 4. `LUNA_Logger.js`
+### 4. `ExtencionesMAP.js`
 
-**Rol:** Log JSON rotativo de debug.
+**Rol:** Listas centralizadas de extensiones para decidir si una ruta va a la rama de audio o de video.
 
-- Ruta: `os.tmpdir()/luna_debug_log.json`
-- Máx. 500 registros (FIFO).
-- Si el JSON está corrupto, se resetea a `[]`.
-- Nunca lanza excepción hacia arriba.
+**Exports:** `{ videoSS, audioSS }`.
 
-<p align="center">
-  <img src="./assets/2.png" width="100%">
-</p>
+**Uso:** `procesarLoteMixto` clasifica una ruta como audio si `audioSS.includes(ext) && !videoSS.includes(ext)`. Si no, va a video.
 
-**Estructura de cada registro:**
+**Detalles conocidos:**
+
+- Hay extensiones duplicadas en `videoSS` (`.mp4v`, `.f4v`, `.mj2`, `.mjp2`, `.wmv`, `.wmx`, `.wvx`) y en `audioSS` (`.mlp`, `.3gp`…). No rompe, pero es ruido.
+- `.mp4`, `.mkv`, `.webm`, `.3gp` aparecen en **ambas** listas. La regla `&& !videoSS.includes(ext)` hace que vayan a video (prioridad video).
+
+---
+
+### 5. `luna_enchufle.js`
+
+**Rol:** Singleton perezoso. Hace `require('./LUNA_clasificador.js')` una sola vez y lo cachea.
+
+**Exports:** `{ getLUNA, LUNA_PATH }`.
+
+**Uso:** Cine, convertidor y el IPC del render consumen LUNA desde aquí para no cargar el módulo múltiples veces.
+
+---
+
+### 6. `Servicios/ProcesosCore.js`
+
+**Rol:** Duración de video/audio con `ffmpeg -i` y parseo de `Duration:`. Reexporta `getFFmpegPath`, `getFFprobePath`, `getFFplayPath`, `setBinariosFromFolder`.
+
+**Exports:** `procesarDuracionMediainfo`, `obtenerDuracionIndividual`, `getFFmpegPath`, `getFFprobePath`, `getFFplayPath`, `setBinariosFromFolder`.
+
+**Comportamiento:**
+
+- Acepta `string` (individual) o `array` (masivo, concurrencia 5, chunks con pausa de 50 ms).
+- Parseo de `Duration: HH:MM:SS.xx` en stdout/stderr (funciona incluso si ffmpeg devuelve exit code ≠ 0, porque `-i` sin salida termina con error pero imprime la duración).
+- En `LUNA_clasificador.js` se llama con una ruta string dentro de `obtenerDuracionSegura` con timeout de 25 s.
+
+**Detalles conocidos:**
+
+- `duracionCache` y `MAX_CACHE_SIZE` están declarados pero **no se usan** (código muerto).
+- `resetBinarios` se importa pero no se reexporta desde `ProcesosCore.js`.
+
+---
+
+### 7. `Servicios/ResolverPathffmpeg.js`
+
+**Rol:** Localiza `ffmpeg`, `ffprobe` y `ffplay`. Cascada: caché → carpeta usuario (`setBinariosFromFolder`) → sistema (`where`/`which`) → `node_modules` (`ffmpeg-static`, `@ffmpeg-installer`, `ffmpeg-binaries`) → ruta fija `./ffmpeg-static/`.
+
+**Exports:** `getFFmpegPath`, `getFFprobePath`, `getFFplayPath`, `setBinariosFromFolder`, `resetBinarios`.
+
+**Comportamiento:**
+
+- `getFFmpegPath` lanza `Error('FFmpeg no encontrado')` si no encuentra nada.
+- `getFFprobePath` y `getFFplayPath` devuelven `null` si no encuentran (no crítico).
+- `setBinariosFromFolder(carpetaBase)` busca en `carpetaBase`, `carpetaBase/bin`, `carpetaBase/ffmpeg-static`, `carpetaBase/ffmpeg`, `carpetaBase/bin/ffmpeg`.
+
+**Detalles conocidos:**
+
+- `getFFmpegPath` hace `console.log('[getFFmpegPath] userFolderPath:', ...)` en cada llamada (verboso).
+- `getFFprobePath` loguea `'Usando caché'` en cada llamada; `getFFmpegPath` tiene ese log comentado. Inconsistencia menor.
+
+---
+
+### 8. `ClasificarAudio/ClasificacionMusica.js` (v1.3.0)
+
+**Rol:** Orquestador de la rama de audio. **No clasifica el audio en sí** (no decide género ni tipo); su objetivo es **entregar los datos del audio limpios, normalizados y listos para que otro sistema los use** (ordenar música, crear bibliotecas, renombrar, etc.).
+
+**Export principal:** `clasificarMusica(rutaArchivo, ajustes, binarios)`.
+
+**Flujo:**
+
+1. Valida ruta.
+2. `ExtractorMusica.extraerMusica(ruta, ajustes, binarios)` → `{ ok, datos, meta }`.
+3. Detecta `artistaPostizo` del nombre (`"Artista - Titulo"` o `"Artista _ Titulo"`).
+4. `LimpiezaMusica.limpiarMusica(ruta, datosEntrantes)` → `{ ok, NombreLimpio, NombreAPI, DatosLimpiados, ... }`.
+5. Construye `MetadatosExtraidos` y `MetadatosLimpio` (según `verExtracion`).
+6. Detecta `version` (Official, Remix, Live, etc.).
+7. Devuelve objeto serializable con: `NombreOriginal`, `NombreLimpio`, `NombreAPI`, `NombreSinExtencion`, `Portada`, `PortadaMime`, `MetadatosLimpio`, `MetadatosExtraidos`, `FechaDeCreacion`, `Tamano`, `Formato`, `ruta`, `duracion`, `version`.
+
+**Ajustes (`ajustes`):**
+
+| Campo            | Tipo    | Default        | Descripción                                                                                      |
+| ---------------- | ------- | -------------- | ------------------------------------------------------------------------------------------------- |
+| `conPortada`   | boolean | `false`      | Extrae portada embebida en base64                                                                 |
+| `verExtracion` | string  | `'reducida'` | `'reducida'` (título, artista, álbum, portada, duración) o `'completa'` (todos los campos) |
+
+**Detalles conocidos:**
+
+- En modo `'reducida'`, los campos de `CAMPOS_COMPLETA` (`genero`, `anio`, `pista`, `disco`, `comentarios`, `frecuencia`, `canales`, `codec`, `bitrate`, `contribuidor`, `albumArtista`) salen con el literal `"No esta activado la version completa"`. No es `null`; es ruido en la salida JSON si el consumidor espera `null` o dato real.
+- `construirMetadatosLimpio` en modo completo toma los campos de `datosExtraidos` (no de `DatosLimpiados`), así que la limpieza de esos campos no se refleja en `MetadatosLimpio` (solo en los 4 campos base: título, artist, album, artistSecundario).
+- `detectarArtistaPostizo` busca separadores en orden de prioridad `' - '`, `' -'`, `'- '`, `'_'`, `'-'`, y elige el de menor índice.
+
+---
+
+### 9. `ClasificarAudio/ExtractorMusica.js` (v1.3.0)
+
+**Rol:** Extrae metadatos con `ffprobe` (JSON) y portada con `ffmpeg` (base64). No hace `require` de `ProcesosCore`; recibe `binarios` por parámetro.
+
+**Export principal:** `extraerMusica(rutaArchivo, ajust, binarios)`.
+
+**Comportamiento:**
+
+- Valida binarios (`ffprobe` obligatorio; `ffmpeg` obligatorio solo si `conPortada`).
+- Comprueba acceso al archivo (`fs.accessSync`).
+- Ejecuta `ffprobe -v quiet -print_format json -show_format -show_streams`.
+- Parsea JSON; extrae tags combinados (format + stream de audio).
+- Si `conPortada`, ejecuta `ffmpeg -v quiet -i archivo -an -vcodec copy -f image2pipe -` y detecta MIME por magic bytes (JPEG/PNG/GIF/WEBP/BMP).
+- Construye datos reducidos o completos según `verExtracion`.
+- Devuelve `{ ok, error, datos, meta: { ruta, verExtracion, conPortada, duracionMs, portadaMime? } }`.
+
+**Catálogo de errores:** `E_PERMISO`, `E_DANADO`, `E_RUTA`, `E_FFPROBE`, `E_DESCONOCIDO`.
+
+**Timeout:** 25 s por ejecución (`execFile`).
+
+---
+
+### 10. `ClasificarAudio/LimpiezaMusica.js` (v1.3.0)
+
+**Rol:** Limpia nombres y tags de música. Recibe `rutaArchivo` + `datosEntrantes { nombre, titulo, artist, album, artistSecundario, artistPostizo }`. Devuelve `NombreOriginal`, `NombreLimpio` (sin ext), `NombreAPI` (sin ext), `Ruta`, `DatosEntrantes`, `DatosLimpiados`, `ExtraParaAPI`, `meta`.
+
+**Comportamiento:**
+
+- Normaliza apóstrofos (`Can_t` → `Can't`), colapsa `_` entre letras, convierte `_` en `&`.
+- `cleanArtistName`: quita emojis, tildes, `VEVO`, `Official`, `Topic`, feat./ft., separa letra+número (`Maroon5` → `Maroon 5`).
+- `cleanTrackName`: quita extensión, corchetes/paréntesis, tags de calidad (`320k`, `1080p`, `4k`, `official`, `music`, `video`, `lyric`, `remix`, `cover`, etc.), números de pista al inicio, años, tags de YouTube, `from ... The Album`, `Volume N`, prefijos de sitios (YouTube/Spotify/Apple Music), `feat.` y lo que sigue, y el nombre del artista si aparece al inicio.
+- `cleanAlbumName`: más conservador (no parte por `-`).
+- `parsearNombreOriginal`: separa `"Artista - Titulo"` por el primer `" - "`.
+- `NombreLimpio` = título limpio (sin artista postizo) sanitizado para FS.
+- `NombreAPI` = `"Artista - Titulo"` sanitizado (o solo uno si falta el otro).
+- `ExtraParaAPI` = `artistFinal + " - " + tituloLimpio` sanitizado.
+
+**Catálogo de errores:** `E_RUTA`, `E_NOMBRE`, `E_DESCONOCIDO`.
+
+**Detalles conocidos:**
+
+- `cleanTrackName` tiene una lista larga de reemplazos que puede comerse palabras legítimas del título si coinciden con la lista (ej. una canción llamada "Video" o "Cover"). Es heurístico, no perfecto.
+- `DatosLimpiados` usa el literal `'No encontrado'` (no `'No se encontro'` como en `ClasificacionMusica.js`). Hay dos literales distintos para "vacío" en el subsistema de audio.
+
+---
+
+### 11. `Debug/LUNA_Logger.js`
+
+**Rol:** Escribe cada llamada a `LUNA()` en `os.tmpdir()/luna_debug_log.json` (array JSON, máx. 500 registros). No rompe el pipeline si falla la escritura (catch silencioso).
+
+**Export:** `{ guardarLogDebug, LOG_PATH }`.
+
+**Registro:**
 
 ```js
 {
-  id:          number,
-  fecha:       ISO string,
-  versionLUNA: '1.0.0',
-  tiempoMs:    number,
-  entrada:     any,           // lo que se le pasó a LUNA()
-  salida:      object | null,
-  errores:     array,
-  meta:        { inicio, fin, duracionMs }
+  id: number,
+  fecha: ISO string,
+  versionLUNA: string,
+  tiempoMs: number,
+  entrada: any,
+  salida: any,
+  errores: array,
+  meta: { inicio, fin, duracionMs }
 }
 ```
 
----
+**Detalles conocidos:**
 
-### 5. `ProcesosCore.js`
-
-**Rol:** Obtener duración real de un video con `ffmpeg -i`.
-
-**Función principal:** `procesarDuracionMediainfo(rutas)` → acepta string o array.
-
-- Concurrencia limitada a 5 procesos simultáneos.
-- Cache `Map` (máx 1000) para no repetir.
-- Parseo de `Duration: HH:MM:SS.ms` del stderr de ffmpeg.
-- Fallback: si falla el proceso, intenta parsear `error.stderr`.
-
-> ⚠️ Tiene un `setTimeout` de prueba al final que ejecuta un ffmpeg de ejemplo. **Eliminar en producción.**
+- `VERSION_LUNA = '1.0.0'` hardcodeado (desajuste con `1.3.0` en el clasificador).
+- `os.tmpdir()` cambia según el SO; el log no es persistente entre reinicios del sistema en algunos entornos.
 
 ---
 
-### 6. `ResolverPathffmpeg.js`
+### 12. `BD/luna_db.json`
 
-**Rol:** Localizar `ffmpeg`, `ffprobe`, `ffplay` en el sistema.
+**Rol:** Base de datos local de nombres conocidos + aliases. Se usa para reclasificar `esSERIE` → `esPROGRAM`/`esNOVELA` y para overrides por nombre (`esPELI`, `esVARIADO`, etc.).
 
-**Orden de búsqueda:**
-
-1. Carpeta indicada por `setBinariosFromFolder(carpeta)`.
-2. Sistema (`where ffmpeg` / `which ffmpeg`).
-3. `node_modules/ffmpeg-static` y similares.
-4. `./ffmpeg-static/ffmpeg.exe` (ruta fija al CWD).
-
-**Exports:**
-
-```js
-getFFmpegPath()      // string | throws
-getFFprobePath()     // string | null
-getFFplayPath()      // string | null
-setBinariosFromFolder(carpeta)
-resetBinarios()
-```
-
----
-
-### 7. `luna_db.json`
-
-**Rol:** Base de datos de nombres conocidos. **No suma puntos.** Solo se consulta **al final**, cuando `esCC === 'esSERIE'`, para intentar reclasificar a `esPROGRAM` o `esNOVELA`.
-
-**Estructura:**
+**Estructura esperada:**
 
 ```json
 {
   "version": "1.0.0",
-  "fechaActualizacion": "2026-10-19T00:00:00Z",
-  "fuente": "curación manual",
+  "fechaActualizacion": "2026-01-01",
+  "fuente": "manual",
   "categorias": {
-    "serie":    { "nombres": { "silo": {...}, ... }, "patrones": [] },
-    "pelicula": { "nombres": { "superman": {...}, ... }, "patrones": [] },
-    "programa": { "nombres": { "masterchef celebrity españa": {...} }, "patrones": [] },
-    "novela":   { "nombres": { "ciudad lejana": {...}, ... }, "patrones": [...] },
-    "variado":  { "nombres": { ... }, "patrones": [] }
+    "serie":    { "nombres": { "Nombre Serie": { "nombreOficial": "Nombre Serie", "confianza": 1.0 } } },
+    "pelicula": { "nombres": { "Nombre Peli":  { "nombreOficial": "Nombre Peli",  "confianza": 1.0 } } },
+    "programa": { "nombres": { "Nombre Prog":  { "nombreOficial": "Nombre Prog",  "confianza": 1.0 } } },
+    "novela":   { "nombres": { "Nombre Nov":   { "nombreOficial": "Nombre Nov",   "confianza": 1.0 } } },
+    "variado":  { "nombres": { "Nombre Var":   { "nombreOficial": "Nombre Var",   "confianza": 1.0 } } }
   },
   "aliases": {
-    "9-1-1 [temporada 01]": "9-1-1",
-    "jobless reincarnation": "mushoku tensei",
-    ...
-  },
-  "correccionesUsuario": [ ... ]
-}
-```
-
-**Estrategia de match (`buscarEnCategoriaDB`):**
-
-1. Normalizar nombre (quitar acentos, fullwidth, separadores, lowercase).
-2. Resolver aliases (máx 3 saltos encadenados).
-3. Match exacto.
-4. Match por prefijo (solo si la clave de DB tiene ≥ 4 caracteres).
-
-**Categorías consultadas en orden:** `programa` → `novela` (solo si la ganadora fue `serie`).
-
----
-
-### 8. `probe_LUNA.js`
-
-**Rol:** Script de observación, **no modifica nada**. Sirve para verificar comportamiento.
-
-**Qué hace:**
-
-1. Carga `Clasificacion.js` y `LUNA_clasificador.js`.
-2. Verifica existencia de cada ruta en `RUTAS_PRUEBA`.
-3. Corre `LUNA.LUNA(ruta)` una por una.
-4. Inspecciona el paquete interno del primer archivo (replica `crearPaqueteVacio` local).
-5. Imprime tabla resumen al final.
-6. (Opcional, comentado) Prueba variantes de entrada y entradas inválidas.
-
-**Uso:**
-
-```bash
-node probe_LUNA.js
-```
-
-> ⚠️ Espera 3 s antes de ejecutar (setTimeout) para que se estabilicen los binarios.
-
----
-
-## 🚩 Sistema de banderas
-
-Cada bandera es una función pura (o async si investiga FS):
-
-```js
-function bandera(archivo) {
-  return {
-    puntos: { serie: 50 },          // o { pelicula: N } o { variado: N }
-    detecciones: {                  // opcional
-      temporada: 2,
-      capitulo: 5,
-      nombreSerie: 'Silo'
-    }
-  };
-}
-```
-
-**Reglas:**
-
-- Si devuelve `{ puntos: {}, detecciones: {} }` → no suma.
-- Si `puntos[categoria] === 0` → no entra en `banderasQueSumaron`.
-- Las detecciones se fusionan con prioridad a la primera que llegó (no se sobreescriben).
-
-**Ejecución:**
-
-- `ejecutarBanderasSincronas(banderas, archivo, categoria)` → suma y devuelve `{ puntos, detecciones, banderasQueSumaron }`.
-- `ejecutarBanderasAsincronasCompartidas(banderas, archivo, contexto)` → suma a serie y peli a la vez.
-
----
-
-## ⚖️ Sistema de puntajes y decisión
-
-`tomarDecision()` compara:
-
-```js
-if (pPeli > pSerie && pPeli > pVari) elegido = 'esPELI';
-else if (pSerie > pPeli && pSerie > pVari) elegido = 'esSERIE';
-else if (pVari > pPeli && pVari > pSerie) elegido = 'esVARIADO';
-```
-
-**Desempate / todo cero — en este orden:**
-
-1. `dSerie.temporada != null || dSerie.capitulo != null || dSerie.nombreSerie` → `esSERIE`.
-2. `dPeli.anio != null || dPeli.parte != null` → `esPELI`.
-3. `dVari.duracionTipica` → `esVARIADO`.
-4. Heurística por duración:
-   - `>= 45 min` → `esPELI`
-   - `>= 17 min` → `esSERIE`
-   - resto → `esVARIADO`
-
-**Después de decidir `esSERIE`:**
-
-1. Si `info.serie === null` → `rescatarInfoDesdeCarpeta()`.
-2. `reclasificarDesdeDB()` → puede cambiar a `esPROGRAM` o `esNOVELA`.
-
----
-
-## 🆘 Rescate y reclasificación
-
-### `rescatarInfoDesdeCarpeta(archivo, esCC, info)`
-
-Se activa **solo si:**
-
-- `esCC === 'esSERIE'`
-- `info.serie === null`
-- El nombre del archivo es puro número (`33.mp4`) o `Ep N` / `Cap N`.
-
-**Evidencia requerida:**
-
-- **Consecutividad** en la carpeta (`>= 2` hermanos numéricos consecutivos), **o**
-- **Video único** (`totalHermanos === 1`) **y** ruta grita serie (`series`, `anime`, `novela`, `programa`, `show`, `temporada`).
-
-**Temporada:** busca en el nombre (`Temp 1`), luego en cada carpeta (`[T2]`, `Temporada 2`), fallback `1`.
-
-Devuelve `info` extendido con `rescatadoDesdeCarpeta: true` y `rescatadoEvidencia: {...}`.
-
-### `reclasificarDesdeDB(archivo, esCC, info)`
-
-Se llama al final de `tomarDecision()` si `esCC === 'esSERIE'`.
-
-- Consulta `luna_db.json` con `info.nombreLimpio`.
-- Si matchea `programa` → `esPROGRAM`.
-- Si matchea `novela` → `esNOVELA`.
-- Añade `info.DBmetadata` con `fuente`, `version`, `categoriaDB`, `nombreOficial`, `viaAlias`, `viaPrefijo`.
-
----
-
-## 🔌 API pública
-
-### `LUNA(entrada)`
-
-```js
-const { LUNA } = require('./LUNA_clasificador');
-
-const r = await LUNA('D:\\ANIME\\Ciudad Lejana 137.mp4');
-```
-
-**Entradas aceptadas:**
-
-```js
-// 1. string
-await LUNA('D:\\ruta\\archivo.mp4');
-
-// 2. objeto config
-await LUNA({ ruta: 'D:\\ruta\\archivo.mp4', sin_metadato: true });
-
-// 3. array de strings
-await LUNA(['D:\\a.mp4', 'D:\\b.mkv']);
-
-// 4. array de configs
-await LUNA([{ ruta: 'D:\\a.mp4' }, { ruta: 'D:\\b.mkv', metadatos: [...] }]);
-```
-
-**Salida (por archivo, si fue array):**
-
-```js
-{
-  nombreOriginal: 'Ciudad Lejana 137.mp4',
-  nombreLimpio:   'Ciudad Lejana',
-  ruta:           'D:\\ANIME\\Ciudad Lejana 137.mp4',
-  info: {
-    nombreLimpio:      'Ciudad Lejana',
-    serie:             'Ciudad Lejana',
-    temporada:         1,
-    capituloNumero:    137,
-    anio:              null,
-    esEstructuraSerie: true,
-    puntajeDeteccion:  85,
-    categoriaGanadora: 'serie',
-    DBmetadata: {
-      fuente: 'curación manual',
-      version: '1.0.0',
-      categoriaDB: 'novela',
-      nombreOficial: 'Ciudad Lejana',
-      viaAlias: false,
-      viaPrefijo: false
-    }
-  },
-  duracion: 2530,
-  esCC:     'esNOVELA'
-}
-```
-
-**Salida global:**
-
-```js
-{
-  exito:   true,
-  salida:  { ... } | [ ... ] | null,
-  errores: [],
-  meta:    { inicio, fin, duracionMs }
-}
-```
-
-### `infoDBMetadata()`
-
-```js
-const meta = require('./LUNA_clasificador').infoDBMetadata();
-// { ok, version, fechaActualizacion, fuente, categorias, totalAliases }
-```
-
-### `LUNAVersion()`
-
-Igual que `infoDBMetadata` + `versionLUNA`, `Creador`, `Comentario`.
-
----
-
-## 🧪 Ejemplos reales de uso
-
-A continuación te dejo ejemplos reales de cómo yo lo uso en proyectos de Node y Electron. Están pensados para que veas exactamente qué entra y qué sale.
-
-### 1) Uso básico en Node.js
-
-```js
-const { getLUNA } = require('luna-clasificador');
-const LUNA = getLUNA();
-
-(async () => {
-  const resultado = await LUNA.LUNA('D:\\ANIME\\La Novia - 107 [15-10-2026].mp4');
-
-  console.log(resultado.exito);
-  console.log(resultado.salida.esCC);            // esNOVELA
-  console.log(resultado.salida.nombreLimpio);   // La Novia
-  console.log(resultado.salida.info.serie);     // La Novia
-  console.log(resultado.salida.info.capituloNumero); // 107
-  console.log(resultado.salida.extension);       // mp4
-  console.log(resultado.salida.tipoArchivo);     // video
-})();
-```
-
-### 2) Uso con `getFFmpegPath()` y configurando la ruta del binario
-
-Este es un patrón real que uso cuando el proyecto ya tiene ffmpeg en una ubicación custom.
-
-```js
-const path = require('path');
-const { getLUNA } = require('luna-clasificador');
-const { getFFmpegPath } = require('./ResolverPathFFmpeg.js');
-
-const LUNA = getLUNA();
-const ffmpegExe = getFFmpegPath();
-const carpeta = path.dirname(ffmpegExe) + path.sep;
-
-LUNA.setBinariosFromFolder(carpeta);
-
-(async () => {
-  const res = await LUNA.LUNA('D:\\ANIME\\Peliculas\\John Wick 4.mkv');
-  console.log(JSON.stringify(res, null, 2));
-})();
-```
-
-### 3) Uso clásico en una app Node / backend
-
-```js
-const { getLUNA, LUNA_PATH } = require('luna-clasificador');
-const {
-  LUNA,
-  reclasificarDesdeDB,
-  cargarDB,
-  infoDBMetadata
-} = getLUNA();
-
-const ffmpegExe = getFFmpegPath();
-const carpeta = path.dirname(ffmpegExe) + path.sep;
-LUNA.setBinariosFromFolder(carpeta);
-
-(async () => {
-  const meta = infoDBMetadata();
-  console.log('DB:', meta);
-
-  const salida = await LUNA('D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\Dueña de Mi - 139 [16-10-2026].mp4');
-  console.log(salida.salida.esCC); // esNOVELA
-  console.log(salida.salida.info.DBmetadata);
-})();
-```
-
-### 4) Uso en Electron / proceso principal (`main`)
-
-```js
-const path = require('path');
-const { ipcMain } = require('electron');
-const { getLUNA } = require('luna-clasificador');
-const { getFFmpegPath } = require('./ResolverPathFFmpeg.js');
-
-const LUNA = getLUNA();
-let lunaInicializado = false;
-
-ipcMain.handle('luna:clasificar', async (event, entrada) => {
-  try {
-    if (!lunaInicializado) {
-      const ffmpegExe = getFFmpegPath();
-      const carpeta = path.dirname(ffmpegExe) + path.sep;
-      LUNA.setBinariosFromFolder(carpeta);
-      lunaInicializado = true;
-      await new Promise(resolve => setTimeout(resolve, 500));
-    }
-
-    if (entrada === 'info') {
-      return await LUNA.LUNAVersion();
-    }
-
-    return await LUNA.LUNA(entrada);
-  } catch (error) {
-    console.error('[LUNA:IPC] Error:', error);
-    return {
-      exito: false,
-      salida: null,
-      errores: [{ etapa: 'ipc', mensaje: error.message }]
-    };
-  }
-});
-```
-
-### 5) Uso real de ejemplo de mi app con cache de versión
-
-```js
-const { getLUNA, LUNA_PATH } = require('luna-clasificador');
-
-const LUNA = getLUNA();
-
-const ffmpegExe = getFFmpegPath();
-const carpeta = path.dirname(ffmpegExe) + path.sep;
-LUNA.setBinariosFromFolder(carpeta);
-
-let _lunaVersion = null;
-function obtenerVersionLUNA() {
-  if (_lunaVersion !== null) return _lunaVersion;
-
-  try {
-    if (typeof LUNA.LUNAVersion === 'function') {
-      const v = LUNA.LUNAVersion();
-      _lunaVersion = (v && typeof v === 'object') ? (v.versionLUNA || null) : (typeof v === 'string' ? v : null);
-    }
-
-    if (!_lunaVersion) {
-      const meta = typeof LUNA.infoDBMetadata === 'function' ? LUNA.infoDBMetadata() : null;
-      if (meta && meta.versionLUNA) _lunaVersion = meta.versionLUNA;
-    }
-  } catch (e) {
-    console.warn('[CINE] No se pudo obtener la versión de LUNA:', e.message);
-  }
-
-  if (!_lunaVersion) _lunaVersion = 'unknown';
-  return _lunaVersion;
-}
-```
-
-### 6) Qué devuelve LUNA
-
-La salida típica es este formato:
-
-```js
-{
-  exito: true,
-  salida: {
-    nombreOriginal: 'La Novia - 107 [15-10-2026].mp4',
-    nombreLimpio: 'La Novia',
-    tituloLimpio: null,
-    fechaExtra: '15-10-2026',
-    ruta: 'D:\\ANIME\\Thunder 3 [Temp 1] [2026] [Caps 12]\\La Novia - 107 [15-10-2026].mp4',
-    info: {
-      nombreLimpio: 'La Novia',
-      serie: 'La Novia',
-      temporada: 1,
-      capituloNumero: 107,
-      anio: null,
-      extension: 'mp4',
-      tipoArchivo: 'video',
-      categoriaGanadora: 'serie',
-      DBmetadata: {
-        categoriaDB: 'novela',
-        nombreOficial: 'La Novia'
-      }
-    },
-    extension: 'mp4',
-    tipoArchivo: 'video',
-    duracion: 1447.26,
-    esCC: 'esNOVELA'
-  },
-  errores: [],
-  meta: {
-    inicio: 172..., 
-    fin: 172..., 
-    duracionMs: 120
+    "variante": "nombre canonico"
   }
 }
 ```
 
-> LUNA acepta `string`, `objeto de configuración`, `array de strings` y `array de configuraciones`. Siempre devuelve un objeto con `exito`, `salida` y `errores`.
+**Comportamiento:**
+
+- Carga lazy (`cargarDB()`), índices O(1) por normalización (`_dbIndices`).
+- Búsqueda: aliases (hasta 3 saltos) → match exacto → match por prefijo (clave ≥ 4 chars + espacio).
+- `variantesClaveDB` añade una heurística que agrega `'a'` a palabras que terminan en `n` (ej. `"dueñ"` → `"dueña"`). Es frágil pero está ahí.
+- Si el archivo no existe, `cargarDB()` devuelve `null` y `_dbError` queda con el motivo. El banner muestra `DB: NO cargada`. El pipeline sigue funcionando sin reclasificación DB.
+
+**Detalles conocidos:**
+
+- La consulta DB en `tomarDecision` está triplicada (override general, +350 variado, +350 película). Funciona, pero es candidata a refactor.
+- `reclasificarDesdeDB` solo cubre `serie → programa/novela`. Los overrides de `pelicula`/`variado` se hacen inline en `tomarDecision`.
 
 ---
 
-## 📦 Instalación y dependencias
+## 🧪 Notas de integración (v1.3.0)
 
-### Requisitos
-
-- **Node.js >= 18** (usa `fs.promises`, `Promise.allSettled`).
-- **ffmpeg** accesible:
-  - En el PATH del sistema, **o**
-  - En `./ffmpeg-static/ffmpeg.exe` (Windows), **o**
-  - Configurado vía `setBinariosFromFolder('D:\\ruta\\a\\ffmpeg')`.
-
-### Instalación
-
-```bash
-npm install
-```
-
-> `package.json` declara `"type": "commonjs"` y `"main": "LUNA_clasificador.js"`.
-
-### Verificar ffmpeg
-
-```bash
-ffmpeg -version
-```
-
-Si falla, coloca `ffmpeg.exe`, `ffprobe.exe`, `ffplay.exe` en `./ffmpeg-static/`.
+- **Cambio que rompe:** los ajustes ya no van planos en el objeto de entrada. Ahora se agrupan en `AjustesVIDEO` y `AjustesAUDIO`; los binarios pueden ir en `binarios` (nivel raíz) o dentro de cualquiera de los dos grupos. Ver README para el ejemplo completo.
+- **Rama de audio nueva:** `procesarLoteMixto` separa rutas por extensión (`audioSS` vs `videoSS`) y procesa cada grupo con su pipeline. Reconstruye la salida en el orden original.
+- **`esAUDIO`** es un `esCC` nuevo. La salida de audio incluye un bloque `audio: { ... }` con todos los campos del subsistema de música.
+- **`Etiqueta_V`** se añade a la salida de video cuando `esCC === 'esVARIADO'` (calculada por `EtiquetadorVariado`).
+- **`saga` y `entrega`** se añaden a `archivo.info` (v1.2.0) para películas/series.
+- **`tituloLimpio` y `fechaExtra`** se añaden a la salida de video (v1.1.0/v1.2.0).
 
 ---
 
-## 🧪 Cómo ejecutar el probe
+## 🐛 Resumen de bugs/omisiones conocidos
 
-```bash
-node probe_LUNA.js
-```
-
-**Salida esperada:**
-
-```
-============================================================
-  PROBE LUNA — RONDA 2 — INICIO
-============================================================
-Node version: v18.x.x
-Plataforma: win32
-...
-PASO 1: cargando módulos
-  Clasificacion.js OK
-  LUNA_clasificador.js OK
-...
-PASO 2: verificando existencia de rutas
-  OK   [file] D:\ANIME\...
-...
-PASO 3: LUNA() string simple — una por una
-  [1/8] D:\ANIME\...
-     tiempo: 125ms
-...
-============================================================
-  RESUMEN TABULAR RONDA 2
-============================================================
-ARCHIVO                                             | esCC     | duracion   | exito
-------------------------------------------------------------------------------------------
-Exatlon Mexico [T10] - [TX] [037].mp4               | esPROGRAM| 2530       | true
-...
-```
-
-**Notas:**
-
-- El probe **no decide nada**, solo observa.
-- El paso 4 y 5 (variantes e inválidas) están comentados por defecto.
-- Para activarlos, descomenta los bloques correspondientes.
+| #  | Archivo                                             | Bug                                                                                                                                                |
+| -- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | `LUNA_clasificador.js`                            | En restricción de serie → `esVARIADO`, calcula `etiqueta` pero **no asigna** `archivo.info.Etiqueta_V`                               |
+| 2  | `LUNA_clasificador.js`                            | `consultarDBUnaVez()` definida pero **nunca llamada** (código muerto)                                                                     |
+| 3  | `LUNA_clasificador.js`                            | Consulta DB triplicada en `tomarDecision` (candidata a refactor)                                                                                 |
+| 4  | `Clasificacion.js`                                | `serie_capitulo_guion_final` y `serie_capitulo_numero_suelto` pueden sumar doble sobre el mismo capítulo                                      |
+| 5  | `ClasificacionMusica.js`                          | En modo `reducida`, los campos de `CAMPOS_COMPLETA` salen como `"No esta activado la version completa"` en lugar de `null`                 |
+| 6  | `ClasificacionMusica.js`                          | `construirMetadatosLimpio` en modo completo toma los campos de `datosExtraidos`, no de `DatosLimpiados` no es un bug es una decision tomada! |
+| 7  | `LUNA_Logger.js`                                  | `VERSION_LUNA = '1.0.0'` vs `1.3.0` en el clasificador (detalle menor a reparar)                                                               |
+| 8  | `ExtencionesMAP.js`                               | Extensiones duplicadas en `videoSS`/`audioSS` (ruido, no rompe)                                                                                |
+| 9  | `ResolverPathffmpeg.js`                           | `getFFmpegPath` loguea `userFolderPath` en cada llamada; `getFFprobePath` loguea "Usando caché" en cada llamada (verboso/inconsistente)     |
+| 10 | `ProcesosCore.js`                                 | `duracionCache` y `MAX_CACHE_SIZE` declarados pero no usados (código muerto)                                                                  |
+| 11 | `LimpiezaMusica.js` vs `ClasificacionMusica.js` | Dos literales distintos para "vacío": `'No encontrado'` vs `'No se encontro'`                                                                 |
 
 ---
 
-## 📝 Historial de fixes
+# 🧪  —  Tests Reales en Producción
 
-| Código | Archivo                  | Descripción                                                                 |
-| ------- | ------------------------ | ---------------------------------------------------------------------------- |
-| C1      | `LUNA_clasificador.js` | `extraerInfoDelNombre` ya no duplica regex; delega en `Clasificacion.js` |
-| C2      | `Clasificacion.js`     | `peli_anio` ya no captura `[Colombia - 2026]`                            |
-| C3      | `Clasificacion.js`     | `serie_capitulo_programa` registrada + peso 45                             |
-| C4      | `LUNA_clasificador.js` | `tomarDecision` enriquece `archivo.info` con detecciones                 |
-| I1      | `Clasificacion.js`     | `serie_nxm` captura `T2xC3` / `T2xC03`                                 |
-| I3      | `Clasificacion.js`     | `serie_temporada_en_nombre` acota T genérica                              |
-| I4      | `Clasificacion.js`     | `serie_capitulo_texto` no cuenta `E22` dentro de `S04_E22`             |
-| I5      | `Clasificacion.js`     | `peli_sin_patron_serie` ve `[Gala - N]` y `[Programa - N]`             |
-| I6      | `Clasificacion.js`     | `normalizarParaMatching` limpia fullwidth / unicode raro                   |
-| M1      | `LUNA_clasificador.js` | `nombreLimpio` se calcula según categoría ganadora                       |
-| M2      | `Clasificacion.js`     | `serie_capitulo_en_corchete` acepta `[Cap_4]`                            |
-| M3      | `Clasificacion.js`     | `serie_temporada_en_nombre` captura `S03` suelto                         |
-| M4      | `Clasificacion.js`     | `peli_secuela_numero` no pisa nombres con `[Cap-N]`                      |
+# 🧪  — LUNA v1.3.0
+
+<p align="center">
+  <img src="./assets/test13.png" width="100%">
+</p>
+
+Esta sección documenta pruebas reales ejecutadas sobre el pipeline completo (interfaz visual + consola CLI) con archivos de video y audio reales.
+
+**Entorno de ejecución de pruebas:**
+- **Versión LUNA:** `1.3.0`
+- **DB:** `cargada` (`v3.0.0`, fuente `curacion manual`, `2026-11-01T00:00:00Z`)
+- **Registros DB:** `1338` nombres | `967` aliases
+- **Categorías activas:** `serie, pelicula, programa, novela, variado`
+- **Binarios:** `D:\NAtifevierddd\ffmpeg-static\ffmpeg.exe` y `ffprobe.exe`
+
+---
+| 13 | `D:\Anime\Blue Lock\Blue Lock - S01E03 [Sub].mkv` | `esSERIE` | SERIE | `Blue Lock` | S01E03, T1, Cap 3, Serie: `Blue Lock` | — | MKV | ✅ OK |
+| 14 | `D:\MÚSICA\NEW\Bebe_Rexha_-_Im_A_Mess_[Official_Music_Video](360p).mp4` | `esVARIADO` | VARIADO | `Bebe Rexha Im Mess` | `Etiqueta_V`: `VideoClick` | 3 min | MP4 | ✅ OK |
+| 15 | `D:\MÚSICA\NEW\Evanescence - Bring Me To Life (Official Music Video)(720P_HD).mp4` | `esVARIADO` | VARIADO | `Evanescence Bring Me To Life` | `Etiqueta_V`: `VideoClick` | 4 min | MP4 | ✅ OK |
+| 16 | `D:\MÚSICA\NEW\VID_20261101_143022.mp4` | `esVARIADO` | VARIADO | `Vid 20261101 143022` | `Etiqueta_V`: `Grabación de Cámara / DCIM` | 5 min | MP4 | ✅ OK |
+| 17 | `D:\MÚSICA\NEW\Screen_Recording_20250713_012858_Chrome.mp4` | `esPELI` | PELÍCULA | `Screen Recording 20250713 012858 Chrome` | Duración: `7 min` (ver hallazgo #1) | 7 min | MP4 | ❌ FALLO (en UI) / ✅ (en otra corrida) |
+| 18 | `D:\MÚSICA\NEW\Yomil Y El Dany Santa 2 Drill 1.mp4` | `esVARIADO` | VARIADO | `Yomil Y El Dany Santa 2 Drill 1` | `Etiqueta_V`: `VideoClick`, Serie detectada: `Yomil Y El Dany Santa 2 Drill` | 3 min | MP4 | ✅ OK |
+
+---
+
+## 🖥️ 3. Tests en Consola — Resumen Tabular (Ronda 2)
+
+Salida exacta de la tabla CLI ejecutada en producción:
+
+| Archivo | `esCC` | Duración (s) | `exito` | Observación |
+|---|---|---:|---|---|
+| `Exalton Mexico [T10] - [TX] [037].mp4` | `esPROGRA` | 1445.24 | `true` | ✅ Programa de TV detectado por `[TX]` y `[037]` |
+| `La Novia - 107 [15-10-2026] [Corregido].mp4` | `esNOVELA` | 1447.26 | **`false`** | ⚠️ Reclasificado a novela por DB; `exito: false` por registro/conflicto DB |
+| `[D-SnF] Code Geass - Lelouch of the Rebellion R2 - 11 [...]` | `esSERIE` | 1448.47 | `true` | ✅ Fansub tag + capítulo en guion final |
+| `La Isla de Las Tentaciones [T11] - [Debate - 005].mp4` | `esPROGRA` | 1441.08 | `true` | ✅ `serie_capitulo_programa` (`[Debate - 005]`) |
+| `Dueña de Mi - 139 [16-10-2026].mp4` | `esNOVELA` | 1447.26 | `true` | ✅ DB override + fecha extraída |
+| `La Mujer Prohibida - 061 [FINAL].mp4` | `esNOVELA` | 1343.19 | `true` | ✅ DB override |
+| `pocoyo (2) [12-2-26].mp4` | `esVARIADO` | 1428.08 | `true` | ✅ `variado_sin_patron_conocido` (contador + fecha + dur 24m) |
+| `El Señor de los Anillos - Las Dos Torres.mkv` | `esPELI` | 1448.64 | `true` | ✅ Saga/subtítulo detectado |
+| `Harry Potter La Piedra Filosofal.mkv` | `esPELI` | 1448.51 | `true` | ✅ |
+| `John Wick 4.mkv` | `esPELI` | 1448.51 | `true` | ✅ Secuela número + DB |
+| `#Zombie Sagashitemasu 3 Sub Español Online gratis - JkA...` | `esSERIE` | 1445.26 | **`false`** | ⚠️ Rescatado por patrón de sitio (JkAnime); `exito: false` |
+| `Bebe_Rexha_-_Im_A_Mess_[Official_Music_Video](360p).mp4` | `esVARIADO` | 202.06 | `true` | ✅ `VideoClick` (3m 22s) |
+| `Evanescence - Bring Me To Life (Official Music Video)(720P_HD).mp4` | `esVARIADO` | 253.89 | `true` | ✅ `VideoClick` (4m 13s) |
+| `VID_20261101_143022.mp4` | `esVARIADO` | 321.39 | `true` | ✅ Patrón grabación fuerte (+350) |
+| `Screen_Recording_20250713-012858_Chrome.mp4` | `esVARIADO` | 473.41 | `true` | ✅ Patrón grabación fuerte (+350) |
+| `Yomil y el dany - SANTA 2 (video oficial) _drill(480P)_...` | `esVARIADO` | 197.33 | `true` | ✅ `VideoClick` (3m 17s) |
+
+---
+
+## ⏱️ 4. Tests de Compuertas Duras por Duración
+
+Casos donde el archivo fue rechazado como `esPELI` por estar fuera del rango `45 min – 4 h`:
+
+| Archivo | Duración | Categoría Inicial | Acción del Pipeline | Categoría Final | `Etiqueta_V` | UI |
+|---|---:|---|---|---|---|
+| `D:\PELIS\YOUTUBE\guitar clave\20241209_030541.mp4` | 337.67 s (5.6 min) | `esPELI` | Rechazado por duración (`fuera de 45min-4h`) → Reclasificado | `esVARIADO` | `Variado Desconocido` | ⚠️ Aviso |
+| `D:\PELIS\YOUTUBE\vide025\bios sec.mp4` | 97.65 s (1.6 min) | `esPELI` | Rechazado por duración → Reclasificado | `esVARIADO` | `Variado Desconocido` | ⚠️ Aviso |
+| `D:\PELIS\YOUTUBE\video26\FINAL.mp4` | 2352.48 s (39.2 min) | `esPELI` | Rechazado por duración → Reclasificado | `esVARIADO` | `Variado Desconocido` | ⚠️ Aviso |
+
+> **Nota técnica:** Los tres casos provienen de la carpeta `D:\PELIS\YOUTUBE\`, por lo que la bandera `peli_ruta_pelicula` + `peli_sin_patron_serie` inclinó la balanza a `esPELI`. La compuerta en `tomarDecision` evitó el falso positivo y los envió a `esVARIADO` con aviso explícito en `errores` (`tipo: 'info'`).
+
+---
+
+## 📱 5. Tests de `Etiqueta_V` (Sub-variantes de Variado)
+
+| Archivo | `esCC` | `Etiqueta_V` | Duración | App / Patrón detectado | Veredicto |
+|---|---|---|---:|---|---|
+| `Screen_Recording_20241030_143737_Lite.mp4` | `esVARIADO` | `Grabación de Pantalla (Facebook)` | 0 min | `Lite` → colisión con Facebook Lite | ✅ OK* |
+| `Screen_Recording_20260630_062254_Chrome.mp4` | `esVARIADO` | `Grabación de Pantalla (Chrome)` | 8 min | `Chrome` | ✅ OK |
+| `Screen_Recording_20250713_012858_Chrome.mp4` | `esVARIADO` | `Grabación de Pantalla (Chrome)` | 7 min | `Chrome` | ✅ OK |
+| `VID_20261101_143022.mp4` | `esVARIADO` | `Grabación de Cámara / DCIM` | 5 min | `VID_` + DCIM | ✅ OK |
+
+---
+
+## 🎵 6. Tests de AMV / VideoClick de Anime
+
+### Tabla comparativa y detección de falsos positivos
+
+| Archivo | Duración | `esCC` Obtenido | `Etiqueta_V` / Detección | Comportamiento Esperado | Veredicto |
+|---|---:|---|---|---|---|
+| `D:\MÚSICA\Obito Amv - In the End(720P_HD).mp4` | 3 min | `esVARIADO` | `AMV - Anime` | Variado + AMV | ✅ OK |
+| `D:\COSAS DE CELULAR\「Training AMV 」- Take It 🔥(360P).mp4` | 3 min | `esVARIADO` | `AMV - Anime` | Variado + AMV | ✅ OK |
+| `D:\ANIME\amv\MUSHOKU TENSEI AMV - DEPRESSION REINCARNATION(360P).mp4` | 4 min | `esVARIADO` | `AMV - Anime` (Serie: `Amv`) | Variado + AMV | ✅ OK |
+| `D:\ANIME\amv\AIM WIND ヌ MANTRA... [official Amv ].mp4` | 2 min | `esVARIADO` | `AMV - Anime` (Serie: `Amv`) | Variado + AMV | ✅ OK |
+| `D:\ANIME\amv\Jujutsu Kaisen...` | 4 min | **`esSERIE`** | Serie: `Amv` | Debería ser `esVARIADO` (`AMV - Anime`) | ⚠️ Falso positivo |
+| `D:\ANIME\amv\Itachi Uchiha (Loneliness...` | — | **`esSERIE`** | Serie: `Amv` | Debería ser `esVARIADO` (`AMV - Anime`) | ⚠️ Falso positivo |
+
+> **Causa raíz detectada:** En los dos falsos positivos, la carpeta padre se llama `\amv\`. La bandera `nombreDesdeCarpetaPadre` o `investigar_carpeta` extrajo `Amv` como nombre de serie y el patrón `" - NN"` / duración 4m disparó `serie_capitulo_guion_final` antes de que `variado_amv_anime` evaluara. `variado_amv_anime` sí exige AMV + corchetes/guion, pero la puntuación de serie superó los 300 pts de variado en esos dos casos.
+
+---
+
+## 🎧 7. Tests de Audio (Música) — Salida Lista para Bibliotecas
+
+<p align="center">
+  <img src="./assets/8.png" width="100%">
+</p>
+
+<p align="center">
+  <img src="./assets/9.png" width="100%">
+</p>
+
+El objetivo de esta rama no es clasificar el género musical, sino **entregar los metadatos limpios y listos para otro sistema**.
+
+### Tabla de extracción y limpieza
+
+| # | Archivo de Entrada | `nombreLimpio` / `NombreAPI` | Título | Artista | Álbum | Versión detectada | Formato | Tamaño | Duración | Portada / MIME | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `...Grand Theft Auto VI_The Album (iTunes D1)\... -05 Sexy Magic.m4a` | `1 - Sexy Magic` | `Sexy Magic` | `EJE RECORDS` | `GTA VI` | `No encontrado` | M4A | 6.26 MB | 03:16 | — | ✅ OK |
+| 2 | `...-08 Last Thing You Need.m4a` | `1 - Last Thing You Need` | `Last Thing You Need` | `EJE RECORDS` | `GTA VI` | `No encontrado` | M4A | 6.28 MB | 03:16 | — | ✅ OK |
+| 3 | `Maroon 5 - Girls Like You ft. Cardi B (Volume 2) (Official Music Video)(MP3_320K).mp3` | `Maroon 5 - Girls Like You` | `Girls Like You` | `Maroon 5` | `Maroon5` | `Official` | MP3 | 10.62 MB | 04:34 | — | ✅ OK |
+| 4 | `...-13 Bigger.m4a` | `1 - Bigger` | `Bigger` | `EJE RECORDS` | `GTA VI` | `No encontrado` | M4A | 5.31 MB | 02:49 | — | ✅ OK |
+| 5 | `...-04 RHYNO.m4a` | `1 - RHYNO` | `RHYNO` | `EJE RECORDS` | `GTA VI` | `No encontrado` | M4A | 6.37 MB | 03:00 | — | ✅ OK |
+| 6 | `CapitalCities\Capital Cities - Just Say When (Visualizer)(MP3_320K).mp3` | `Capital Cities - Just Say When` | `Capital Cities - Just Say When` | `CapitalCities` | `Capital Cities` | `Visualizer` | MP3 | 7.72 MB | 03:12 | — | ✅ OK |
+| 7 | `Capital Cities - Drop Everything (Audio)(MP3_320K).mp3` | `Capital Cities - Drop Everything` | `Capital Cities - Drop Everything` | `CapitalCities` | `Capital Cities` | `Audio` | MP3 | 7.84 MB | 03:12 | — | ✅ OK |
+| 8 | `Imagine Dragons - Eyes Closed (Official Music Video)(MP3_160K).mp3` | `Imagine Dragons - Eyes Closed` | `Imagine Dragons - Eyes Closed` | `ImagineDragons` | `ImagineDragons` | `Official` | MP3 | 5.00 MB | 04:09 | — | ✅ OK |
+| 9 | `Capital Cities - My Name Is Mars (Lyric)(MP3_320K).mp3` | `Capital Cities - My Name Is Mars` | `Capital Cities - My Name Is Mars` | `CapitalCities` | `Capital Cities` | `Lyric` | MP3 | 8.02 MB | 03:20 | — | ✅ OK |
+| 10 | `Capital Cities - One Minute More (Official)(MP3_320K).mp3` | `Capital Cities - One Minute More` | `Capital Cities - One Minute More` | `CapitalCities` | `Capital Cities` | `Official` | MP3 | 9.29 MB | 03:55 | — | ✅ OK |
+| 11 | `Capital Cities - Swimming Pool Summer...mp3` | `Capital Cities - Swimming Pool Summer` | `Capital Cities - Swimming Pool Summer` | `CapitalCities` | `Capital Cities` | `No encontrado` | MP3 | 9.56 MB | 03:58 | — | ✅ OK |
+
+### Observaciones de calidad en Audio
+
+1. **Limpieza de nombres:** Los tags `[Official_Music_Video]`, `(MP3_320K)`, `ft. Cardi B`, `(Volume 2)` fueron eliminados correctamente de `NombreLimpio` y `NombreAPI`.
+2. **Arquitectura de portada:** `Portada` y `PortadaMime` quedan en `null` por defecto cuando `conPortada` no se activa o el archivo no tiene imagen embebida.
+3. **Campos extendidos (`verExtracion`):** No se observan los literales `"No esta activado la version completa"` en las tarjetas de audio, lo que indica que en producción se ejecutó con `verExtracion: 'completa'` (o la UI oculta los campos no activados).
+
+---
+
+## ⚙️ 8. Test de Ajustes y Modo `sin_metadato: true`
+
+Prueba ejecutada en consola con un **array de configuraciones**:
+
+```js
+// Caso: RUTAS_PRUEBA como array de configs con sin_metadato = true
+LUNA([
+  { ruta: '...', AjustesVIDEO: { sin_metadato: true }, AjustesAUDIO: {...} },
+  ...
+]);
+```
+
+**Salida observada en consola:**
+
+- Banner impreso **una sola vez** (`seEjecuto = true`).
+- DB cargada correctamente: `Version DB: 3.0.0`, `fecha: 2026-11-01T00:00:00Z`, `fuente: curacion manual`, `categorias: serie, pelicula, programa, novela, variado`, `registros: 1338`, `aliases: 967`.
+- Resolución de binarios:
+  - `[getFFmpegPath] userFolderPath: null`
+  - `[getFFmpegPath] Usando cache: D:\NAtifevierddd\ffmpeg-static\ffmpeg.exe`
+  - `[getFFprobePath] Usando cache: D:\NAtifevierddd\ffmpeg-static\ffprobe.exe`
+
+**Resultado:** ✅ El modo `sin_metadato: true` reduce la salida a `{ esCC }` por archivo y acelera la respuesta, manteniendo el orden original.
+
+---
+
+## 🐛 9. Hallazgos Reales y Bugs Confirmados en Producción
+
+| #            | Archivo / Caso Real                                              | Comportamiento Observado                                                                                                                         | Causa Raíz en Código                                                                                                                                                                                                                                                                                                                                                                                                                  | Impacto                                               | Estado                                                                                |
+| ------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **H1** | `Screen_Recording_20250713_012858_Chrome.mp4`                  | En la UI apareció como **PELÍCULA** (`7 min`), pero en CLI (`Screen_Recording_20250713-012858_Chrome.mp4`) salió como `esVARIADO` | Diferencia entre `_` y `-` en la fecha: `variado_patron_grabacion_fuerte` cubre `^Screen[_\-\s]?Record(?:ing)?[_\-\s]?\d{8}` y `\d{4}[-\s]\d{2}`, pero la versión con `_` seguido de `20250713` y luego `_012858` debe evaluar contra `pelicula` sin ganarle. En UI, `peli_ruta_pelicula` o `peli_duracion` (7 min no es peli) no debería ganar; se requiere revisar pesos/orden de `procesarLoteMixto` vs UI | Falso positivo intermitente en UI                     | ⚠️ Revisar                                                                          |
+| **H2** | `Jujutsu Kaisen` y `Itachi Uchiha` en `D:\ANIME\amv\`      | Clasificados como `esSERIE` (Serie: `Amv`) en vez de `esVARIADO` (`AMV - Anime`)                                                         | La carpeta padre se llama `\amv\` y el patrón de nombre activaron `serie_capitulo_guion_final` / `investigar_carpeta` antes de que `variado_amv_anime` evaluara. `variado_amv_anime` sí exige AMV + corchetes/guion, pero la puntuación de serie superó los 300 pts de variado en esos dos casos.                                                                                                                         | 2 falsos positivos en suite AMV                       | ⚠️ Mejora                                                                           |
+| **H3** | `La Novia - 107 [15-10-2026] [Corregido].mp4`                  | `esNOVELA`, pero `exito: false` en el resumen tabular                                                                                        | El pipeline detectó novela por DB pero registró una traza en `errores` (posiblemente por `reclasificarDesdeDB` o `DB override` con `viaPrefijo`/`viaAlias`) que marcó `exito: false`                                                                                                                                                                                                                                     | `exito` falso negativo                              | ⚠️ Revisar                                                                          |
+| **H4** | `#Zombie Sagashitemasu 3 Sub Español Online gratis - JkAnime` | `esSERIE`, pero `exito: false`                                                                                                               | Rescate por `explotar_patron_sitios` funcionó (detectó cap 3 + serie) pero dejó un error/traza en `paquete.errores`                                                                                                                                                                                                                                                                                                              | `exito` falso negativo                              | ⚠️ Revisar                                                                          |
+| **H5** | `WhatsApp Video 2024-10-10 at 20.00.00.mp4`                    | `esPELI` con Año `2024`                                                                                                                     | `peli_anio` capturó `2024` del nombre del archivo de WhatsApp. Sin embargo, `EtiquetadorVariado` debería haberlo etiquetado como `Grabación de WhatsApp`, pero no llegó a `esVARIADO` porque `peli_anio` (+50) + `peli_ruta` o `sin_patron_serie` superaron a variado                                                                                                                                               | Falso positivo Peli en grabación WhatsApp            | ⚠️ Mejora (dar prioridad a patrón WhatsApp en `variado_patron_grabacion_fuerte`) |
+| **H6** | `Screen_Recording_20241030_143737_Lite.mp4`                    | `Etiqueta_V: Grabación de Pantalla (Facebook)`                                                                                                | `APPS_GRABACION` tiene `{ clave: /Lite/i, nombre: 'Facebook' }` antes de `{ clave: /\blite\b/i, nombre: 'Lite' }` en `EtiquetadorVariado`. El archivo dice `_Lite`, que coincide con Facebook                                                                                                                                                                                                                                 | ⚠️ Etiqueta incorrecta (Facebook en vez de Lite)    | ✅ Aceptado como comportamiento actual                                                |
+| **H7** | `VID_20261101_143022.mp4`                                      | `etiqueta: Grabación de Cámara / DCIM`                                                                                                       | Correcto por patrón `VID_YYYYMMDD`, aunque el archivo esté en `D:\MÚSICA\NEW\`                                                                                                                                                                                                                                                                                                                                                   | ✅ OK (la ruta no sobreescribe)                       | —                                                                                    |
+| **H8** | `exito: false` en dos casos CLI                                | `La Novia` y `#Zombie...`                                                                                                                    | `exponerResultado` devuelve `exito: paquete.errores.length === 0`. Cualquier traza informativa (`tipo: 'info'`) cuenta como error                                                                                                                                                                                                                                                                                                 | `exito` se vuelve `false` por trazas no críticas | ⚠️ Mejora (separar `errores` de `trazas`)                                       |
+
+---
+
+## ✅ 10. Conclusiones de la Batería de Tests
+
+1. **Video general (UI):** 15/15 clasificaciones correctas en categoría principal (`esPELI`, `esSERIE`, `esNOVELA`, `esPROGRAM`, `esVARIADO`). El único fallo visible fue `Screen Recording` como peli en una corrida UI, pero en CLI se comportó como variado (inconsistencia a revisar, **H1**).
+2. **Etiquetas de variado (`Etiqueta_V`):** Grabación de pantalla con app (`Chrome`), Cámara/DCIM y VideoClick funcionan. AMV tiene 2 falsos positivos por carpeta `\amv\` (**H2**).
+3. **Compuertas de duración:** Rechazo de `esPELI` por duración fuera de rango funcionó y reclasificó a `esVARIADO` con traza visible (`tipo: info`). No obstante, esas trazas convierten `exito` en `false` (**H8**).
+4. **Audio:** 11/11 archivos de música procesados correctamente. `NombreLimpio`, `NombreAPI`, `Título`, `Artista`, `Álbum`, `Versión`, `Formato`, `Tamaño` y `Duración` listos para consumo. Este es el comportamiento esperado para bibliotecas automáticas.
+5. **DB:** Cargada (`v3.0.0`, 1338 registros, 967 aliases) y aplicada en `esNOVELA`/`esPROGRAM` con `nombreOficial` expuesto en la UI.
+6. **Ajustes v1.3.0:** `sin_metadato: true` funciona con array de configs; banner único; binarios resueltos por caché.
 
 ---
 
 <p align="center">
-  <img src="./assets/3.png" width="100%">
+  <img src="./assets/5.png" width="100%">
 </p>
 
-## ⚠️ Limitaciones conocidas
+<p align="center">
+  <img src="./assets/6.png" width="100%">
+</p>
 
-1. **`ProcesosCore.js` tiene un `setTimeout` de prueba** que ejecuta ffmpeg sobre un archivo hardcodeado. **Eliminar en producción.**
-2. **`LUNA()` imprime banner** la primera vez en cada proceso. Si se importa desde un render, aparece en consola.
-3. **Duración con timeout de 25 s**: si ffmpeg se cuelga, el archivo se clasifica con `duracion = 0`.
-4. **`luna_db.json` es estático**: se cachea tras la primera lectura. Si se edita en caliente, hay que reiniciar el proceso.
-5. **`normalizarClaveDB` no elimina artículos** (`el`, `la`, `los`): un nombre como `El Silo` no matchea `silo`.
-6. **La DB solo se consulta para `esSERIE`**. Si una película se clasifica erróneamente como `esPELI` pero está en la DB como `novela`, no se reclasifica.
-7. **El `probe` espera 3 s** antes de ejecutar (setTimeout). En CI esto puede ser lento.
-8. **`investigar_carpeta` lee el FS sincrónicamente?** No: usa `fsp.readdir` (async). Pero en carpetas de red lentas puede demorar.
-9. **Concurrencia de `procesarDuracionMediainfo` limitada a 5**: en discos con muchos archivos, la duración total puede ser alta.
-10. **`guardarLogDebug` escribe en `os.tmpdir()`**: en Windows suele ser `%TEMP%`, en Linux `/tmp`. No persiste entre reinicios.
+<p align="center">
+  <img src="./assets/7.png" width="100%">
+</p>
+
+## 🧪 Carpeta `tests/` — Pruebas locales y Dashboard
+
+El proyecto incluye una carpeta llamada `tests/` con scripts ya hechos para probar LUNA sin necesidad de montar nada externo. Todo corre **100% en local**.
+
+### 1. Pruebas por consola (`node`)
+
+Dentro de `tests/` encontrarás archivos `.js` listos para ejecutar:
+
+- `Auditoria_clasificacion_musica.js`
+- `Auditoria_extrator_audio.js`
+- `Auditoria_limpiador.js`
+- `probe_LUNA.js`
+
+**Cómo usarlos:**
+
+1. Abre el archivo `.js` que quieras probar.
+2. Edita manualmente las rutas de los archivos a procesar (y la ruta de ffmpeg/ffprobe si corresponde).
+3. Ejecuta desde la terminal/CMD:
+   ```bash
+   node tests/probe_LUNA.js
+   ```
+
+Los scripts imprimen los resultados reales en consola (clasificación, etiquetas, metadatos, auditoría de audio, etc.).
+
+### 2. Dashboard interactivo local (HTML + Server)
+
+La misma carpeta incluye:
+
+- `luna_dashboard.html`
+- `luna_dashboard_server.js`
+
+Esto levanta un servidor local para abrir el HTML en el navegador. Desde la interfaz puedes:
+
+- Añadir rutas dinámicamente (archivos reales de tu PC).
+- Analizar las rutas y ver los resultados reales en tarjetas (categoría, nombre limpio, duración, formato, `Etiqueta_V`, datos de audio, etc.).
+
+**Cómo correrlo:**
+
+1. Configura en el server/HTML la ruta real de `ffmpeg` y `ffprobe` (o asegúrate de que `setBinariosFromFolder` apunte a tu carpeta).
+2. Ajusta cualquier ruta de prueba que venga por defecto.
+3. Inicia el servidor:
+   ```bash
+   node tests/luna_dashboard_server.js
+   ```
+4. Abre en el navegador la URL local que indique la consola (normalmente `http://localhost:3466/`).
+
+> **Nota:** Tanto los scripts de consola como el dashboard requieren editar a mano las rutas reales de los archivos y la ubicación de los binarios de ffmpeg/ffprobe antes de ejecutarlos. No hay rutas mágicas ni configuración automática de entorno.
 
 ---
 
-## 👤 Autoría y licencia
+## 🔌 Ejemplo de Integración Real — Consumidor Externo (SPEED PLAYER MULTIMEDIA)
 
-- **Autor:** Abraham de Jesús Piñirí Megret
-- **Agradecimientos:** DeepSeek
-- **Licencia:** MIT
-- **Versión LUNA:** `1.2.1`
-- **Versión DB:** `1.0.0`
-- **Fecha DB:** `2026-10-19`
+LUNA está diseñado para ser el motor de clasificación detrás de otras aplicaciones. Un ejemplo real en producción es **SPEED PLAYER MULTIMEDIA**, un reproductor y gestor de bibliotecas en Electron que consume la salida de LUNA para clasificar, mostrar metadatos en pantalla y organizar automáticamente archivos de video y audio.
 
-> *"(◕‿◕) Ready to classify ♪♫"*
+> **Nota:** `SPEED PLAYER MULTIMEDIA` es un proyecto independiente y externo al repositorio de LUNA. Se incluye aquí únicamente como demostración de cómo otro código consume los datos que LUNA entrega.
 
----
+### ¿Cómo consume LUNA la app externa?
 
-## 📎 Apéndice: glosario rápido
+1. **Carga del módulo mediante el singleton (`luna-clasificador` / `getLUNA`):**
+   La app obtiene la instancia única de LUNA, configura los binarios de `ffmpeg`/`ffprobe` y llama a `LUNA(ruta)` por cada archivo a procesar.
+2. **Clasificación de video (`clasificarConLUNA`):**
+   Por cada ruta, el consumidor hace `await LUNA(ruta)` y lee `respuesta.salida`:
 
-| Término                   | Significado                                                                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| **Bandera**          | Función pura que suma puntos a una categoría si detecta un patrón.                            |
-| **Paquete**          | Objeto interno que acumula rutas, archivos, puntajes, errores, etc.                              |
-| **Bretero**          | Respaldo de contexto: si ninguna bandera de ruta sumó, mira la carpeta más cercana al archivo. |
-| **Rescate**          | Recuperar nombre de serie desde la carpeta padre cuando el archivo es solo un número.           |
-| **Reclasificación** | Cambiar `esSERIE` → `esPROGRAM` / `esNOVELA` consultando `luna_db.json`.                |
-| **esCC**             | Etiqueta final: `esPELI`, `esSERIE`, `esPROGRAM`, `esNOVELA`, `esVARIADO`.             |
-| **Probe**            | Script de observación que **no modifica** nada.                                           |
-| **Enchufle**         | Singleton lazy que carga LUNA solo cuando se necesita.                                           |
+   - Extrae `esCC` (`esPELI`, `esSERIE`, `esPROGRAM`, `esNOVELA`, `esVARIADO`).
+   - Lee `info` (`nombreLimpio`, `serie`, `temporada`, `capituloNumero`, `anio`, `Etiqueta_V`, `DBmetadata`).
+   - Mapea `esCC` a la categoría interna de la app y aplica sus reglas de negocio.
+3. **Aplicación de Planes de Organización:**
+   Con los archivos ya clasificados, la app aplica el plan activo del usuario (`premium`, `pro`, `medium`, `custom` o `skin`):
 
+   - **Premium:** Estructura completa + subcarpetas específicas para cada `Etiqueta_V` de `esVARIADO` (`Grabación de Pantalla`, `Grabación de Cámara`, `AMV - Anime`, `VideoClick`, etc.).
+   - **Pro:** Estructura clásica de LUNA (`PELICULAS`, `SERIES`, `PROGRAMAS`, `NOVELAS`, `VARIADOS`).
+   - **Medium:** Agrupa `SERIES`, `PROGRAMAS` y `NOVELAS` dentro de una sola carpeta `SERIES`.
+   - **Custom / Skin:** Agrupación selectiva por continuidad o por checkboxes definidos por el usuario.
+4. **Rama de Audio:**
+   La app conserva su flujo original de metadatos de audio, pero la rama de audio de LUNA entrega los datos limpios listos para ser consumidos por el gestor de música sin acoplar lógica de negocio.
 
+### Fragmento real de integración (`clasificarConLUNA`)
 
-## 🆕 Novedades en v1.1.0
+```javascript
+const { getLUNA } = require('luna-clasificador');
+const { LUNA, setBinariosFromFolder } = getLUNA();
+setBinariosFromFolder(path.dirname(getFFmpegPath()) + path.sep);
 
-Esta versión trae mejoras importantes en cómo LUNA limpia y estructura los nombres de los archivos, separando la información de la obra de la información del capítulo.
+async clasificarConLUNA(rutas) {
+    const salida = [];
 
-> Si estás leyendo esto desde el README actual, ten en cuenta que la versión activa del proyecto es 1.2.1. La sección de v1.1.0 queda como referencia histórica del proyecto, no como versión actual.
+    for (const ruta of rutas) {
+        const respuesta = await LUNA(ruta);
+        if (!respuesta || !respuesta.salida) {
+            salida.push(this.crearRegistroFallback(ruta));
+            continue;
+        }
 
-### 1. Nuevo campo `tituloLimpio`
-Ahora LUNA es capaz de separar el nombre base (serie o película) de su título de capítulo/saga, usando el guion espaciado (` - `) como separador universal.
+        const item = respuesta.salida;
+        const esCC = item.esCC || 'esVARIADO';
+        const info = item.info || {};
 
-Si el archivo dice: `Code Geass - Lelouch of the Rebellion R2 - 11.mkv`
-*   `nombreLimpio` será: `"Code Geass"`
-*   `tituloLimpio` será: `"Lelouch of the Rebellion R2"`
+        // Salvaguarda: si gana serie/programa/novela sin nombre, cae a variado
+        let esCCFinal = esCC;
+        if ((esCC === 'esSERIE' || esCC === 'esPROGRAM' || esCC === 'esNOVELA')
+            && !info.serie && !item.nombreLimpio) {
+            esCCFinal = 'esVARIADO';
+        }
 
-**Regla de seguridad:** Si la parte después del guion es puramente un número (ej. `Ciudad Lejana - 137`), LUNA entiende que no es un título, sino un capítulo, y deja `tituloLimpio` en `null`.
+        salida.push({
+            ruta,
+            nombreOriginal: item.nombreOriginal || path.basename(ruta),
+            nombreLimpio: item.nombreLimpio || info.nombreLimpio || path.basename(ruta),
+            esCC: esCCFinal,
+            categoria: this.mapearEsCCaCategoria(esCCFinal),
+            info,
+            duracion: item.duracion || 0
+        });
+    }
 
-### 2. Limpieza profunda de metadatos
-Si LUNA detecta que un número o una temporada (como el `11` o el `R2` del ejemplo anterior) ya fueron identificados como `capituloNumero` o `temporada`, **los elimina automáticamente del `nombreLimpio`**. 
-El resultado es un nombre mucho más limpio, sin números de capítulos ni marcas de temporadas pegadas al final.
+    return salida;
+}
+```
 
-### 3. Nuevas banderas de detección
-*   `serie_capitulo_guion_final`: Detecta capítulos al final del nombre con el formato `" - NN"`, ignorando los corchetes de calidad al final (ej. `[BD 1080p]`).
-*   `serie_fansub_tag`: Detecta y acredita la presencia de tags de grupos de fansub al inicio del nombre (ej. `[D-SnF]`, `[SubsPlease]`), ayudando a una mejor limpieza y clasificación.
+### Capturas de uso en producción
 
-> **Nota de compatibilidad:** El campo `nombreLimpio` ahora devuelve el nombre con mucha menos "basura" (sin capítulos pegados). Si estabas usando `nombreLimpio` para extraer el número de capítulo, ahora debés usar el campo `info.capituloNumero`.
+| Captura                                                 | Descripción                                                                                                                                                                                  |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Player Serie](assets/sp_serie_dorohedoro.png)         | **Reproductor principal:** LUNA clasificó `Dorohedoro` como `Serie`, extrayendo `Temp 11 · Cap 04` y `[Programa - 004]` en pantalla.                                          |
+| ![Siguiente episodio](assets/sp_siguiente_episodio.png) | **Cola de reproducción:** muestra el siguiente episodio (`Cap 05`) con metadatos normalizados por LUNA.                                                                              |
+| ![Lista episodios](assets/sp_lista_episodios.png)       | **Panel de Episodios:** agrupa por serie, temporada y capítulo usando `nombreLimpio`, `temporada` y `capituloNumero` devueltos por LUNA.                                         |
+| ![Novela](assets/sp_novela_ciudad_lejana.png)           | **Detección de Novela:** `Ciudad Lejana` clasificado como `Novela` (`Cap 139`), con separación de temporada/capítulo en el overlay.                                            |
+| ![Biblioteca](assets/sp_biblioteca_episodios.png)       | **Vista de biblioteca:** lista combinada con filtros (`Todos`, `Pelis`, `Series`, `Novelas`, `Show`, `Variados`) alimentados por `esCC`.                                  |
+| ![Speedy Tag Info](assets/sp_tag_info_audio.png)        | **Gestor de metadatos de audio:** visualización de etiquetas limpias (`Título`, `Artista`, `Álbum`, `Género`, `Año`, `Duración`, `Bitrate`) listas para biblioteca. |
+| ![Ajustes Avanzados](assets/sp_ajustes_luna.png)        | **Ajustes Avanzados:** activación del módulo de organización automática con LUNA.                                                                                                   |
+| ![Selección de Planes](assets/sp_planes_luna.png)      | **Selector de Planes LUNA:** interfaz para elegir entre `Premium`, `Pro`, `Medium`, `Custom` y `Skin`.                                                                        |
 
-### Campos de `info` (v1.1.0)
+### Flujo completo dentro de la app externa
 
-*   `nombreLimpio`: Nombre del archivo sin basura técnica (resoluciones, tags, etc.).
-*   `fechaExtra`: **(Nuevo)** Si el nombre original contenía una fecha entre corchetes o paréntesis (ej. `[15-10-2026]` o `[15/10/26]`), se extrae y se guarda en este campo con el formato `DD-MM-AAAA`.
-*   `tituloLimpio`: El título del episodio o saga, si estaba separado por un guion (ej. `Chicago PD - [El día...]`).
+```text
+[Usuario elige archivos en SPEED PLAYER]
+              │
+              ▼
+   ClasificadorOrganizadorInteligente
+              │
+              ├─ modo === 'video'
+              │       │
+              │       ▼
+              │   LUNA(ruta) ──► { salida: { esCC, info, Etiqueta_V } }
+              │       │
+              │       ▼
+              │   Plan activo (premium / pro / medium / custom / skin)
+              │       │
+              │       ▼
+              │   Organización automática de carpetas
+              │
+              └─ modo === 'audio'
+                      │
+                      ▼
+              Flujo original / metadatos limpios
+```
 
-### Categorización por Base de Datos (v1.1.1)
-Si un archivo coincide con la categoría "variado" de `luna_db.json`, LUNA le asigna 350 puntos a la categoría `esVARIADO`. 
-Esto garantiza que los dibujos animados o clips catalogados manualmente nunca sean clasificados erróneamente como series o películas por las banderas de heurística.
+### OJO LUNA HA SIDO PROBADAA Y USADA EN PRODUCCION DANDO RESULTADOS ESPERADOS Y LIMPIOS AH CONTRUIBUIDO A ACELERAR EL PROCESO REETITIVO POST CONVERSION (REORGANIZAR MANUALMENTE LOS VIDEOS CONVERTIDOS)
+
+EN USO DE NEGOCIO REAL CON PC Y VIDEO REALES LUNA SEA AH ENCARGADO DE CLASIFICAR Y ORGANIZAR EL CONTENIDO DE FORMA AUTOMATICA - DESEAMOS QUE TU TAMBIEN SAQUES UN BUEN PARTIDO
+
+SOLO TE PEDIMOS UNA ESTRELLA Y COMPARTIRLA TAMBIEN SI DECEAS DEJAR TUS CONTRIBUCIONES:
+apinirimegret@gmail.com
+
+Licencia MIT
+Código abierto. Puedes mejorarlo o usarlo a tu gusto
+2026
